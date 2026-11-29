@@ -102,11 +102,11 @@ export function SiteHeader() {
                     <div className="nav-submenu" key={child.href}>
                       <a href={child.href}>{child.label}<span aria-hidden="true">›</span></a>
                       <div className="nav-submenu-panel">
-                        {child.children.map((nested) => <a key={nested.href} href={nested.href}>{nested.label}</a>)}
+                        {child.children.map((nested) => <a key={nested.href} href={nested.href}>{nested.label}{nested.href.startsWith("http") ? " ↗" : ""}</a>)}
                       </div>
                     </div>
                   ) : (
-                    <a key={child.href} href={child.href}>{child.label}</a>
+                    <a key={child.href} href={child.href}>{child.label}{child.href.startsWith("http") ? " ↗" : ""}</a>
                   ))}
                 </div>
               </div>
@@ -172,10 +172,10 @@ export function SiteHeader() {
                   {link.children.map((child) => child.children ? (
                     <div className="mobile-subgroup" key={child.href}>
                       <a className="mobile-child" href={child.href} onClick={closeMobileMenu}>{child.label}</a>
-                      {child.children.map((nested) => <a className="mobile-grandchild" key={nested.href} href={nested.href} onClick={closeMobileMenu}>{nested.label}</a>)}
+                      {child.children.map((nested) => <a className="mobile-grandchild" key={nested.href} href={nested.href} onClick={closeMobileMenu}>{nested.label}{nested.href.startsWith("http") ? " ↗" : ""}</a>)}
                     </div>
                   ) : (
-                    <a className="mobile-child" key={child.href} href={child.href} onClick={closeMobileMenu}>{child.label}</a>
+                    <a className="mobile-child" key={child.href} href={child.href} onClick={closeMobileMenu}>{child.label}{child.href.startsWith("http") ? " ↗" : ""}</a>
                   ))}
                 </div>
               )}

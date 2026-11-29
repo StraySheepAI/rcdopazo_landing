@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage } from "../../lib/i18n/LanguageContext";
 import { LanguageToggle } from "../../components/LanguageToggle";
+import { SiteHeader } from "../../components/SiteHeader";
+import { desafio, diaDeHoy, rutaExperimento } from "./experimentos/siendo-mi-propio-motor/data";
 
 type Answers = {
   identity: string;
@@ -25,6 +27,8 @@ export default function PrimerDestelloPage() {
   const tx = (es: string, en: string) => locale === "es" ? es : en;
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
+  const [diaExperimento, setDiaExperimento] = useState<number | null>(null);
+  useEffect(() => setDiaExperimento(diaDeHoy()), []);
 
   const update = (field: keyof Answers, value: string) => {
     setAnswers((current) => ({ ...current, [field]: value }));
@@ -40,8 +44,9 @@ export default function PrimerDestelloPage() {
   return (
     <main className="destello-page">
       <div className="destello-stars" aria-hidden="true" />
-      <header className="destello-header">
-        <Link href="/mpa/transmuta">← Transmuta</Link>
+      <SiteHeader />
+      <header className="destello-header" style={{ marginTop: 82 }}>
+        <Link href="/mpa">← MPA</Link>
         <span>Ego SUM · {tx("Laboratorio del Yo", "Laboratory of the Self")}</span>
         <LanguageToggle />
       </header>
@@ -66,6 +71,31 @@ export default function PrimerDestelloPage() {
               <Image src="/ego-sum/integratuum-human.webp" alt="Figura humana iluminada en el centro del pecho" width={500} height={500} priority />
               <figcaption>{tx("Observar la forma. Recuperar la posibilidad.", "Observe the form. Recover possibility.")}</figcaption>
             </figure>
+          </section>
+
+          <section className="ego-sum-sequence" id="experimentos">
+            <p className="ego-sum-overline">{tx("Lo que pasa en el laboratorio", "What happens in the laboratory")}</p>
+            <h2>{tx("Experimentos", "Experiments")}</h2>
+            <div className="ego-sum-sequence-grid">
+              <article>
+                <span>{tx("Experimento 01 · en curso", "Experiment 01 · in progress")}</span>
+                <h3>Siendo mi propio motor</h3>
+                <p>{tx("Rocío pone a prueba la Metalkimia en su propia vida, en público, durante 90 días. Una puerta cada tres días.", "Rocío tests Metalkimia in her own life, in public, for 90 days. One door every three days.")}</p>
+                <p><b>{tx("Día", "Day")} {diaExperimento ?? "·"} / {desafio.totalDias}</b></p>
+                <Link href={rutaExperimento} style={{ display: "inline-flex", alignItems: "center", gap: 13, minHeight: 56, padding: "0 27px", border: "1px solid rgba(150,123,69,.62)", borderRadius: 999, background: "#967B45", color: "#130812", fontSize: ".64rem", fontWeight: 700, letterSpacing: ".14em", textDecoration: "none", textTransform: "uppercase" }}>{tx("Entrar al experimento", "Enter the experiment")} <b>→</b></Link>
+              </article>
+              <article>
+                <span>{tx("Tu experimento", "Your experiment")}</span>
+                <h3>{tx("Primer Destello", "First Flash")}</h3>
+                <p>{tx("Una pequeña redirección metacognitiva para vivir en primera persona: separar la forma de lo que sos.", "A small metacognitive redirection to live in first person: separating the form from what you are.")}</p>
+                <button type="button" onClick={() => setStep(1)}>{tx("Vivir el Primer Destello", "Experience the First Flash")} <b>→</b></button>
+              </article>
+              <article style={{ opacity: 0.5 }}>
+                <span>{tx("Próximo experimento", "Next experiment")}</span>
+                <h3>{tx("Por abrir", "To be opened")}</h3>
+                <p>{tx("El laboratorio sigue. Cada experimento nuevo se suma acá.", "The laboratory continues. Each new experiment is added here.")}</p>
+              </article>
+            </div>
           </section>
 
           <section className="ego-sum-principle">
@@ -120,7 +150,7 @@ export default function PrimerDestelloPage() {
             <div>
               <button type="button" onClick={() => setStep(1)}>{tx("Iniciar el Destello", "Begin the Flash")} <b>→</b></button>
               <Link href="/reto">{tx("Cruzar el umbral", "Cross the threshold")} <b>✦</b></Link>
-              <Link href="/mpa/ego-sum/laboratorio">{tx("Laboratorio de Metalkimia", "Metalkimia Laboratory")} <b>✦</b></Link>
+              <Link href={rutaExperimento}>{tx("Experimento 01 · Siendo mi propio motor", "Experiment 01 · Siendo mi propio motor")} <b>✦</b></Link>
               <Link className="secondary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{tx("Conocer Pulsus Fractum", "Discover Pulsus Fractum")}</Link>
             </div>
           </section>

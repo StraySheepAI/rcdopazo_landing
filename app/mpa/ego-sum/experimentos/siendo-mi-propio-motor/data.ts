@@ -66,6 +66,15 @@ export const investigaciones: Investigacion[] = [
 
 // ——— Ayudas ———
 
+export const rutaExperimento = "/mpa/ego-sum/experimentos/siendo-mi-propio-motor";
+
+export function diaDeHoy(): number {
+  const [y, m, dd] = desafio.inicioISO.split("-").map(Number);
+  const inicioBA = Date.UTC(y, m - 1, dd, 3, 0); // 00:00 en Buenos Aires
+  const n = Math.floor((Date.now() - inicioBA) / 86400000) + 1;
+  return Math.min(Math.max(n, 1), desafio.totalDias);
+}
+
 export const totalPuertas = Math.ceil(desafio.totalDias / desafio.diasPorPuerta);
 
 export function puertaDeDia(n: number) {
@@ -104,5 +113,5 @@ export function puertaAbierta(p: number) {
 }
 
 export function rutaPuerta(p: number) {
-  return `/mpa/ego-sum/laboratorio/puerta/${String(p).padStart(2, "0")}`;
+  return `${rutaExperimento}/puerta/${String(p).padStart(2, "0")}`;
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./laboratorio.module.css";
-import { desafio, fechaDeDia, investigaciones, puertaDeDia, rutaPuerta, type Tiempo } from "./data";
+import { desafio, diaDeHoy, fechaDeDia, investigaciones, puertaDeDia, rutaPuerta, type Tiempo } from "./data";
 
 const tiempoClass: Record<Tiempo, string> = {
   Evigila: styles.tEvigila,
@@ -10,12 +10,6 @@ const tiempoClass: Record<Tiempo, string> = {
   Transmuta: styles.tTransmuta,
 };
 
-function diaDeHoy(): number {
-  const [y, m, d] = desafio.inicioISO.split("-").map(Number);
-  const inicioBA = Date.UTC(y, m - 1, d, 3, 0); // 00:00 en Buenos Aires
-  const n = Math.floor((Date.now() - inicioBA) / 86400000) + 1;
-  return Math.min(Math.max(n, 1), desafio.totalDias);
-}
 
 export function Timeline() {
   const [hoy, setHoy] = useState<number | null>(null);

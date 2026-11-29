@@ -137,3 +137,6 @@ a.tick:hover,a.tick:focus-visible{outline:1px solid #EDE6F2;outline-offset:2px}
 .heroDoor.doorOpening .leaf{animation:labHeroOpen 1.6s cubic-bezier(.6,.05,.25,1) forwards;transform:none}
 @keyframes labHeroOpen{from{transform:rotateY(-20deg)}to{transform:rotateY(-105deg)}}
 @media (prefers-reduced-motion:reduce){.heroDoor.doorOpening .leaf{animation:none;transform:rotateY(-105deg)}}
+
+/* Barra secundaria debajo del menú del sitio (el menú es fijo, 82px) */
+.subbar{margin-top:82px}

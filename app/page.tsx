@@ -210,15 +210,10 @@ export default function Home() {
                 <p>{t.revelacion.correspondencesBody}</p>
                 <p className="fragment-closing">{t.revelacion.integrationQuote}</p>
                 <div className="ego-sum-entry">
-                  <a
-                    className="ego-sum-motto"
-                    href="#ego-sum"
-                    aria-disabled="true"
-                    onClick={(event) => event.preventDefault()}
-                  >
+                  <Link className="ego-sum-motto" href="/mpa/ego-sum">
                     <span>Fragmentum · Amatur · Integratum</span>
-                    <small>Ego SUM · próximamente</small>
-                  </a>
+                    <small>Entrar al laboratorio · Experimento 01 en curso</small>
+                  </Link>
                 </div>
               </div>
             </div>
