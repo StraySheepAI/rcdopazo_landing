@@ -27,7 +27,7 @@ export default function LaboratorioPage() {
   const ultimo = publicados[publicados.length - 1];
 
   return (
-    <main className="destello-page">
+    <main className={`destello-page ${styles.scope}`}>
       <div className="destello-stars" aria-hidden="true" />
       <header className="destello-header">
         <Link href="/mpa/ego-sum">← Ego SUM</Link>

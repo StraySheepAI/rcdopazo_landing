@@ -30,7 +30,7 @@ export default async function PuertaPage({ params }: { params: Promise<{ n: stri
   const num = String(p).padStart(2, "0");
 
   return (
-    <main className="destello-page">
+    <main className={`destello-page ${styles.scope}`}>
       <div className="destello-stars" aria-hidden="true" />
       <header className="destello-header">
         <Link href="/mpa/ego-sum/laboratorio">← Laboratorio</Link>
