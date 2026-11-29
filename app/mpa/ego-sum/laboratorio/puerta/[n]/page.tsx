@@ -40,7 +40,17 @@ export default async function PuertaPage({ params }: { params: Promise<{ n: stri
 
       <div className="ego-sum-world">
         <section className={`ego-sum-sequence ${styles.doorHero}`}>
-          <Image className={styles.doorHeroSeal} src="/ego-sum-seal.png" alt="" width={160} height={160} priority />
+          <span className={`${styles.heroDoor} ${abierta ? styles.doorOpening : ""}`} aria-hidden="true">
+            <span className={styles.frame}>
+              <span className={styles.light} />
+              <span className={styles.leaf}>
+                <span className={styles.leafNum}>{num}</span>
+                <span className={styles.panel} />
+                <span className={styles.panel} />
+                <Image src="/ego-sum-seal.png" alt="" width={44} height={44} className={styles.lock} />
+              </span>
+            </span>
+          </span>
           <p className="ego-sum-overline">
             Puerta {num} · Días {dias[0]}–{dias[dias.length - 1]} de {desafio.totalDias}
           </p>

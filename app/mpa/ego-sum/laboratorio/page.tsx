@@ -15,6 +15,7 @@ import {
 import { Timeline } from "./Timeline";
 import { SoundToggle } from "./SoundToggle";
 import { DiaCard } from "./DiaCard";
+import { Doors } from "./Doors";
 
 export const metadata: Metadata = {
   title: "Ego SUM · Laboratorio de Metalkimia — Siendo mi propio motor",
@@ -64,40 +65,22 @@ export default function LaboratorioPage() {
           <p className="ego-sum-overline">Las puertas</p>
           <h2>Una puerta cada tres días.</h2>
           <p className={styles.doorsLead}>
-            Se abre con el Evigila, al día siguiente suma el Lude y al tercero el Transmuta.
+            Tocá una puerta abierta y entrá. Se abre con el Evigila, al día siguiente suma el Lude y al tercero el Transmuta.
           </p>
-          <ol className={styles.doors}>
-            {Array.from({ length: totalPuertas }, (_, i) => i + 1).map((p) => {
+          <Doors
+            doors={Array.from({ length: totalPuertas }, (_, i) => i + 1).map((p) => {
               const dias = diasDePuerta(p);
-              const rango = `Días ${dias[0]}–${dias[dias.length - 1]}`;
-              const num = String(p).padStart(2, "0");
-              if (!puertaAbierta(p)) {
-                return (
-                  <li key={p} className={`${styles.door} ${styles.doorClosed}`} aria-label={`Puerta ${num}, cerrada, ${rango}`}>
-                    <Image src="/ego-sum-seal.png" alt="" width={56} height={56} className={styles.doorSeal} />
-                    <b>{num}</b>
-                    <small>{rango}</small>
-                  </li>
-                );
-              }
               const contenido = dias.map((n) => diaPorNumero(n));
-              const pregunta = contenido.find((d) => d)?.inv.pregunta;
-              return (
-                <li key={p} className={styles.door}>
-                  <Link href={rutaPuerta(p)} className={styles.doorLink}>
-                    <b>{num}</b>
-                    <small>{rango}</small>
-                    {pregunta ? <span className={styles.doorQ}>{pregunta}</span> : null}
-                    <span className={styles.doorDots} aria-hidden="true">
-                      {contenido.map((d, i) => (
-                        <i key={i} className={d?.publicado ? styles[`dot${d.tiempo}`] : ""} />
-                      ))}
-                    </span>
-                  </Link>
-                </li>
-              );
+              return {
+                num: String(p).padStart(2, "0"),
+                dias,
+                href: rutaPuerta(p),
+                abierta: puertaAbierta(p),
+                pregunta: contenido.find((d) => d)?.inv.pregunta,
+                dots: contenido.map((d) => (d?.publicado ? d.tiempo : null)),
+              };
             })}
-          </ol>
+          />
         </section>
 
         <section className="ego-sum-principle">

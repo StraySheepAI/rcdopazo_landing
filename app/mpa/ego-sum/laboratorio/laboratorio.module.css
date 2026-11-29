@@ -67,24 +67,44 @@ a.tick:hover,a.tick:focus-visible{outline:1px solid #EDE6F2;outline-offset:2px}
 .badge{border:1px solid rgba(253,166,243,.5);color:#FDA6F3}
 .badgeOn{border:1px solid #9F816F;color:#9F816F}
 
-/* Grilla de puertas */
+/* Grilla de puertas: puertas de verdad */
 .doorsSection{max-width:1180px;margin:auto;padding:clamp(70px,9vw,130px) clamp(20px,6vw,80px);text-align:center;border-top:1px solid rgba(159,129,111,.16)}
 .doorsSection h2{margin:0 0 14px}
 .doorsLead{max-width:640px;margin:0 auto 40px;color:#a99da6;font:1rem/1.7 sans-serif}
-.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.door{position:relative;min-height:190px;border:1px solid rgba(159,129,111,.32);border-radius:80px 80px 12px 12px;background:linear-gradient(160deg,rgba(49,18,43,.78),rgba(9,3,13,.9));text-align:center;overflow:hidden}
-.door b{display:block;color:#D3C6E0;font:600 2.2rem/1 'Cormorant Garamond',serif}
-.door small{display:block;margin-top:6px;color:#8f8390;font:.7rem sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.doorLink{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:190px;padding:26px 14px 18px;color:inherit;text-decoration:none;box-sizing:border-box;transition:transform .25s ease,box-shadow .25s ease}
-.doorLink:hover,.doorLink:focus-visible{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #FDA6F3,0 0 30px rgba(253,166,243,.18)}
-.doorQ{display:block;margin-top:10px;color:#D3C6E0;font:italic 1.05rem/1.3 'Cormorant Garamond',serif}
-.doorDots{display:flex;gap:6px;margin-top:12px}
-.doorDots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(159,129,111,.45)}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 18px;margin:0;padding:0;list-style:none}
+.door{perspective:900px}
+.doorLink{display:flex;flex-direction:column;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.lintel{color:#9F816F;font:.66rem sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.frame{position:relative;display:block;width:100%;max-width:150px;aspect-ratio:3/5;border:6px solid #2a0f2c;outline:1px solid rgba(159,129,111,.55);border-radius:70px 70px 4px 4px;background:#0A0B2B;overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 18px 40px rgba(0,0,0,.45);transform-style:preserve-3d}
+.light{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(253,166,243,.85),rgba(211,198,224,.35) 40%,rgba(94,26,93,.2) 70%,transparent);opacity:0;transition:opacity .6s ease}
+.inside{position:absolute;inset:18% 10% 12%;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .5s ease .15s}
+.inside em{color:#0A0B2B;font:italic 600 .95rem/1.25 'Cormorant Garamond',serif}
+.leaf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10%;padding:22% 14% 0;border-radius:64px 64px 0 0;background:linear-gradient(100deg,#4a1549,#5E1A5D 45%,#3a1039);box-shadow:inset 0 0 0 1px rgba(159,129,111,.35),inset -10px 0 20px rgba(0,0,0,.35);transform-origin:left center;transition:transform 1.2s cubic-bezier(.6,.05,.25,1);box-sizing:border-box;backface-visibility:hidden}
+.leafNum{color:#D3C6E0;font:600 1.8rem/1 'Cormorant Garamond',serif}
+.panel{display:block;width:100%;height:24%;border:1px solid rgba(159,129,111,.35);border-radius:10px 10px 3px 3px;box-shadow:inset 0 0 12px rgba(0,0,0,.3)}
+.lock{position:absolute;right:9%;top:52%;width:26%;height:auto;filter:drop-shadow(0 0 6px rgba(253,166,243,.35))}
+/* puertas abiertas: entreabiertas, con luz que se escapa */
+.doorOpenable .light{opacity:.75}
+.doorOpenable .leaf{transform:rotateY(-32deg)}
+.doorOpenable .doorLink:hover .leaf,.doorOpenable .doorLink:focus-visible .leaf{transform:rotateY(-48deg)}
+.doorOpenable .doorLink:hover .light{opacity:.8}
+.doorOpenable .doorLink:focus-visible .frame{outline:2px solid #FDA6F3}
+/* al tocar: se abre del todo y entrás */
+.doorOpening .leaf{transform:rotateY(-105deg)}
+.doorOpening .light{opacity:1}
+.doorOpening .inside{opacity:1}
+.doorOpening .frame{animation:labEnter 1.5s cubic-bezier(.7,0,.3,1) forwards;z-index:5}
+@keyframes labEnter{0%,45%{transform:scale(1)}100%{transform:scale(2.4);opacity:0}}
+/* cerradas */
+.doorClosed{opacity:.45}
+.doorClosed .lock{filter:grayscale(.8) brightness(.6)}
+.doorDots{display:flex;gap:6px}
+.doorDots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(159,129,111,.5)}
 .dotEvigila{background:#9F816F}
 .dotLude{background:#D3C6E0}
 .dotTransmuta{background:#FDA6F3}
-.doorClosed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:22px 12px;opacity:.5;border-style:dashed;background:rgba(9,3,13,.55)}
-.doorSeal{width:44px;height:44px;margin-bottom:8px;filter:grayscale(.6) brightness(.7)}
+@media (prefers-reduced-motion:reduce){.leaf,.light,.inside{transition:none}.doorOpening .frame{animation:none}}
+@media (max-width:540px){.doors{grid-template-columns:repeat(3,1fr);gap:22px 12px}.leafNum{font-size:1.3rem}.lintel{font-size:.56rem;letter-spacing:.08em}.frame{border-width:4px}}
 
 /* Página de puerta */
 .doorHero{padding-bottom:clamp(30px,5vw,60px)}
@@ -109,3 +129,11 @@ a.tick:hover,a.tick:focus-visible{outline:1px solid #EDE6F2;outline-offset:2px}
 .scope.scope :global(.destello-stars){background-image:radial-gradient(circle at 12% 18%,#9F816F 0 1.3px,transparent 3px),radial-gradient(circle at 77% 22%,#FDA6F3 0 1.5px,transparent 3px),radial-gradient(circle at 89% 68%,#D3C6E0 0 1.5px,transparent 3px),radial-gradient(circle at 36% 72%,#9F816F 0 1px,transparent 3px)}
 .scope.scope{background:radial-gradient(ellipse at 18% 18%,rgba(94,26,93,.35),transparent 40%),radial-gradient(ellipse at 82% 68%,rgba(253,166,243,.08),transparent 40%),linear-gradient(145deg,#0A0B2B,#160519 52%,#0A0B2B)}
 .scope.scope::before{background:conic-gradient(from 20deg at 50% 50%,transparent 0 12%,rgba(211,198,224,.06) 16%,transparent 20% 43%,rgba(253,166,243,.05) 47%,transparent 51% 75%,rgba(159,129,111,.05) 79%,transparent 83%)}
+
+/* Puerta abierta en la entrada de cada página de puerta */
+.heroDoor{display:block;width:120px;margin:0 auto 30px;perspective:700px}
+.heroDoor .frame{max-width:120px;margin:auto}
+.heroDoor.doorOpening .frame{animation:none}
+.heroDoor.doorOpening .leaf{animation:labHeroOpen 1.6s cubic-bezier(.6,.05,.25,1) forwards;transform:none}
+@keyframes labHeroOpen{from{transform:rotateY(-20deg)}to{transform:rotateY(-105deg)}}
+@media (prefers-reduced-motion:reduce){.heroDoor.doorOpening .leaf{animation:none;transform:rotateY(-105deg)}}
