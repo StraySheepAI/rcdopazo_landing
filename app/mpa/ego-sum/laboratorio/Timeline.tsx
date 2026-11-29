@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./laboratorio.module.css";
-import { desafio, fechaDeDia, investigaciones, type Tiempo } from "./data";
+import { desafio, fechaDeDia, investigaciones, puertaDeDia, rutaPuerta, type Tiempo } from "./data";
 
 const tiempoClass: Record<Tiempo, string> = {
   Evigila: styles.tEvigila,
@@ -25,8 +25,6 @@ export function Timeline() {
   investigaciones.forEach((inv) => inv.dias.forEach((d) => porDia.set(d.dia, { tiempo: d.tiempo, publicado: d.publicado, inv: inv.numero })));
   const hechos = [...porDia.values()].filter((d) => d.publicado).length;
 
-  const ir = (n: number) => document.getElementById(`dia-${n}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-
   return (
     <div className={styles.timeline}>
       <div className={styles.timelineHead}>
@@ -45,9 +43,9 @@ export function Timeline() {
           ].join(" ");
           const label = `Día ${n} · ${fechaDeDia(n)}${info ? ` · ${info.tiempo}` : ""}${info?.publicado ? "" : " · próximamente"}`;
           return (
-            <div key={n} role="listitem" className={styles.tickWrap}>
+            <div key={n} role="listitem" className={`${styles.tickWrap} ${n % desafio.diasPorPuerta === 0 ? styles.doorEnd : ""}`}>
               {info?.publicado ? (
-                <a href={`#dia-${n}`} className={cls} onClick={(e) => { e.preventDefault(); ir(n); }} aria-label={label} title={label} />
+                <a href={`${rutaPuerta(puertaDeDia(n))}#dia-${n}`} className={cls} aria-label={label} title={label} />
               ) : (
                 <span className={cls} aria-label={label} title={label} />
               )}

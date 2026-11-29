@@ -1,20 +1,25 @@
 // Laboratorio Metalkímico — "Siendo mi propio motor"
-// Para sumar un día: agregá (o completá) un objeto en `dias` de la investigación que corresponda
-// y poné `publicado: true`. La barra de 90 días y "Hoy en el laboratorio" se actualizan solas.
-// Para abrir una investigación nueva: agregá un objeto al final de `investigaciones`.
+//
+// Cómo se carga:
+// - Cada día es un objeto en `dias` de su investigación. Poné `publicado: true` cuando sale.
+// - Las puertas se arman solas: Puerta 1 = días 1-2-3, Puerta 2 = días 4-5-6, y así hasta la 30.
+// - Transmuta puede llevar más tiempo: se publica como "en experimentación" y, cuando se integra,
+//   se cambia `estadoTransmuta` a "integrada" y se agrega `metabole` a la investigación.
+// - Una investigación puede seguir en la puerta siguiente: sus días simplemente caen ahí.
 
 export type Tiempo = "Evigila" | "Lude" | "Transmuta";
 
 export type Dia = {
-  dia: number; // número dentro del desafío (1 a 90)
+  dia: number; // 1 a 90
   tiempo: Tiempo;
-  frase?: string; // la frase central del día
-  textos?: string[]; // párrafos, con las palabras de Rocío
+  frase?: string;
+  textos?: string[];
   video?: string; // ruta dentro de /public
-  poster?: string; // imagen de portada del video, dentro de /public
+  poster?: string; // portada del video, dentro de /public
   reel?: string; // link al reel en Instagram (si no hay, se usa el perfil)
-  publicado: boolean; // false = aparece apagado, como "próximamente"
-  adelanto?: string; // texto corto mientras no está publicado
+  estadoTransmuta?: "en experimentación" | "integrada";
+  publicado: boolean;
+  adelanto?: string;
 };
 
 export type Investigacion = {
@@ -22,7 +27,7 @@ export type Investigacion = {
   pregunta: string;
   estado: "abierta" | "en experimentación" | "integrada";
   dias: Dia[];
-  metabole?: string; // la escribe Rocío al cerrar la investigación
+  metabole?: string; // la escribe Rocío al integrar
 };
 
 export const desafio = {
@@ -30,6 +35,7 @@ export const desafio = {
   inicio: "28/11/2026",
   fin: "25/02/2027",
   totalDias: 90,
+  diasPorPuerta: 3,
   instagram: "https://www.instagram.com/egosumlab",
 };
 
@@ -58,13 +64,45 @@ export const investigaciones: Investigacion[] = [
   },
 ];
 
-// Ayudas
+// ——— Ayudas ———
+
+export const totalPuertas = Math.ceil(desafio.totalDias / desafio.diasPorPuerta);
+
+export function puertaDeDia(n: number) {
+  return Math.ceil(n / desafio.diasPorPuerta);
+}
+
+export function diasDePuerta(p: number): number[] {
+  const desde = (p - 1) * desafio.diasPorPuerta + 1;
+  return Array.from({ length: desafio.diasPorPuerta }, (_, i) => desde + i);
+}
+
 export function fechaDeDia(n: number): string {
   const [y, m, d] = desafio.inicioISO.split("-").map(Number);
   const f = new Date(Date.UTC(y, m - 1, d + n - 1));
   return `${String(f.getUTCDate()).padStart(2, "0")}/${String(f.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
-export function diasPublicados() {
-  return investigaciones.flatMap((inv) => inv.dias.filter((d) => d.publicado).map((d) => ({ ...d, inv })));
+export type DiaConInv = Dia & { inv: Investigacion };
+
+export function todosLosDias(): DiaConInv[] {
+  return investigaciones.flatMap((inv) => inv.dias.map((d) => ({ ...d, inv })));
+}
+
+export function diaPorNumero(n: number): DiaConInv | undefined {
+  return todosLosDias().find((d) => d.dia === n);
+}
+
+export function diasPublicados(): DiaConInv[] {
+  return todosLosDias()
+    .filter((d) => d.publicado)
+    .sort((a, b) => a.dia - b.dia);
+}
+
+export function puertaAbierta(p: number) {
+  return diasDePuerta(p).some((n) => diaPorNumero(n)?.publicado);
+}
+
+export function rutaPuerta(p: number) {
+  return `/mpa/ego-sum/laboratorio/puerta/${String(p).padStart(2, "0")}`;
 }

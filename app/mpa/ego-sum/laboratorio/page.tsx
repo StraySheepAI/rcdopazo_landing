@@ -2,9 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./laboratorio.module.css";
-import { desafio, diasPublicados, fechaDeDia, investigaciones, type Dia } from "./data";
+import {
+  desafio,
+  diaPorNumero,
+  diasDePuerta,
+  diasPublicados,
+  puertaAbierta,
+  puertaDeDia,
+  rutaPuerta,
+  totalPuertas,
+} from "./data";
 import { Timeline } from "./Timeline";
 import { SoundToggle } from "./SoundToggle";
+import { DiaCard } from "./DiaCard";
 
 export const metadata: Metadata = {
   title: "Ego SUM · Laboratorio de Metalkimia — Siendo mi propio motor",
@@ -12,46 +22,9 @@ export const metadata: Metadata = {
     "Laboratorio en público: documentar la utilidad de la metalkimia como alternativa cuando las formas existentes resultan limitantes para lo que queremos lograr.",
 };
 
-const TIEMPOS = ["Evigila", "Lude", "Transmuta"] as const;
-
-function etiqueta(d: Dia) {
-  return `Día ${d.dia} / ${desafio.totalDias} · ${d.tiempo} · ${fechaDeDia(d.dia)}`;
-}
-
-function DiaCard({ d, id }: { d: Dia; id?: string }) {
-  if (!d.publicado) {
-    return (
-      <article id={id} className={`${styles.day} ${styles.dayOff}`}>
-        <div className={styles.dayText}>
-          <p className="ego-sum-overline">{etiqueta(d)}</p>
-          {d.adelanto ? <h3 className={styles.soonTitle}>{d.adelanto}</h3> : null}
-          <p className={styles.soonNote}>Próximamente</p>
-        </div>
-      </article>
-    );
-  }
-  return (
-    <article id={id} className={styles.day}>
-      {d.video ? (
-        <video className={styles.video} controls playsInline preload="none" poster={d.poster} src={d.video} />
-      ) : null}
-      <div className={styles.dayText}>
-        <p className="ego-sum-overline">{etiqueta(d)}</p>
-        {d.frase ? <blockquote>{d.frase}</blockquote> : null}
-        {d.textos?.map((t, i) => (
-          <p key={i}>{t}</p>
-        ))}
-        <a className={styles.reelLink} href={d.reel ?? desafio.instagram}>
-          Comentá este día en @egosumlab ✦
-        </a>
-      </div>
-    </article>
-  );
-}
-
 export default function LaboratorioPage() {
   const publicados = diasPublicados();
-  const ultimo = publicados.sort((a, b) => b.dia - a.dia)[0];
+  const ultimo = publicados[publicados.length - 1];
 
   return (
     <main className="destello-page">
@@ -76,13 +49,56 @@ export default function LaboratorioPage() {
           <Timeline />
         </section>
 
-        {ultimo && publicados.length > 1 ? (
+        {ultimo ? (
           <section className={styles.today}>
-            <p className="ego-sum-overline">Hoy en el laboratorio</p>
+            <p className="ego-sum-overline">Hoy en el laboratorio · Puerta {String(puertaDeDia(ultimo.dia)).padStart(2, "0")}</p>
             <h2>{ultimo.inv.pregunta}</h2>
             <DiaCard d={ultimo} />
+            <Link className={styles.reelLink} href={rutaPuerta(puertaDeDia(ultimo.dia))}>
+              Abrir la puerta completa →
+            </Link>
           </section>
         ) : null}
+
+        <section className={styles.doorsSection}>
+          <p className="ego-sum-overline">Las puertas</p>
+          <h2>Una puerta cada tres días.</h2>
+          <p className={styles.doorsLead}>
+            Se abre con el Evigila, al día siguiente suma el Lude y al tercero el Transmuta.
+          </p>
+          <ol className={styles.doors}>
+            {Array.from({ length: totalPuertas }, (_, i) => i + 1).map((p) => {
+              const dias = diasDePuerta(p);
+              const rango = `Días ${dias[0]}–${dias[dias.length - 1]}`;
+              const num = String(p).padStart(2, "0");
+              if (!puertaAbierta(p)) {
+                return (
+                  <li key={p} className={`${styles.door} ${styles.doorClosed}`} aria-label={`Puerta ${num}, cerrada, ${rango}`}>
+                    <Image src="/ego-sum-seal.png" alt="" width={56} height={56} className={styles.doorSeal} />
+                    <b>{num}</b>
+                    <small>{rango}</small>
+                  </li>
+                );
+              }
+              const contenido = dias.map((n) => diaPorNumero(n));
+              const pregunta = contenido.find((d) => d)?.inv.pregunta;
+              return (
+                <li key={p} className={styles.door}>
+                  <Link href={rutaPuerta(p)} className={styles.doorLink}>
+                    <b>{num}</b>
+                    <small>{rango}</small>
+                    {pregunta ? <span className={styles.doorQ}>{pregunta}</span> : null}
+                    <span className={styles.doorDots} aria-hidden="true">
+                      {contenido.map((d, i) => (
+                        <i key={i} className={d?.publicado ? styles[`dot${d.tiempo}`] : ""} />
+                      ))}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
         <section className="ego-sum-principle">
           <figure>
@@ -120,42 +136,10 @@ export default function LaboratorioPage() {
             <article>
               <span>03</span>
               <h3>Transmuta</h3>
-              <p>Te muestro el cambio que aplico y la herramienta que podés usar.</p>
+              <p>Te muestro el cambio que aplico y la herramienta que podés usar. La integración puede llevar más tiempo.</p>
             </article>
           </div>
         </section>
-
-        {investigaciones.map((inv) => {
-          const hechos = new Set(inv.dias.filter((d) => d.publicado).map((d) => d.tiempo));
-          return (
-            <section key={inv.numero} className={styles.investigation}>
-              <div>
-                <p className="ego-sum-overline">
-                  Investigación {inv.numero} · {inv.estado}
-                </p>
-                <h2>{inv.pregunta}</h2>
-                <ol className={styles.steps} aria-label="Recorrido de la investigación">
-                  {TIEMPOS.map((t) => (
-                    <li key={t} className={hechos.has(t) ? styles.stepDone : ""}>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              {inv.dias.map((d) => (
-                <DiaCard key={d.dia} d={d} id={`dia-${d.dia}`} />
-              ))}
-
-              {inv.metabole ? (
-                <div className={styles.metabole}>
-                  <p className="ego-sum-overline">Metabole</p>
-                  <p>{inv.metabole}</p>
-                </div>
-              ) : null}
-            </section>
-          );
-        })}
 
         <section className="ego-sum-threshold">
           <p className="ego-sum-overline">El laboratorio sigue</p>
