@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./laboratorio.module.css";
 import { desafio, investigaciones } from "./data";
@@ -11,108 +12,133 @@ export const metadata: Metadata = {
 
 export default function LaboratorioPage() {
   return (
-    <main className={styles.page}>
-      <nav className={styles.top} aria-label="Navegación">
+    <main className="destello-page">
+      <div className="destello-stars" aria-hidden="true" />
+      <header className="destello-header">
         <Link href="/mpa/ego-sum">← Ego SUM</Link>
+        <span>Ego SUM · Laboratorio de Metalkimia</span>
         <Link href="/">R.C. Dopazo</Link>
-      </nav>
+      </header>
 
-      <div className={styles.wrap}>
-        <header className={styles.hero}>
-          <p className={styles.kicker}>Ego SUM · Laboratorio de Metalkimia</p>
-          <h1>Siendo mi propio motor</h1>
-          <p className={styles.quote}>
+      <div className="ego-sum-world">
+        <section className="ego-sum-sequence">
+          <Image className="ego-sum-sequence-medal" src="/ego-sum-seal.png" alt="Medalla Ego SUM" width={1254} height={1254} priority />
+          <p className="ego-sum-overline">Laboratorio de Metalkimia · en público</p>
+          <h1 className={styles.title}>Siendo mi propio motor</h1>
+          <p className={styles.lead}>
             No quiero dejar de ser arquitecta. Quiero dejar de ser la infraestructura de todos los demás.
           </p>
-          <div className={styles.line} />
           <p className={styles.meta}>
             Desafío de {desafio.totalDias} días · {desafio.inicio} — {desafio.fin}
           </p>
-        </header>
-
-        <section className={styles.section}>
-          <p className={styles.kicker}>Qué es este laboratorio</p>
-          <p className={styles.big}>
-            Documentar la utilidad de la metalkimia como alternativa cuando las formas existentes resultan limitantes
-            para lo que queremos lograr.
-          </p>
-          <p className={styles.body}>
-            Pongo a prueba la Metalkimia en mi propia vida y lo documento mientras pasa. Hipótesis: 3 meses para lograr
-            un cambio observable. El día es el loop.
-          </p>
         </section>
 
-        <section className={styles.section}>
-          <p className={styles.kicker}>Cada investigación, en tres tiempos</p>
-          <div className={styles.three}>
-            <div className={styles.card}>
+        <section className="ego-sum-principle">
+          <figure>
+            <Image src="/ego-sum/integratuum-human.webp" alt="Figura humana iluminada en el centro del pecho" width={500} height={500} />
+          </figure>
+          <div>
+            <p className="ego-sum-overline">Qué es este laboratorio</p>
+            <h2>Un laboratorio en público.</h2>
+            <p>
+              Documentar la utilidad de la metalkimia como alternativa cuando las formas existentes resultan limitantes
+              para lo que queremos lograr.
+            </p>
+            <p>
+              Pongo a prueba la Metalkimia en mi propia vida y lo documento mientras pasa. Hipótesis: 3 meses para
+              lograr un cambio observable.
+            </p>
+            <blockquote>El día es el loop.</blockquote>
+          </div>
+        </section>
+
+        <section className="ego-sum-sequence">
+          <p className="ego-sum-overline">Cada investigación, en tres tiempos</p>
+          <h2>Evigila · Lude · Transmuta</h2>
+          <div className="ego-sum-sequence-grid">
+            <article>
+              <span>01</span>
               <h3>Evigila</h3>
               <p>Me doy cuenta.</p>
-            </div>
-            <div className={styles.card}>
+            </article>
+            <article>
+              <span>02</span>
               <h3>Lude</h3>
               <p>Exploro otras formas, y los límites de las que ya existen.</p>
-            </div>
-            <div className={styles.card}>
+            </article>
+            <article>
+              <span>03</span>
               <h3>Transmuta</h3>
               <p>Te muestro el cambio que aplico y la herramienta que podés usar.</p>
-            </div>
+            </article>
           </div>
         </section>
 
         {investigaciones.map((inv) => (
-          <section key={inv.numero} className={styles.section} style={{ gap: 40 }}>
-            <div className={styles.section} style={{ gap: 14 }}>
-              <p className={styles.kicker}>
+          <section key={inv.numero} className={styles.investigation}>
+            <div>
+              <p className="ego-sum-overline">
                 Investigación {inv.numero} · {inv.estado}
               </p>
-              <h2 className={styles.question}>{inv.pregunta}</h2>
+              <h2>{inv.pregunta}</h2>
             </div>
 
-            {inv.dias.map((d) =>
-              d.publicado ? (
+            {inv.dias
+              .filter((d) => d.publicado)
+              .map((d) => (
                 <article key={d.dia} className={styles.day}>
                   {d.video ? (
                     <video className={styles.video} controls playsInline preload="metadata" src={d.video} />
                   ) : null}
                   <div className={styles.dayText}>
-                    <p className={styles.tag}>
-                      Día {d.dia} · {d.tiempo}
+                    <p className="ego-sum-overline">
+                      Día {d.dia} · {d.tiempo} · {d.fecha}
                     </p>
-                    {d.frase ? <p className={styles.big}>{d.frase}</p> : null}
+                    {d.frase ? <blockquote>{d.frase}</blockquote> : null}
                     {d.textos?.map((t, i) => (
-                      <p key={i} className={styles.body}>
-                        {t}
-                      </p>
+                      <p key={i}>{t}</p>
                     ))}
                   </div>
                 </article>
-              ) : (
-                <div key={d.dia} className={styles.soon}>
-                  <p className={styles.kicker}>
-                    Día {d.dia} · {d.tiempo}
-                  </p>
-                  {d.adelanto ? <p className={styles.big}>{d.adelanto}</p> : null}
-                  <p className={styles.dim}>Próximamente</p>
-                </div>
-              ),
-            )}
+              ))}
+
+            {inv.dias.some((d) => !d.publicado) ? (
+              <div className={styles.next}>
+                {inv.dias
+                  .filter((d) => !d.publicado)
+                  .map((d) => (
+                    <div key={d.dia} className={styles.soon}>
+                      <p className="ego-sum-overline">
+                        Día {d.dia} · {d.tiempo}
+                      </p>
+                      {d.adelanto ? <h3>{d.adelanto}</h3> : null}
+                      <p>Próximamente</p>
+                    </div>
+                  ))}
+              </div>
+            ) : null}
 
             {inv.metabole ? (
               <div className={styles.metabole}>
-                <p className={styles.kicker}>Metabole</p>
-                <p className={styles.big}>{inv.metabole}</p>
+                <p className="ego-sum-overline">Metabole</p>
+                <p>{inv.metabole}</p>
               </div>
             ) : null}
           </section>
         ))}
 
-        <footer className={styles.foot}>
-          <p className={styles.big}>La forma no es el ser.</p>
-          <p className={styles.dim}>
-            Seguí el laboratorio en <a href="https://www.instagram.com/egosumlab">@egosumlab</a>
-          </p>
-        </footer>
+        <section className="ego-sum-threshold">
+          <p className="ego-sum-overline">El laboratorio sigue</p>
+          <h2>La forma no es el ser.</h2>
+          <div>
+            <a href="https://www.instagram.com/egosumlab">
+              @egosumlab <b>✦</b>
+            </a>
+            <Link className="secondary" href="/mpa/ego-sum">
+              Volver a Ego SUM
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );
