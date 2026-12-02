@@ -188,13 +188,15 @@ export function ArchitectureField() {
       ctx!.beginPath();
       ctx!.arc(cx, cy, R * 1.35, 0, TAU);
       ctx!.fill();
-      if (logo!.complete) {
+      if (logo!.complete && logo!.naturalWidth > 0) {
         ctx!.save();
         ctx!.translate(cx, cy);
         ctx!.globalAlpha = 0.92;
         ctx!.shadowBlur = 30;
         ctx!.shadowColor = "rgba(150,123,69,.32)";
-        ctx!.drawImage(logo!, -R * pulse, -R * pulse, R * 2 * pulse, R * 2 * pulse);
+        const logoWidth = R * 2 * pulse;
+        const logoHeight = logoWidth * (logo!.naturalHeight / logo!.naturalWidth);
+        ctx!.drawImage(logo!, -logoWidth / 2, -logoHeight / 2, logoWidth, logoHeight);
         ctx!.restore();
       }
       for (let i = 0; i < 3; i++) {
@@ -287,7 +289,7 @@ export function ArchitectureField() {
     <div className="architecture-field" ref={wrapRef}>
       <canvas ref={canvasRef} aria-hidden="true" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={logoRef} src="/rc-dopazo-emblem.png" alt="" style={{ display: "none" }} />
+      <img ref={logoRef} src="/RD_Brillante_Web.webp" alt="" style={{ display: "none" }} />
     </div>
   );
 }

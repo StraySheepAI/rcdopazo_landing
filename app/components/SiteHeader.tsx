@@ -76,10 +76,11 @@ export function SiteHeader() {
         <Link className="brand" href="/" aria-label={`${t.nav.inicio} — R.C. Dopazo`}>
           <Image
             className="brand-mark"
-            src="/rc-dopazo-logo.png"
+            src="/RD_Brillante_Web.webp"
             alt="R.C. Dopazo"
-            width={512}
-            height={512}
+            width={1600}
+            height={1293}
+            unoptimized
             priority
           />
           <span className="brand-name">R.C. Dopazo</span>
