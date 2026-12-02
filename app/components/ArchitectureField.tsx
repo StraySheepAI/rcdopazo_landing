@@ -194,9 +194,12 @@ export function ArchitectureField() {
         ctx!.globalAlpha = 0.92;
         ctx!.shadowBlur = 30;
         ctx!.shadowColor = "rgba(150,123,69,.32)";
+        // Mostrar solo el símbolo: la franja inferior contiene el nombre.
+        // El archivo original completo se conserva para el encabezado.
+        const symbolHeight = logo!.naturalHeight * 0.84;
         const logoWidth = R * 2 * pulse;
-        const logoHeight = logoWidth * (logo!.naturalHeight / logo!.naturalWidth);
-        ctx!.drawImage(logo!, -logoWidth / 2, -logoHeight / 2, logoWidth, logoHeight);
+        const logoHeight = logoWidth * (symbolHeight / logo!.naturalWidth);
+        ctx!.drawImage(logo!, 0, 0, logo!.naturalWidth, symbolHeight, -logoWidth / 2, -logoHeight / 2, logoWidth, logoHeight);
         ctx!.restore();
       }
       for (let i = 0; i < 3; i++) {
