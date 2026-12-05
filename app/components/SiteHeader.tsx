@@ -30,6 +30,7 @@ export function SiteHeader() {
       children: [
         { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa },
         { href: "/mpa/universe", label: t.nav.mpaUniverse },
+        { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · ETV FLOW" },
         { href: "/mpa/ego-sum", label: "Ego SUM" },
         { href: "https://mpaflow.com", label: t.nav.mpaFlow },
         { href: "https://evigilatarot.rociodopazo.com/tarot", label: t.nav.mpaEvigila },
