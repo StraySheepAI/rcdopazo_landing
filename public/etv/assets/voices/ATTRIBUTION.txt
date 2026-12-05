@@ -1,0 +1,9 @@
+VocalSet: A Singing Voice Dataset (Version 1.0)
+Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo. Northwestern University, 2018.
+Source: https://doi.org/10.5281/zenodo.1193957
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Singers: female1 and male1. Original source filenames and excerpt offsets are in /voices.json.
+Changes for ETV: cropped excerpts, mono resampling to 22050 Hz, normalization, short fades, MP3 encoding for natural examples, browser looping and pitch transposition for generated patterns.
+Natural examples retain the source performance's pitch and tempo. Transposed samples are demonstrations; they are not new natural performances by the original singers.
+No endorsement or affiliation is implied. No voice cloning model was trained.

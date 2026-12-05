@@ -11,6 +11,7 @@ export default function MpaPage() {
   const { t } = useLanguage();
 
   const BRANDS = [
+    { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · Sistema ETV", symbol: "/etv/assets/rd-dopazo-original.webp" },
     { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa, symbol: "/mpa-general-logo.png" },
     { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-universe-logo.png" },
     { href: "/mpa/ego-sum", label: "Ego SUM", symbol: "/ego-sum-seal.png" },

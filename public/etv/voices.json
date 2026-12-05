@@ -1,0 +1,110 @@
+{
+  "female-a": {
+    "url": "/etv/assets/voices/female-a.wav",
+    "example": "/etv/assets/voices/female-a-example.mp3",
+    "midi": 60.0345,
+    "source": "f1_long_straight_a.wav",
+    "offset": 1.486,
+    "duration": 0.24,
+    "singer": "female1"
+  },
+  "female-e": {
+    "url": "/etv/assets/voices/female-e.wav",
+    "example": "/etv/assets/voices/female-e-example.mp3",
+    "midi": 60.0238,
+    "source": "f1_long_straight_e.wav",
+    "offset": 2.005,
+    "duration": 0.24,
+    "singer": "female1"
+  },
+  "female-i": {
+    "url": "/etv/assets/voices/female-i.wav",
+    "example": "/etv/assets/voices/female-i-example.mp3",
+    "midi": 59.8861,
+    "source": "f1_long_straight_i.wav",
+    "offset": 0.863,
+    "duration": 0.24,
+    "singer": "female1"
+  },
+  "female-o": {
+    "url": "/etv/assets/voices/female-o.wav",
+    "example": "/etv/assets/voices/female-o-example.mp3",
+    "midi": 60.0724,
+    "source": "f1_long_straight_o.wav",
+    "offset": 1.815,
+    "duration": 0.24,
+    "singer": "female1"
+  },
+  "female-u": {
+    "url": "/etv/assets/voices/female-u.wav",
+    "example": "/etv/assets/voices/female-u-example.mp3",
+    "midi": 60.0249,
+    "source": "f1_long_straight_u.wav",
+    "offset": 1.193,
+    "duration": 0.24,
+    "singer": "female1"
+  },
+  "female-lip": {
+    "url": "/etv/assets/voices/female-lip.wav",
+    "example": "/etv/assets/voices/female-lip-example.mp3",
+    "midi": 72.2282,
+    "source": "f1_scales_lip_trill_a.wav",
+    "offset": 2.406,
+    "duration": 0.24,
+    "singer": "female1"
+  },
+  "male-a": {
+    "url": "/etv/assets/voices/male-a.wav",
+    "example": "/etv/assets/voices/male-a-example.mp3",
+    "midi": 47.6245,
+    "source": "m1_long_straight_a.wav",
+    "offset": 1.634,
+    "duration": 0.24,
+    "singer": "male1"
+  },
+  "male-e": {
+    "url": "/etv/assets/voices/male-e.wav",
+    "example": "/etv/assets/voices/male-e-example.mp3",
+    "midi": 47.8218,
+    "source": "m1_long_straight_e.wav",
+    "offset": 2.704,
+    "duration": 0.24,
+    "singer": "male1"
+  },
+  "male-i": {
+    "url": "/etv/assets/voices/male-i.wav",
+    "example": "/etv/assets/voices/male-i-example.mp3",
+    "midi": 47.739,
+    "source": "m1_long_straight_i.wav",
+    "offset": 1.524,
+    "duration": 0.24,
+    "singer": "male1"
+  },
+  "male-o": {
+    "url": "/etv/assets/voices/male-o.wav",
+    "example": "/etv/assets/voices/male-o-example.mp3",
+    "midi": 47.7595,
+    "source": "m1_long_straight_o.wav",
+    "offset": 2.794,
+    "duration": 0.24,
+    "singer": "male1"
+  },
+  "male-u": {
+    "url": "/etv/assets/voices/male-u.wav",
+    "example": "/etv/assets/voices/male-u-example.mp3",
+    "midi": 47.694,
+    "source": "m1_long_straight_u.wav",
+    "offset": 1.953,
+    "duration": 0.24,
+    "singer": "male1"
+  },
+  "male-lip": {
+    "url": "/etv/assets/voices/male-lip.wav",
+    "example": "/etv/assets/voices/male-lip-example.mp3",
+    "midi": 47.714,
+    "source": "m1_scales_lip_trill_a.wav",
+    "offset": 0.532,
+    "duration": 0.24,
+    "singer": "male1"
+  }
+}
