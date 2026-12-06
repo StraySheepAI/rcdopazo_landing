@@ -17,6 +17,8 @@ function fastStart(file: Buffer): Buffer {
   if (!moov || !mdat || moov.start < mdat.start || moov.end !== file.length) return file;
   const index = Buffer.from(file.subarray(moov.start, moov.end));
   const delta = index.length;
+  const mdatStart = mdat.start;
+  const moovStart = moov.start;
   function patch(start: number, end: number) {
     for (let p = start; p + 8 <= end;) {
       const size = index.readUInt32BE(p);
@@ -29,10 +31,10 @@ function fastStart(file: Buffer): Buffer {
           const pos = p + 16 + n * stride;
           if (type === "stco") {
             const offset = index.readUInt32BE(pos);
-            if (offset >= mdat.start && offset < moov.start) index.writeUInt32BE(offset + delta, pos);
+            if (offset >= mdatStart && offset < moovStart) index.writeUInt32BE(offset + delta, pos);
           } else {
             const offset = index.readBigUInt64BE(pos);
-            if (offset >= BigInt(mdat.start) && offset < BigInt(moov.start)) index.writeBigUInt64BE(offset + BigInt(delta), pos);
+            if (offset >= BigInt(mdatStart) && offset < BigInt(moovStart)) index.writeBigUInt64BE(offset + BigInt(delta), pos);
           }
         }
       } else if (["moov","trak","mdia","minf","stbl"].includes(type)) {
