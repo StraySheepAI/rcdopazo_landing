@@ -86,6 +86,20 @@ export interface Obra {
 
 export const OBRAS: Obra[] = [
   {
+    id: "enciende-tu-voz",
+    title: "Enciende tu Voz · ETV FLOW",
+    slug: "enciende-tu-voz",
+    category: "apps-experiencias",
+    description: "Una experiencia de exploración de la voz, el canto y la expresión.",
+    affiliations: ["Magia para Atrevidos"],
+    images: { cover: "/etv/assets/etv-luz-interior.jpg" },
+    links: [{ label: "Entrar a Enciende tu Voz", url: "/mpa/enciende-tu-voz" }],
+    published: true,
+    featured: true,
+    catalogOrder: 6,
+    featuredOrder: 0,
+  },
+  {
     id: "musica-universal",
     title: "Música · Universal",
     slug: "musica-universal",
