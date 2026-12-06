@@ -359,6 +359,7 @@ export default function Home() {
                 <span>MPA</span>
                 <h3>{t.dimensiones.mpaLabel}</h3>
                 <p>{t.dimensiones.mpaBody}</p>
+                <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW <span aria-hidden="true">→</span></Link>
               </article>
               <article className="node-card reveal">
                 <span>FLOW</span>
