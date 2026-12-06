@@ -75,15 +75,17 @@ export function SiteHeader() {
     <header className="nav-shell">
       <div className="nav-inner">
         <Link className="brand" href="/" aria-label={`${t.nav.inicio} — R.C. Dopazo`}>
-          <Image
-            className="brand-mark"
-            src="/RD_Brillante_Web.webp"
-            alt="R.C. Dopazo"
-            width={1600}
-            height={1293}
-            unoptimized
-            priority
-          />
+          <span style={{ display: "block", flexShrink: 0, overflow: "hidden", width: "clamp(42px, calc(20vw - 22px), 72px)", aspectRatio: "1600 / 1080" }}>
+            <Image
+              className="brand-mark"
+              src="/RD_Brillante_Web.webp"
+              alt=""
+              width={1600}
+              height={1293}
+              unoptimized
+              priority
+            />
+          </span>
           <span className="brand-name">R.C. Dopazo</span>
         </Link>
 
