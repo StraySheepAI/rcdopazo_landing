@@ -20,12 +20,25 @@ export function ObraCard({
       <span className="dot-deco fuchsia" style={{ top: 68, right: 26 }} />
       <div className="book-layout">
         <div className="book-cover">
+          {obra.id === "enciende-tu-voz" ? (
+            <video
+              src="/etv/assets/etv-voz-movimiento.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Enciende tu Voz — animación"
+              style={{ display: "block", width: "100%", aspectRatio: "3 / 2", objectFit: "cover", borderRadius: "16px" }}
+            />
+          ) : (
           <Image
             src={image}
             alt={`Tapa de ${obra.title} — R.C. Dopazo`}
             width={obra.id === "evigila-tarot" ? 1536 : 700}
             height={obra.id === "evigila-tarot" ? 1024 : 1073}
           />
+          )}
         </div>
         <div className="book-info">
           {obra.affiliations.length > 0 && (
