@@ -17,7 +17,7 @@ type NavItem = {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   // Navegación principal: HOME | MPA | OBRAS | SOBRE R.C. | CONTACTO.
   // "Obras" es la entrada de menú de la sección general (portada del
@@ -38,8 +38,8 @@ export function SiteHeader() {
     },
     {
       href: "https://consulting.rociodopazo.com",
-      label: "MPA Flow",
-      logo: "/mpa-flow-logo.png",
+      label: locale === "es" ? "Consultoría" : "Consulting",
+      kind: "text",
       children: [
         { href: "https://consulting.rociodopazo.com", label: "RD Consulting · Consultoría" },
         { href: "https://consulting.rociodopazo.com/flow-systems/", label: "Flow Systems" },
