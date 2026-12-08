@@ -49,7 +49,7 @@ export function SiteHeader() {
     {
       href: "/mpa/ego-sum",
       label: "EgoSUM",
-      logo: "/ego-sum-seal.png",
+      logo: "/ego-sum-vigente.svg",
       children: [
         { href: "/mpa/ego-sum", label: "EgoSUM" },
         { href: "/mpa/transmuta/pulsus-fractum?entry=mpa", label: "Pulsus Fractum · Escuela de Metalkimia" },
