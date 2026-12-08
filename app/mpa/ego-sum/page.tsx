@@ -57,7 +57,7 @@ export default function PrimerDestelloPage() {
             <div className="ego-sum-hero-copy">
               <p className="destello-kicker">Ego SUM · {tx("Laboratorio del Yo", "Laboratory of the Self")}</p>
               <span className="destello-medal">
-                <Image src="/ego-sum-seal.png" alt="Medalla Ego SUM" width={150} height={150} priority />
+                <Image src="/ego-sum-vigente.svg" alt="Medalla Ego SUM" width={150} height={150} priority />
               </span>
               <p className="destello-welcome">{tx("Bienvenido al laboratorio", "Welcome to the laboratory")}</p>
               <h1>{tx("La forma que llamás “yo”", "The form you call “I”")}</h1>
@@ -114,7 +114,7 @@ export default function PrimerDestelloPage() {
           <section className="ego-sum-sequence">
             <Image
               className="ego-sum-sequence-medal"
-              src="/ego-sum-seal.png"
+              src="/ego-sum-vigente.svg"
               alt="Medalla Ego SUM"
               width={1254}
               height={1254}
