@@ -10,6 +10,7 @@ type NavItem = {
   href: string;
   label: string;
   kind?: "text";
+  logo?: string;
   children?: NavItem[];
 };
 
@@ -27,14 +28,32 @@ export function SiteHeader() {
     {
       href: "/mpa",
       label: t.nav.mpa,
+      logo: "/mpa-general-logo.png",
       children: [
         { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa },
         { href: "/mpa/universe", label: t.nav.mpaUniverse },
         { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · ETV FLOW" },
-        { href: "/mpa/ego-sum", label: "Ego SUM" },
-        { href: "https://mpaflow.com", label: t.nav.mpaFlow },
         { href: "https://evigilatarot.rociodopazo.com/tarot", label: t.nav.mpaEvigila },
         { href: "/mpa/publishing-house", label: t.nav.mpaPublishingHouse },
+      ],
+    },
+    {
+      href: "https://consulting.rociodopazo.com",
+      label: "MPA Flow",
+      logo: "/mpa-flow-logo.png",
+      children: [
+        { href: "https://consulting.rociodopazo.com", label: "RD Consulting" },
+        { href: "https://consulting.rociodopazo.com/flow-systems/", label: "Flow Systems" },
+        { href: "https://consulting.rociodopazo.com/flow-potentia/", label: "Flow Potentia" },
+      ],
+    },
+    {
+      href: "/mpa/ego-sum",
+      label: "EgoSUM",
+      logo: "/ego-sum-seal.png",
+      children: [
+        { href: "/mpa/ego-sum", label: "EgoSUM" },
+        { href: "/mpa/transmuta/pulsus-fractum?entry=mpa", label: "Pulsus Fractum · Escuela de Metalkimia" },
       ],
     },
     {
@@ -97,8 +116,8 @@ export function SiteHeader() {
                 {link.kind === "text" ? (
                   <button className="nav-text-trigger" type="button">{link.label}</button>
                 ) : (
-                  <button className="nav-mpa-trigger" type="button" aria-label={link.label}>
-                    <Image src="/mpa-general-logo.png" alt="" width={64} height={64} />
+                  <button className="nav-mpa-trigger" type="button" aria-label={link.label} title={link.label}>
+                    <Image src={link.logo || "/mpa-general-logo.png"} alt="" width={64} height={64} />
                   </button>
                 )}
                 <div className="nav-dropdown">
@@ -119,15 +138,11 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             )}
-            {index === 1 && (
+            {index === 3 && (
               <>
                 <a className="nav-stray-sheep" href="/stray-sheep" aria-label="Stray Sheep" title="Stray Sheep">
                   <Image src="/stray-sheep-glasses.png" alt="" width={120} height={44} />
                   <span role="tooltip">Stray Sheep</span>
-                </a>
-                <a className="nav-metalkimia" href="/mpa/transmuta/pulsus-fractum?entry=mpa" aria-label="Escuela de Metalkimia · Pulsus Fractum" title="Escuela de Metalkimia · Pulsus Fractum">
-                  <Image src="/escuela-metalkimia-seal.png" alt="" width={64} height={64} />
-                  <span role="tooltip">Escuela de Metalkimia</span>
                 </a>
               </>
             )}
@@ -166,7 +181,7 @@ export function SiteHeader() {
                 onClick={() => setMobileSection((current) => current === link.href ? null : link.href)}
               >
                 <span className="mobile-parent-label">
-                  {link.kind !== "text" && <Image src="/mpa-general-logo.png" alt="" width={58} height={58} />}
+                  {link.kind !== "text" && <Image src={link.logo || "/mpa-general-logo.png"} alt="" width={58} height={58} />}
                   <span>{link.label}</span>
                 </span>
                 <span className="mobile-parent-chevron" aria-hidden="true">⌄</span>
@@ -190,15 +205,11 @@ export function SiteHeader() {
             </Link>
           )
           }
-          {index === 1 && (
+          {index === 3 && (
             <>
               <a className="mobile-stray-sheep" href="/stray-sheep" onClick={closeMobileMenu}>
                 <Image src="/stray-sheep-glasses.png" alt="" width={90} height={34} />
                 <span>Stray Sheep</span>
-              </a>
-              <a className="mobile-metalkimia" href="/mpa/transmuta/pulsus-fractum?entry=mpa" onClick={closeMobileMenu}>
-                <Image src="/escuela-metalkimia-seal.png" alt="" width={52} height={52} />
-                <span>Escuela de Metalkimia</span>
               </a>
             </>
           )}
