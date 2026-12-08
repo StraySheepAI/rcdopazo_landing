@@ -154,7 +154,7 @@ export default function Home() {
                 <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
               </article>
               <article className="node-card reveal">
-                <Link href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/ego-sum-seal.png" alt="EgoSUM" width={90} height={90} style={{objectFit:"contain"}} /></Link>
+                <Link href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/ego-sum-vigente.svg" alt="EgoSUM" width={90} height={90} style={{objectFit:"contain"}} /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
                 <p>{locale === "es" ? "Filosofía metalkímica, investigación, experimentación y formación." : "Metalkimia philosophy, research, experimentation and education."}</p>
@@ -239,7 +239,7 @@ export default function Home() {
               </div>
               <div className="note-card" id="ego-sum">
                 <p className="note-kicker">Ego SUM</p>
-                <Image className="ego-sum-emblem" src="/ego-sum-seal.png" alt="Ego SUM" width={220} height={220} />
+                <Image className="ego-sum-emblem" src="/ego-sum-vigente.svg" alt="Ego SUM" width={220} height={220} />
                 <h3>{t.revelacion.correspondencesTitle}</h3>
                 <p>{t.revelacion.correspondencesBody}</p>
                 <p className="fragment-closing">{t.revelacion.integrationQuote}</p>
