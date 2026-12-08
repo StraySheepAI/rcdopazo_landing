@@ -10,9 +10,8 @@ import { useLanguage } from "../../lib/i18n/LanguageContext";
 export default function QueEsMpaPage() {
   const { t } = useLanguage();
   const territories = [
-    { href: "/mpa/universe", label: "Evigila", symbol: "/mpa-coin-evigila.png" },
+    { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-coin-evigila.png" },
     { href: "/mpa/portal", label: "Lude", symbol: "/lude-seal.png" },
-    { href: "/mpa/ego-sum", label: "Ego SUM", symbol: "/ego-sum-seal.png" },
   ];
   return (
     <>
@@ -53,7 +52,8 @@ export default function QueEsMpaPage() {
             <div className="mpa-related-out">
               <span>{t.mpa.relatedTitle}</span>
               <Link href="/mpa/publishing-house">{t.nav.mpaPublishingHouse} <b>→</b></Link>
-              <a href="https://mpaflow.com">{t.nav.mpaFlow} <b>↗</b></a>
+              <Link href="/mpa/ego-sum">EgoSUM <b>→</b></Link>
+              <a href="https://consulting.rociodopazo.com">{t.nav.mpaFlow} <b>↗</b></a>
             </div>
           </div>
         </section>
