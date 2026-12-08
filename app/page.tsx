@@ -16,7 +16,7 @@ import { getVisibleContactChannels } from "./lib/contact";
 
 export default function Home() {
   const mainRef = useRef<HTMLElement>(null);
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const contactChannels = getVisibleContactChannels();
   const [openPanel, setOpenPanel] = useState<"revelation" | "polaris" | "about" | null>(null);
   const [obraFilter, setObraFilter] = useState<"destacadas" | "todas" | string>("destacadas");
@@ -127,6 +127,40 @@ export default function Home() {
               <div className="hero-field">
                 <ArchitectureField />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SISTEMAS — tres expresiones de una misma mirada. */}
+        <section className="section" id="dimensiones">
+          <div className="container">
+            <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
+            <h2>{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
+            <div className="gradient-rule" />
+            <div className="nodes-grid">
+              <article className="node-card reveal">
+                <Link href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-general-logo.png" alt="MPA" width={90} height={90} style={{objectFit:"contain"}} /></Link>
+                <span>{locale === "es" ? "Personas" : "People"}</span>
+                <h3>Magia para Atrevidos</h3>
+                <p>{locale === "es" ? "Experiencias, juego y herramientas para explorar y reconfigurar la vida." : "Experiences, play and tools to explore and reconfigure life."}</p>
+                <Link href="/mpa" className="home-section-link">{locale === "es" ? "Explorar MPA" : "Explore MPA"} →</Link>
+                <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
+              </article>
+              <article className="node-card reveal">
+                <a href="https://consulting.rociodopazo.com" aria-label="MPA Flow"><Image src="/mpa-flow-logo.png" alt="MPA Flow" width={90} height={90} style={{objectFit:"contain"}} /></a>
+                <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
+                <h3>MPA Flow</h3>
+                <p>{locale === "es" ? "Arquitectura, estrategia, tecnología y capacidades humanas mediante el método FLOW." : "Architecture, strategy, technology and human capabilities through the FLOW method."}</p>
+                <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
+              </article>
+              <article className="node-card reveal">
+                <Link href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/ego-sum-seal.png" alt="EgoSUM" width={90} height={90} style={{objectFit:"contain"}} /></Link>
+                <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
+                <h3>EgoSUM</h3>
+                <p>{locale === "es" ? "Filosofía metalkímica, investigación, experimentación y formación." : "Metalkimia philosophy, research, experimentation and education."}</p>
+                <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
+                <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
+              </article>
             </div>
           </div>
         </section>
@@ -348,27 +382,7 @@ export default function Home() {
         </section>
         */}
 
-        {/* DIMENSIONES — dos expresiones de una misma mirada. */}
-        <section className="section" id="dimensiones">
-          <div className="container">
-            <p className="section-kicker">{t.dimensiones.kicker}</p>
-            <h2>{t.dimensiones.title}</h2>
-            <div className="gradient-rule" />
-            <div className="nodes-grid">
-              <article className="node-card reveal">
-                <span>MPA</span>
-                <h3>{t.dimensiones.mpaLabel}</h3>
-                <p>{t.dimensiones.mpaBody}</p>
-                <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW <span aria-hidden="true">→</span></Link>
-              </article>
-              <article className="node-card reveal">
-                <span>FLOW</span>
-                <h3>{t.dimensiones.flowLabel}</h3>
-                <p>{t.dimensiones.flowBody}</p>
-              </article>
-            </div>
-          </div>
-        </section>
+
 
         {/* CONTACTO — canales centralizados en lib/contact.ts. Página
             personal, contacto propio: no se comparte con MPA Flow ni con
