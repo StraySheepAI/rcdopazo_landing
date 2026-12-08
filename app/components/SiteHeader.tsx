@@ -31,7 +31,6 @@ export function SiteHeader() {
       logo: "/mpa-general-logo.png",
       children: [
         { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa },
-        { href: "/mpa/universe", label: t.nav.mpaUniverse },
         { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · ETV FLOW" },
         { href: "https://evigilatarot.rociodopazo.com/tarot", label: t.nav.mpaEvigila },
         { href: "/mpa/publishing-house", label: t.nav.mpaPublishingHouse },
@@ -42,7 +41,7 @@ export function SiteHeader() {
       label: "MPA Flow",
       logo: "/mpa-flow-logo.png",
       children: [
-        { href: "https://consulting.rociodopazo.com", label: "RD Consulting" },
+        { href: "https://consulting.rociodopazo.com", label: "RD Consulting · Consultoría" },
         { href: "https://consulting.rociodopazo.com/flow-systems/", label: "Flow Systems" },
         { href: "https://consulting.rociodopazo.com/flow-potentia/", label: "Flow Potentia" },
       ],
