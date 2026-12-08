@@ -147,7 +147,6 @@ export default function Home() {
                 <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
               </article>
               <article className="node-card reveal">
-                <div aria-hidden="true" style={{height:90,display:"grid",placeItems:"center",fontSize:28,letterSpacing:3}}>FLOW</div>
                 <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
                 <h3>MPA Flow</h3>
                 <p>{locale === "es" ? "Arquitectura, estrategia, tecnología y capacidades humanas mediante el método FLOW." : "Architecture, strategy, technology and human capabilities through the FLOW method."}</p>
