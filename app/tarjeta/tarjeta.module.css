@@ -1,6 +1,6 @@
 .screen{min-height:100svh;display:grid;place-items:center;padding:20px 14px;background:radial-gradient(ellipse at 70% 8%,#392056 0%,transparent 56%),radial-gradient(ellipse at 10% 88%,#491535 0%,transparent 57%),#10021a;color:#f3eaf4;font:16px system-ui,sans-serif}
 .card{width:min(100%,29rem);padding:clamp(20px,5vw,32px);text-align:center;border:1px solid #967b4590;border-radius:22px;background:linear-gradient(150deg,#211030ee,#16091f);box-shadow:0 22px 80px #08020b90}
-.symbol{display:block;margin:0 auto 6px;width:100px;height:63px;object-fit:contain;object-position:center}
+.symbol{display:block;margin:0 auto -8px;width:112px;height:auto;clip-path:inset(0 0 18% 0)}
 .eyebrow{margin:0 0 5px;color:#e4cc99;text-transform:uppercase;letter-spacing:.22em;font-weight:650;font-size:11px}
 .card h1{margin:0;font:500 clamp(2.4rem,10vw,3.7rem)/.98 "Cormorant Garamond",Georgia,serif;color:#f0bad5}
 .bio{margin:10px 0 20px;font-size:.92rem;color:#e1d0e3;line-height:1.45}
