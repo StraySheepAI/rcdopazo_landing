@@ -9,7 +9,8 @@ import styles from "./portfolio.module.css";
 
 const copy = {
   es: {
-    eyebrow: "R.C. Dopazo · Escritora · Ilustradora · Vision Builder",
+    eyebrow: "Espacio creativo · R.C. Dopazo",
+    world: "Entrar al mundo 3D", more: "Más", professional: "Portfolio profesional", voice: "Voz y expresión", voiceBody: "Enciende tu Voz: exploración de la voz, el canto y la expresión.", music: "Música", musicBody: "El universo sonoro de Rocío Dopazo y Magia para Atrevidos.",
     title: "Construyo nuevas formas de ver, narrar y jugar.",
     intro: "Soy R.C. Dopazo, escritora, ilustradora, diseñadora de experiencias y Vision Builder. Traduzco una intención en un sistema visual, narrativo o lúdico capaz de expresar lo que todavía no encontraba su forma.",
     pdf: "Descargar dossier breve",
@@ -47,7 +48,8 @@ const copy = {
     contact: "Conversar sobre un proyecto",
   },
   en: {
-    eyebrow: "R.C. Dopazo · Writer · Illustrator · Vision Builder",
+    eyebrow: "Creative space · R.C. Dopazo",
+    world: "Enter the 3D world", more: "More", professional: "Professional portfolio", voice: "Voice and expression", voiceBody: "Enciende tu Voz: explore voice, singing and expression.", music: "Music", musicBody: "The sound of Rocío Dopazo and Magia para Atrevidos.",
     title: "I build new ways of seeing, narrating and playing.",
     intro: "I'm R.C. Dopazo, writer, illustrator, experience designer and Vision Builder. I translate an intention into a visual, narrative or playful system capable of expressing what had not yet found its form.",
     pdf: "Download short portfolio",
@@ -100,22 +102,18 @@ export default function PortfolioCreativoPage() {
             <h1>{t.title}</h1>
             <p className={styles.lead}>{t.intro}</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="/portfolio-creativo/rocio-dopazo-portfolio-creativo.pdf" download>{t.pdf} ↓</a>
+              <a className={styles.primary} href={`https://portfolio.rociodopazo.com/creativo?lang=${locale}`}>{t.world} ↗</a>
               <a className={styles.secondary} href="#proyectos">{t.explore} →</a>
             </div>
+            <details className={styles.more}>
+              <summary>{t.more}</summary>
+              <a href={`https://portfolio.rociodopazo.com/?lang=${locale}`}>{t.professional} ↗</a>
+              <a href="/portfolio-creativo/rocio-dopazo-portfolio-creativo.pdf" download>{t.pdf} ↓</a>
+            </details>
           </div>
           <figure className={styles.heroVisionImage}>
             <Image src="/portfolio-creativo/portfolio-creativo-hero.png" alt="Mujer escribiendo frente a un libro abierto del que emergen las cartas, caminos, símbolos y portales del universo creativo MPA" width={690} height={962} priority sizes="(max-width: 900px) 92vw, 44vw" />
           </figure>
-        </section>
-
-        <section className={styles.vision}>
-          <div>
-            <p className={styles.kicker}>{t.visionKicker}</p>
-            <h2>{t.visionTitle}</h2>
-            <p>{t.visionBody}</p>
-          </div>
-          <ol>{t.services.map((service, index) => <li key={service}><span>{String(index + 1).padStart(2, "0")}</span>{service}</li>)}</ol>
         </section>
 
         <section className={styles.projects} id="proyectos">
@@ -187,6 +185,20 @@ export default function PortfolioCreativoPage() {
               <Image className={styles.gamesTarot} src="/portfolio-creativo/products/evigila-universo-completo.png" alt="Universo de juego del Tarot EVIGILA" width={1536} height={1024} sizes="40vw" />
             </div>
           </article>
+        </section>
+
+        <section className={styles.creativeMedia} aria-label={locale === "es" ? "Voz y música" : "Voice and music"}>
+          <div><h2>{t.voice}</h2><p>{t.voiceBody}</p><Link href="/mpa/enciende-tu-voz">Enciende tu Voz →</Link></div>
+          <div><h2>{t.music}</h2><p>{t.musicBody}</p><Link href="/obras?filtro=musica">{locale === "es" ? "Explorar música" : "Explore music"} →</Link></div>
+        </section>
+
+        <section className={styles.vision}>
+          <div>
+            <p className={styles.kicker}>{t.visionKicker}</p>
+            <h2>{t.visionTitle}</h2>
+            <p>{t.visionBody}</p>
+          </div>
+          <ol>{t.services.map((service, index) => <li key={service}><span>{String(index + 1).padStart(2, "0")}</span>{service}</li>)}</ol>
         </section>
 
         <section className={styles.writing}>

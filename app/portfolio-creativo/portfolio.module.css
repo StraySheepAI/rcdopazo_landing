@@ -171,3 +171,16 @@
   .gameGallery .gamesTarot { height: auto; max-height: 240px; }
   .vision, .writing, .contact { padding-inline: 22px; }
 }
+
+/* Keep the creative entrance and the direct work route usable without the 3D scene. */
+.more{margin-top:18px;color:var(--plum);font:650 .88rem/1.5 system-ui,sans-serif}
+.more summary{width:max-content;cursor:pointer;padding:7px 4px;list-style:revert}
+.more a{display:block;width:fit-content;margin-top:6px;color:var(--plum);text-underline-offset:3px}
+.more :focus-visible,.more summary:focus-visible,.creativeMedia a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.projects{scroll-margin-top:95px}
+.creativeMedia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(20px,5vw,70px) max(6vw,22px);background:#f2e4eb;color:var(--plum)}
+.creativeMedia>div{border:1px solid #9e6f8166;border-radius:15px;padding:clamp(18px,3vw,38px);background:#fff9fb}
+.creativeMedia h2{margin:0;font:600 clamp(2rem,4vw,3.4rem)/1 "Cormorant Garamond",Georgia,serif}
+.creativeMedia p{line-height:1.5;margin:10px 0;color:#503e52}
+.creativeMedia a{display:inline-flex;align-items:center;min-height:44px;color:var(--plum);text-underline-offset:3px}
+@media(max-width:600px){.creativeMedia{grid-template-columns:1fr}.hero{min-height:auto}.heroVisionImage{width:min(76vw,360px)}.more{margin-top:12px}}
