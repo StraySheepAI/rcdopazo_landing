@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PERSONAL_EMAIL } from "../lib/contact";
 import styles from "./tarjeta.module.css";
 
@@ -18,7 +19,7 @@ export default function TarjetaPersonal() {
   return (
     <main className={styles.screen}>
       <article className={styles.card} aria-labelledby="rocio-personal-name">
-        <div className={styles.orbit} aria-hidden="true"><span>✧</span></div>
+        <Image className={styles.symbol} src="/RD_Brillante_Web.webp" width={1600} height={1293} alt="" unoptimized priority />
         <p className={styles.eyebrow}>Tarjeta personal</p>
         <h1 id="rocio-personal-name">Rocío Dopazo</h1>
         <p className={styles.bio}>Autora, artista y creadora de Magia para Atrevidos.</p>
