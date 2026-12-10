@@ -1,0 +1,16 @@
+.screen{min-height:100svh;display:grid;place-items:center;padding:20px 14px;background:radial-gradient(ellipse at 70% 8%,#392056 0%,transparent 56%),radial-gradient(ellipse at 10% 88%,#491535 0%,transparent 57%),#10021a;color:#f3eaf4;font:16px system-ui,sans-serif}
+.card{width:min(100%,29rem);padding:clamp(20px,5vw,32px);text-align:center;border:1px solid #967b4590;border-radius:22px;background:linear-gradient(150deg,#211030ee,#16091f);box-shadow:0 22px 80px #08020b90}
+.orbit{margin:0 auto 13px;width:58px;height:44px;border:1px solid #a58a59;border-radius:50%;display:grid;place-items:center;transform:rotate(-18deg);color:#e3a7bc}.orbit span{font:30px/1 Georgia;transform:rotate(18deg)}
+.eyebrow{margin:0 0 5px;color:#e4cc99;text-transform:uppercase;letter-spacing:.22em;font-weight:650;font-size:11px}
+.card h1{margin:0;font:500 clamp(2.4rem,10vw,3.7rem)/.98 "Cormorant Garamond",Georgia,serif;color:#f0bad5}
+.bio{margin:10px 0 20px;font-size:.92rem;color:#e1d0e3;line-height:1.45}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card a{text-decoration:none;color:#f3eaf4}
+.actions a{min-height:46px;padding:8px 6px;border:1px solid #b6986a88;display:grid;place-items:center;border-radius:9px;font-size:.85rem;font-weight:650}
+.actions a:first-child{background:linear-gradient(115deg,#a9843a,#e3cc94 55%,#b39a61);color:#1c0f24}
+.projects{display:grid;gap:7px;position:static;margin:18px 0 6px;text-align:left}
+.projects a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:52px;padding:8px 11px;border:1px solid #80668480;border-radius:9px;background:#281733;font-size:.88rem}
+.projects strong,.projects small{display:block}.projects strong{color:#f0bad5}.projects small{color:#e1d0e3;font-size:.75rem;margin-top:2px}
+.card .mail{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#e4cc99;font-size:.85rem}
+.card a:focus-visible{outline:2px solid #f0bad5;outline-offset:3px}
+@media(max-width:340px){.actions{grid-template-columns:1fr}}
