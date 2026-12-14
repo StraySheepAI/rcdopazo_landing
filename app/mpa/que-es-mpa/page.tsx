@@ -19,7 +19,7 @@ export default function QueEsMpaPage() {
       <Cosmos />
       <SiteHeader />
 
-      <main>
+      <main className="rd-editorial-page">
         <section className="page-hero">
           <div className="container">
             <nav className="breadcrumb">

@@ -2134,3 +2134,15 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
 }
 .rd-editorial-page .fragment-prose .fragment-epigraph :is(blockquote,figcaption),
 .rd-editorial-page .fragment-prose .fragment-closing{color:var(--rd-editorial-copy)}
+
+
+#top :is(.contact-intro,.home-panel-trigger small){color:var(--rd-editorial-copy)}
+#top :is(.contact-intro,#distincion .revelation-note p:not(.note-kicker,.fragment-closing),#polaris .polaris-note),
+.rd-editorial-page .obras-empty,
+.school-visitor .school-campus-copy > span{
+  font-family:var(--rd-editorial-face);
+  font-size:clamp(1.13rem,1.6vw,1.28rem);
+  line-height:1.48;
+  font-weight:600;
+  color:var(--rd-editorial-copy);
+}
