@@ -60,6 +60,12 @@ export default async function Reto({ searchParams }: { searchParams: Promise<{ c
             <div className={styles.grados}>{grados.map((grado) => <article key={grado.name}><p className={styles.kicker}>{grado.days}</p><h3>{grado.name}</h3><strong>{grado.horizon}</strong><p>{grado.action}</p></article>)}</div>
             <a className={styles.action} href={retoPath + '/material/guia'} download>Descargar la guía (PDF) ↓</a>
           </section>
+          <section className={styles.panel} aria-labelledby="reto-en-vivo">
+            <p className={styles.kicker}>Club MPA · Acompañamiento</p>
+            <h2 id="reto-en-vivo">Los miércoles, practicamos en vivo</h2>
+            <p>Nos encontramos unos 20 minutos para hacer juntos la práctica del reto. Podés venir a practicar, traer una duda o compartir lo que observaste. No hace falta contar tu objetivo ni hablar si preferís escuchar.</p>
+            <p>El horario lo compartimos en la comunidad del Club MPA.</p>
+          </section>
         </>
       )}
       <footer className={styles.signature} aria-label="Quién propone el reto">
