@@ -38,14 +38,9 @@ export function SiteHeader() {
       ],
     },
     {
-      href: "https://consulting.rociodopazo.com",
-      label: "MPA Flow",
-      kind: "text",
-      children: [
-        { href: "https://consulting.rociodopazo.com", label: locale === "es" ? "RD Consulting · Consultoría" : "RD Consulting" },
-        { href: "https://consulting.rociodopazo.com/flow-systems/", label: "Flow Systems" },
-        { href: "https://consulting.rociodopazo.com/flow-potentia/", label: "Flow Potentia" },
-      ],
+      href: "https://consulting.rociodopazo.com/",
+      label: locale === "es" ? "Consultoría" : "Consulting",
+      logo: "/rd-consulting-nav.png",
     },
     {
       href: "/mpa/ego-sum",
@@ -122,7 +117,7 @@ export function SiteHeader() {
               </div>
             ) : (
               <Link href={link.href}>
-                {link.label}
+                {link.logo && <Image className="nav-direct-mark" src={link.logo} alt="" width={30} height={30} unoptimized />}{link.label}
               </Link>
             )}
             </Fragment>
@@ -180,7 +175,7 @@ export function SiteHeader() {
             </div>
           ) : (
             <Link href={link.href} onClick={closeMobileMenu}>
-              {link.label}
+              {link.logo && <Image className="nav-direct-mark" src={link.logo} alt="" width={30} height={30} unoptimized />}{link.label}
             </Link>
           )
           }
