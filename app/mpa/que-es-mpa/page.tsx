@@ -8,10 +8,11 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { useLanguage } from "../../lib/i18n/LanguageContext";
 
 export default function QueEsMpaPage() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const territories = [
-    { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-coin-evigila.png" },
+    { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-universe-umbral.svg" },
     { href: "/mpa/portal", label: "Lude", symbol: "/lude-seal.png" },
+    { href: "/stray-sheep", label: "Stray Sheep", symbol: "/stray-sheep-glasses.png" },
   ];
   return (
     <>
@@ -41,7 +42,7 @@ export default function QueEsMpaPage() {
             <p>{t.mpa.queEsMpaBody1}</p>
             <p>{t.mpa.queEsMpaBody2}</p>
             <p>{t.mpa.queEsMpaBody3}</p>
-            <nav className="mpa-symbol-gateway" aria-label="Territorios MPA">
+            <nav className="mpa-symbol-gateway" aria-label={locale === "es" ? "Territorios MPA" : "MPA worlds"}>
               {territories.map((territory) => (
                 <Link href={territory.href} key={territory.href} aria-label={territory.label}>
                   <Image src={territory.symbol} alt="" width={240} height={240} />
@@ -52,8 +53,7 @@ export default function QueEsMpaPage() {
             <div className="mpa-related-out">
               <span>{t.mpa.relatedTitle}</span>
               <Link href="/mpa/publishing-house">{t.nav.mpaPublishingHouse} <b>→</b></Link>
-              <Link href="/mpa/ego-sum">EgoSUM <b>→</b></Link>
-              <a href="https://consulting.rociodopazo.com">{t.nav.mpaFlow} <b>↗</b></a>
+              <Link href="/mpa/enciende-tu-voz">Enciende tu Voz <b>→</b></Link>
             </div>
           </div>
         </section>

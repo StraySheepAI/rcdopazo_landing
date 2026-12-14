@@ -2068,3 +2068,7 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
 .rd-ego-sum .destello-card button:not(.secondary):is(:hover,:focus-visible){
   box-shadow:0 13px 30px -14px rgba(182,147,89,.83),inset 0 1px 0 rgba(221,199,165,.68)
 }
+
+.nav-territory-mark{display:inline-block;vertical-align:middle;width:48px;height:20px;object-fit:contain;margin-inline-end:.6rem}
+.pillar-link-symbol.mpa-voice-cover{object-fit:cover;border-radius:50%;border:1px solid rgba(150,123,69,.62);aspect-ratio:1}
+.rd-about-professional>.home-section-link{margin-top:16px}

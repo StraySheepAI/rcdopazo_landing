@@ -344,6 +344,9 @@ export default function Home() {
                     {t.sobreRC.mensajeCta} <span aria-hidden="true">→</span>
                   </Link>
                 </div>
+                <div className="rd-about-professional">
+                  <a className="home-section-link" href={`https://portfolio.rociodopazo.com/?lang=${locale}`}>{locale === "es" ? "Ver portfolio profesional" : "See professional portfolio"} ↗</a>
+                </div>
               </div>
               <div className="about-photo">
                 <Image src="/rc-bio-photo.jpg" alt="R.C. Dopazo" width={1000} height={1333} />

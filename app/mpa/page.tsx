@@ -12,9 +12,8 @@ export default function MpaPage() {
 
   const BRANDS = [
     { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa, symbol: "/mpa-simbolo-dorado.webp" },
-    { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-universe-logo.png" },
-    { href: "/mpa/ego-sum", label: "EgoSUM", symbol: "/egosum-simbolo-oro.webp" },
-    { href: "https://consulting.rociodopazo.com/", label: "MPA Flow · RD Consulting", symbol: "/mpa-flow-oro-suave.webp" },
+    { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-universe-umbral.svg" },
+    { href: "/stray-sheep", label: "Stray Sheep", symbol: "/stray-sheep-glasses.png" },
     { href: "/mpa/publishing-house", label: t.nav.mpaPublishingHouse, symbol: "/mpa-publishing-house-logo.png" },
   ];
 
@@ -59,7 +58,7 @@ export default function MpaPage() {
             <div className="pillar-links mpa-brand-grid">
               <Link className="pillar-link-card" href="/mpa/enciende-tu-voz">
                 <b aria-hidden="true">✦</b>
-                <Image className="pillar-link-symbol" src="/mpa-simbolo-dorado.webp" alt="" width={240} height={240} sizes="(max-width: 700px) 100px, 130px" />
+                <Image className="pillar-link-symbol mpa-voice-cover" src="/etv/assets/etv-luz-interior.jpg" alt="" width={240} height={240} sizes="(max-width: 700px) 100px, 130px" />
                 <div className="pillar-link-copy"><h3>Enciende tu Voz</h3><small>{locale === "es" ? "Entrenamiento vocal · ETV FLOW" : "Voice training · ETV FLOW"}</small></div>
                 <span className="arrow" aria-hidden="true">→</span>
               </Link>

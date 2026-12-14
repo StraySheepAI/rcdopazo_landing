@@ -32,7 +32,8 @@ export function SiteHeader() {
       children: [
         { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa },
         { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · ETV FLOW" },
-        { href: "https://evigilatarot.rociodopazo.com/tarot", label: t.nav.mpaEvigila },
+        { href: "https://evigilatarot.rociodopazo.com/tarot", label: "Tarot Evigila" },
+        { href: "/stray-sheep", label: "Stray Sheep", logo: "/stray-sheep-glasses.png" },
         { href: "/mpa/publishing-house", label: t.nav.mpaPublishingHouse },
       ],
     },
@@ -56,8 +57,8 @@ export function SiteHeader() {
       ],
     },
     {
-      href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`,
-      label: "Vision Builder Portfolio",
+      href: "/portfolio-creativo",
+      label: locale === "es" ? "Portfolio creativo" : "Creative portfolio",
       kind: "text",
     },
     { href: "/#sobre", label: t.nav.sobreRC },
@@ -95,7 +96,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="nav-links">
-          {NAV_LINKS.map((link, index) => (
+          {NAV_LINKS.map((link) => (
             <Fragment key={link.href}>
             {link.children ? (
               <div className="nav-item">
@@ -115,7 +116,7 @@ export function SiteHeader() {
                       </div>
                     </div>
                   ) : (
-                    <a key={child.href} href={child.href}>{child.label}{child.href.startsWith("http") ? " ↗" : ""}</a>
+                    <a key={child.href} href={child.href}>{child.logo && <Image className="nav-territory-mark" src={child.logo} alt="" width={48} height={20} />}{child.label}{child.href.startsWith("http") ? " ↗" : ""}</a>
                   ))}
                 </div>
               </div>
@@ -123,14 +124,6 @@ export function SiteHeader() {
               <Link href={link.href}>
                 {link.label}
               </Link>
-            )}
-            {index === 3 && (
-              <>
-                <a className="nav-stray-sheep" href="/stray-sheep" aria-label="Stray Sheep" title="Stray Sheep">
-                  <Image src="/stray-sheep-glasses.png" alt="" width={120} height={44} />
-                  <span role="tooltip">Stray Sheep</span>
-                </a>
-              </>
             )}
             </Fragment>
           ))}
@@ -156,7 +149,7 @@ export function SiteHeader() {
       </div>
 
       <div id="mobile-menu" className={`mobile-menu${menuOpen ? " open" : ""}`}>
-        {NAV_LINKS.map((link, index) => (
+        {NAV_LINKS.map((link) => (
           <Fragment key={link.href}>
           {link.children ? (
             <div className={`mobile-nav-group${mobileSection === link.href ? " expanded" : ""}`}>
@@ -180,7 +173,7 @@ export function SiteHeader() {
                       {child.children.map((nested) => <a className="mobile-grandchild" key={nested.href} href={nested.href} onClick={closeMobileMenu}>{nested.label}{nested.href.startsWith("http") ? " ↗" : ""}</a>)}
                     </div>
                   ) : (
-                    <a className="mobile-child" key={child.href} href={child.href} onClick={closeMobileMenu}>{child.label}{child.href.startsWith("http") ? " ↗" : ""}</a>
+                    <a className="mobile-child" key={child.href} href={child.href} onClick={closeMobileMenu}>{child.logo && <Image className="nav-territory-mark" src={child.logo} alt="" width={48} height={20} />}{child.label}{child.href.startsWith("http") ? " ↗" : ""}</a>
                   ))}
                 </div>
               )}
@@ -191,14 +184,6 @@ export function SiteHeader() {
             </Link>
           )
           }
-          {index === 3 && (
-            <>
-              <a className="mobile-stray-sheep" href="/stray-sheep" onClick={closeMobileMenu}>
-                <Image src="/stray-sheep-glasses.png" alt="" width={90} height={34} />
-                <span>Stray Sheep</span>
-              </a>
-            </>
-          )}
           </Fragment>
         ))}
       </div>

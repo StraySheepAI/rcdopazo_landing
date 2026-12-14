@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
@@ -93,6 +93,25 @@ export default function PortfolioCreativoPage() {
   const { locale } = useLanguage();
   const t = copy[locale];
   const galleryRef = useRef<HTMLElement>(null);
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const [frames, setFrames] = useState<{ src: string; alt: string }[]>([]);
+  const [frame, setFrame] = useState(0);
+  const openGallery = (id: string) => {
+    const article = document.getElementById(id);
+    const dialog = viewerRef.current;
+    if (!article || !dialog || dialog.open) return;
+    const images = Array.from(article.querySelectorAll<HTMLImageElement>("img")).flatMap((item) => {
+      const served = new URL(item.getAttribute("src") || item.currentSrc || "", window.location.origin);
+      const raw = served.pathname === "/_next/image" ? served.searchParams.get("url") : served.pathname;
+      return raw?.startsWith("/portfolio-creativo/") ? [{ src: raw, alt: item.alt }] : [];
+    });
+    if (!images.length) return;
+    setFrames(images);
+    setFrame(0);
+    dialog.showModal();
+  };
+  const moveFrame = (step: number) => setFrame((index) => frames.length ? (index + step + frames.length) % frames.length : 0);
+  const caption = locale === "es" ? "Ver imágenes en detalle" : "See images in detail";
   const chapters = [
     ["libro-y-miniapp", locale === "es" ? "Libro y miniapp" : "Book and mini app"],
     ["evigila-tarot", "EVIGILA Tarot"],
@@ -147,7 +166,6 @@ export default function PortfolioCreativoPage() {
             </div>
             <details className={styles.more}>
               <summary>{t.more}</summary>
-              <a href={`https://portfolio.rociodopazo.com/?lang=${locale}`}>{t.professional} ↗</a>
               <a href="/portfolio-creativo/rocio-dopazo-portfolio-creativo.pdf" download>{t.pdf} ↓</a>
             </details>
           </div>
@@ -163,11 +181,12 @@ export default function PortfolioCreativoPage() {
             <nav className={styles.chapterNav} aria-label={locale === "es" ? "Ir a una obra" : "Jump to a work"}>
               {chapters.map(([id, name]) => <a href={"#" + id} key={id}>{name} <span aria-hidden="true">↓</span></a>)}
             </nav>
+            <Link className={styles.allWorks} href="/obras?filtro=todas">{locale === "es" ? "Ver todas las obras" : "See all works"} →</Link>
           </header>
 
           <article id="libro-y-miniapp" className={`${styles.project} ${styles.embole}`} data-creative-project>
-            <div className={styles.projectText}><p className={styles.kicker}>{t.emboleKicker}</p><h3>{t.emboleTitle}</h3><p>{t.emboleBody}</p><Link href="/mpa/publishing-house/stray-sheep-collection">Abrir universo →</Link></div>
-            <div className={styles.emboleGallery}>
+            <div className={styles.projectText}><p className={styles.kicker}>{t.emboleKicker}</p><h3>{t.emboleTitle}</h3><p>{t.emboleBody}</p><Link href="/mpa/publishing-house/stray-sheep-collection">{locale === "es" ? "Abrir universo" : "Open the universe"} →</Link><button type="button" className={styles.artButton} onClick={() => openGallery("libro-y-miniapp")}>{caption} ↗</button></div>
+            <div className={`${styles.emboleGallery} ${styles.depthGallery}`} onPointerMove={followHeroLight} onPointerLeave={resetHeroLight}>
               <Image className={styles.book} src="/portfolio-creativo/embole-book-cover.png" alt="Ejemplar físico de ¡Qué Embole!" width={1086} height={1448} sizes="28vw" />
               <Image src="/portfolio-creativo/embole-book-bolas.png" alt="Doble página física de ¡Qué Embole! con personajes Bolas" width={1086} height={1448} sizes="28vw" />
               <Image src="/portfolio-creativo/embole-book-nigredo.png" alt="Doble página física del capítulo Nigredo" width={1086} height={1448} sizes="28vw" />
@@ -188,7 +207,7 @@ export default function PortfolioCreativoPage() {
           </article>
 
           <article id="evigila-tarot" className={`${styles.project} ${styles.tarot}`} data-creative-project>
-            <div className={styles.tarotGallery}>
+            <div className={`${styles.tarotGallery} ${styles.depthGallery}`} onPointerMove={followHeroLight} onPointerLeave={resetHeroLight}>
               <Image className={styles.tarotProductDeck} src="/portfolio-creativo/tarot-product-deck.png" alt="Producto físico del Tarot MPA: composición del mazo Infants" width={1152} height={1441} sizes="36vw" />
               <Image className={styles.tarotProductHarmonia} src="/portfolio-creativo/tarot-product-harmonia.png" alt="Producto físico del Tarot MPA: carta Harmonia Pactum" width={1152} height={1402} sizes="30vw" />
               <Image className={styles.tarotBack} src="/portfolio-creativo/tarot-back.png" alt="Contracara del sistema de cartas MPA" width={1004} height={1476} sizes="16vw" />
@@ -197,7 +216,7 @@ export default function PortfolioCreativoPage() {
               <Image className={styles.tarotDorso} src="/portfolio-creativo/products/evigila-dorso.png" alt="Dorso del sistema EVIGILA Tarot" width={1024} height={1536} sizes="14vw" />
               <Image className={styles.tarotCodex} src="/portfolio-creativo/codex-open-cutout.png" alt="Códex EVIGILA abierto como publicación impresa" width={1536} height={1024} sizes="46vw" />
             </div>
-            <div className={styles.projectText}><p className={styles.kicker}>{t.tarotKicker}</p><h3>{t.tarotTitle}</h3><p>{t.tarotBody}</p></div>
+            <div className={styles.projectText}><p className={styles.kicker}>{t.tarotKicker}</p><h3>{t.tarotTitle}</h3><p>{t.tarotBody}</p><button type="button" className={styles.artButton} onClick={() => openGallery("evigila-tarot")}>{caption} ↗</button></div>
           </article>
 
           <article className={`${styles.project} ${styles.products}`} data-creative-project>
@@ -212,8 +231,9 @@ export default function PortfolioCreativoPage() {
               <p className={styles.kicker}>{t.digitalKicker}</p>
               <h3>{t.digitalTitle}</h3>
               <p>{t.digitalBody}</p>
+              <button type="button" className={styles.artButton} onClick={() => openGallery("territorios-digitales")}>{caption} ↗</button>
             </div>
-            <div className={styles.digitalGallery}>
+            <div className={`${styles.digitalGallery} ${styles.depthGallery}`} onPointerMove={followHeroLight} onPointerLeave={resetHeroLight}>
               <Image className={styles.digitalUniverse} src="/portfolio-creativo/embole-digital-universo.png" alt="Vista del Universo Magia para Atrevidos" width={2048} height={1002} sizes="62vw" />
               <Image className={styles.digitalPortals} src="/portfolio-creativo/embole-digital-portales.png" alt="Sistema de portales y experiencias del Universo MPA" width={2048} height={986} sizes="48vw" />
               <Image className={styles.digitalMirror} src="/portfolio-creativo/embole-digital-espejo.png" alt="Experiencia narrativa del Espejo en el Universo MPA" width={1528} height={1446} sizes="28vw" />
@@ -221,8 +241,8 @@ export default function PortfolioCreativoPage() {
           </article>
 
           <article id="juegos" className={`${styles.project} ${styles.games}`} data-creative-project>
-            <div className={styles.projectText}><p className={styles.kicker}>{t.gamesKicker}</p><h3>{t.gamesTitle}</h3><p>{t.gamesBody}</p><Link href="/dima">Explorar DIMA →</Link></div>
-            <div className={styles.gameGallery}>
+            <div className={styles.projectText}><p className={styles.kicker}>{t.gamesKicker}</p><h3>{t.gamesTitle}</h3><p>{t.gamesBody}</p><button type="button" className={styles.artButton} onClick={() => openGallery("juegos")}>{caption} ↗</button><Link href="/dima">Explorar DIMA →</Link></div>
+            <div className={`${styles.gameGallery} ${styles.depthGallery}`} onPointerMove={followHeroLight} onPointerLeave={resetHeroLight}>
               <Image src="/stray-laboratorio.png" alt="Experiencia lúdica del universo Stray Sheep" width={715} height={944} sizes="30vw" />
               <Image src="/dima-machine-cutout-v1.png" alt="DIMA, dispositivo interactivo de palabras" width={1024} height={1536} sizes="30vw" />
               <Image className={styles.gamesTarot} src="/portfolio-creativo/products/evigila-universo-completo.png" alt="Universo de juego del Tarot EVIGILA" width={1536} height={1024} sizes="40vw" />
@@ -256,6 +276,23 @@ export default function PortfolioCreativoPage() {
           <p>{t.contactBody}</p>
           <Link href="/#contacto">{t.contact} →</Link>
         </section>
+        <dialog ref={viewerRef} className={styles.artViewer} aria-label={locale === "es" ? "Galería de detalle" : "Image detail gallery"} onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") { event.preventDefault(); moveFrame(-1); }
+          if (event.key === "ArrowRight") { event.preventDefault(); moveFrame(1); }
+        }}>
+          <div className={styles.artViewerBar}>
+            <p aria-live="polite">{frames.length ? frame + 1 + " / " + frames.length : ""}</p>
+            <button type="button" onClick={() => viewerRef.current?.close()}>{locale === "es" ? "Cerrar" : "Close"} ×</button>
+          </div>
+          {frames[frame] && <figure>
+            <Image src={frames[frame].src} alt={frames[frame].alt} width={1600} height={1600} sizes="90vw" unoptimized />
+            <figcaption>{frames[frame].alt}</figcaption>
+          </figure>}
+          {frames.length > 1 && <div className={styles.artViewerNav}>
+            <button type="button" onClick={() => moveFrame(-1)}>← {locale === "es" ? "Anterior" : "Previous"}</button>
+            <button type="button" onClick={() => moveFrame(1)}>{locale === "es" ? "Siguiente" : "Next"} →</button>
+          </div>}
+        </dialog>
       </main>
       <SiteFooter />
     </>

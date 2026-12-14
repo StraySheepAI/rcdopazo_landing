@@ -198,3 +198,21 @@
   .project[data-creative-arrived] .projectText,.creativeMedia[data-creative-arrived]{animation:editorial-arrival .58s ease-out both}
   @keyframes editorial-arrival{from{opacity:.78;translate:0 12px}to{opacity:1;translate:0 0}}
 }
+
+/* Keep original artwork and arrangement; add parallax and a separate close-up view. */
+.allWorks{display:inline-block;margin-top:17px;color:var(--plum);text-underline-offset:4px}
+.artButton{min-height:44px;margin:14px 10px 0 0;padding:8px 16px;border:1px solid #967B45;border-radius:999px;background:#fff9ef;color:var(--plum);font:600 .86rem/1.2 Arial,sans-serif;cursor:pointer}
+.artButton:is(:hover,:focus-visible){background:#ecdfe8;outline:2px solid #9c366c;outline-offset:2px}
+.artViewer{padding:clamp(12px,2vw,23px);width:min(880px,94vw);max-height:93dvh;overflow:auto;box-sizing:border-box;background:#1c0d20;color:#f3e7f0;border:1px solid #967B45;border-radius:18px}
+.artViewer::backdrop{background:rgba(12,5,15,.82)}
+.artViewerBar,.artViewerNav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.artViewerBar p{margin:0;color:#decba8}.artViewer figure{margin:12px 0;text-align:center}
+.artViewer img{display:block;margin:auto;width:100%;height:auto;max-height:64dvh;object-fit:contain}
+.artViewer figcaption{margin:8px 0 0;font-size:.85rem;line-height:1.4}
+.artViewer button{border:1px solid #A28B60;color:#f3e7f0;background:#322035;border-radius:8px;min-height:44px;padding:8px 13px;cursor:pointer}
+.artViewer button:focus-visible{outline:2px solid #df62a8;outline-offset:3px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .depthGallery{transform:perspective(1150px) rotateX(var(--vision-rx,0deg)) rotateY(var(--vision-ry,0deg));transform-style:preserve-3d;transition:transform .32s ease-out}
+ .depthGallery img{transition:transform .32s ease-out,scale .32s ease-out,translate .32s ease-out,filter .32s ease-out}
+ .depthGallery img:hover{scale:1.07;translate:0 -7px 28px;z-index:9;filter:drop-shadow(0 21px 23px rgba(27,11,27,.38))}
+}
