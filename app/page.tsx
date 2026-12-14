@@ -126,11 +126,12 @@ export default function Home() {
               </div>
               <div className="hero-portrait" aria-label="R.C. Dopazo">
                 <Image
-                  src="/rc-bio-photo.jpg"
+                  className="rd-hero-framed-photo"
+                  src="/rc-hero-retrato-luz.png"
                   alt="R.C. Dopazo"
                   fill
                   priority
-                  sizes="(max-width: 1000px) 80vw, 38vw"
+                  sizes="(max-width: 600px) 84vw, (max-width: 1000px) 92vw, (max-width: 1384px) 52vw, 720px"
                 />
                 <Image
                   className="hero-signature"

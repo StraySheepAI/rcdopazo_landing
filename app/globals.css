@@ -2158,3 +2158,11 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   letter-spacing:.065em;
   color:var(--rd-editorial-copy);
 }
+
+/* Frame only the new portrait; the signature and architecture stay above it. */
+.hero-portrait .rd-hero-framed-photo{
+  box-sizing:border-box;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  object-position:50% 6%;
+}
