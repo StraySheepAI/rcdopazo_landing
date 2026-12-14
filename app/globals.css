@@ -2093,3 +2093,7 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   line-height:1.55;
   color:#eadce6;
 }
+
+.fragment-prose .fragment-epigraph{margin:0 0 1.5rem;padding-inline-start:1rem;border-inline-start:1px solid #967b45}
+.fragment-prose .fragment-epigraph blockquote{margin:0;color:#ddd0ac;font:500 clamp(1.25rem,2.4vw,1.6rem)/1.35 'Cormorant Garamond',Georgia,serif}
+.fragment-prose .fragment-epigraph figcaption{margin-top:.4rem;color:#d6cad1;font-size:.9rem}

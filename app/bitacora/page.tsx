@@ -129,6 +129,12 @@ export default function BitacoraPage() {
 
               <div className="fragment-reveal" id="bitacora-fragmento-01" aria-hidden={!open} inert={!open}>
                 <div className="fragment-prose">
+                  {locale === "es" && (
+                    <figure className="fragment-epigraph">
+                      <blockquote>«…la comprensión de “yo soy” que es anterior a “yo soy esto” o “yo soy aquello”.»</blockquote>
+                      <figcaption>Eckhart Tolle, <cite>El poder del ahora</cite>, cap. 1.</figcaption>
+                    </figure>
+                  )}
                   {entry.body.map((paragraph, index) => (
                     <div key={index}>
                       <p>{paragraph}</p>
