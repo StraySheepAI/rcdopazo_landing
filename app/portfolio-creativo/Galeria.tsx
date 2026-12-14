@@ -130,12 +130,29 @@ export default function PortfolioCreativoGallery({ view }: { view: View }) {
   }, [setLocale]);
   const t = copy[locale];
   const [caseStep, setCaseStep] = useState(0);
-  const [desk, setDesk] = useState<"publicidad" | "folleto" | "editorial">("publicidad");
+  const [desk, setDesk] = useState<"publicidad" | "web" | "tarot" | "editorial">("publicidad");
+  const [webChoice, chooseWeb] = useState(0);
+  const [tarotChoice, chooseTarot] = useState(0);
+  const webCases = [
+    { name: "RD Consulting", preview: "https://consulting.rociodopazo.com/", href: "https://consulting.rociodopazo.com/",
+      es: ["Una web para orientar a organizaciones", "La estructura ayuda a distinguir qué tipo de transformación necesita una organización y por dónde empezar. La identidad y la navegación acompañan esa decisión."],
+      en: ["A website that guides organizations", "The structure helps a team distinguish what kind of transformation it needs and where to begin. The visual identity and navigation support that decision."] },
+    { name: "Enciende tu Voz", preview: "/mpa/enciende-tu-voz", href: "/mpa/enciende-tu-voz",
+      es: ["Una web para entrar a una experiencia", "Acá el diseño presenta el entrenamiento, muestra cómo se practica y da acceso a sus recursos. El ritmo de la página acompaña el paso de conocer la propuesta a participar."],
+      en: ["A website that opens into an experience", "Here the design introduces the training, shows how to practice, and provides access to its resources. The pace of the page supports the transition from discovery to participation."] },
+  ] as const;
+  const tarotCases = [
+    { file: "/portfolio-creativo/tarot-product-deck.png", es: ["El mazo", "Ilustración, composición y símbolos construyen un lenguaje visual común. Cada carta tiene que poder reconocerse sin perder su relación con el conjunto."], en: ["The deck", "Illustration, composition, and symbols build a shared visual language. Each card needs to stand on its own without losing its relationship to the deck."] },
+    { file: "/portfolio-creativo/codex-open-cutout.png", es: ["El Códex", "El diseño editorial lleva ese mismo lenguaje a una guía. La jerarquía y el ritmo de lectura acompañan la observación antes de interpretar."], en: ["The Codex", "The editorial design brings that visual language into a guide. Hierarchy and pacing support observation before interpretation."] },
+  ] as const;
+  const webCase = webCases[webChoice];
+  const tarotCase = tarotCases[tarotChoice];
   const [adStep, setAdStep] = useState(0);
   const ad = publicity[adStep];
   const studioModes = [
     { id: "publicidad", es: "Publicidad · La Madrid", en: "Advertising · La Madrid" },
-    { id: "folleto", es: "Folletería · Enciende tu Voz", en: "Brochure design · Enciende tu Voz" },
+    { id: "web", es: "Diseño web", en: "Web design" },
+    { id: "tarot", es: "Diseño de Tarot Evigila", en: "Tarot Evigila design" },
     { id: "editorial", es: "Editorial · ¡Qué Embole!", en: "Editorial design · ¡Qué Embole!" },
   ] as const;
   const viewUrl = (next: "diseno" | "indice", id: string) => "/portfolio-creativo?vista=" + next + "&lang=" + locale + "#" + id;
@@ -229,7 +246,7 @@ export default function PortfolioCreativoGallery({ view }: { view: View }) {
             {view === "diseno"
               ? <h1 id="studio-table-title">{locale === "es" ? "Mesa de diseño y comunicación" : "Design and communication table"}</h1>
               : <h2 id="studio-table-title">{locale === "es" ? "Mesa de diseño y comunicación" : "Design and communication table"}</h2>}
-            <p>{locale === "es" ? "Afiche, carrusel, folleto o libro: piezas que resuelven maneras distintas de hacer llegar una idea." : "Poster, carousel, brochure, or book: pieces that find different ways to get an idea across."}</p>
+            <p>{locale === "es" ? "Un afiche, un sitio, un mazo o un libro: cada pieza resuelve una manera distinta de hacer llegar una idea." : "A poster, a website, a deck, or a book: each piece finds a different way to get an idea across."}</p>
             <div className={styles.studioTabs} role="group" aria-label={locale === "es" ? "Tipos de trabajo" : "Types of work"}>
               {studioModes.map((item) => <button key={item.id} type="button" aria-pressed={desk === item.id} onClick={() => setDesk(item.id)}>{item[locale]}</button>)}
             </div>
@@ -244,13 +261,24 @@ export default function PortfolioCreativoGallery({ view }: { view: View }) {
               <div className={styles.studioTabs} role="group" aria-label={locale === "es" ? "Piezas de la campaña" : "Campaign pieces"}>
                 {publicity.map((item,index) => <button key={item.file} type="button" aria-pressed={adStep === index} onClick={() => setAdStep(index)}>{item[locale][0]}</button>)}
               </div>
-            </> : desk === "folleto" ? <>
-              <p className={styles.kicker}>{locale === "es" ? "Enciende tu Voz · Diseño de folleto" : "Enciende tu Voz · Brochure design"}</p>
-              <div className={styles.studioStory}>
-                <h2>{locale === "es" ? "Hacer visible el recorrido" : "Make the journey visible"}</h2>
-                <p>{locale === "es" ? "La pieza presenta un entrenamiento de voz y expresión. En vez de llenar la página de instrucciones, ordena la experiencia en cuatro pasos que se pueden leer de un vistazo." : "This piece introduces a voice and expression program. Rather than filling the page with instructions, it organizes the experience into four steps readers can see at a glance."}</p>
+            </> : desk === "web" ? <>
+              <p className={styles.kicker}>{locale === "es" ? "Diseño de páginas web" : "Website design"}</p>
+              <div className={styles.studioTabs} role="group" aria-label={locale === "es" ? "Proyectos web" : "Web projects"}>
+                {webCases.map((item,index) => <button key={item.name} type="button" aria-pressed={webChoice === index} onClick={() => chooseWeb(index)}>{item.name}</button>)}
               </div>
-              <Link className={styles.studioLink} href="/mpa/enciende-tu-voz">{locale === "es" ? "Conocer la experiencia" : "See the experience"} →</Link>
+              <div className={styles.studioStory} aria-live="polite">
+                <h2>{webCase[locale][0]}</h2><p>{webCase[locale][1]}</p>
+              </div>
+              <a className={styles.studioLink} href={webCase.href} target="_blank" rel="noreferrer">{locale === "es" ? "Abrir la página completa" : "Open the full website"} ↗</a>
+            </> : desk === "tarot" ? <>
+              <p className={styles.kicker}>{locale === "es" ? "Tarot Evigila · Diseño visual y editorial" : "Tarot Evigila · Visual and editorial design"}</p>
+              <div className={styles.studioTabs} role="group" aria-label={locale === "es" ? "Piezas de diseño del Tarot" : "Tarot design pieces"}>
+                {tarotCases.map((item,index) => <button key={item.file} type="button" aria-pressed={tarotChoice === index} onClick={() => chooseTarot(index)}>{item[locale][0]}</button>)}
+              </div>
+              <div className={styles.studioStory} aria-live="polite">
+                <h2>{tarotCase[locale][0]}</h2><p>{tarotCase[locale][1]}</p>
+              </div>
+              <a className={styles.studioLink} href={viewUrl("indice","evigila-tarot")}>{locale === "es" ? "Ver el caso completo" : "See the full case"} →</a>
             </> : <>
               <p className={styles.kicker}>{locale === "es" ? "¡Qué Embole! · Dirección de arte editorial" : "¡Qué Embole! · Editorial art direction"}</p>
               <div className={styles.studioTabs} role="group" aria-label={locale === "es" ? "Etapas del caso" : "Case stages"}>
@@ -267,14 +295,13 @@ export default function PortfolioCreativoGallery({ view }: { view: View }) {
             {desk === "publicidad" ? <figure key={ad.file} className={styles.studioPiece}>
               <Image src={`https://portfolio.rociodopazo.com/archive/${ad.file}`} alt={ad[locale][0] + " · Espacio La Madrid"} width={960} height={1120} unoptimized />
               <figcaption>{ad[locale][0]} · Espacio La Madrid</figcaption>
-            </figure> : desk === "folleto" ? <figure key="folleto" className={styles.studioPiece}>
-              <div className={styles.brochureSample} aria-label={locale === "es" ? "Muestra del diseño del folleto de Enciende tu Voz" : "Enciende tu Voz brochure design sample"}>
-                <div className={styles.brochureMark}><Image src="/mpa-simbolo-dorado.webp" width={58} height={58} alt="" unoptimized/><span>MAGIA PARA ATREVIDOS</span></div>
-                <p>DEL CANTO A LA RESONANCIA</p><h3>Enciende tu Voz</h3>
-                <em>Tu voz no tiene que parecerse a ninguna otra.</em>
-                <div className={styles.brochureSteps}><span>EVIGILA</span><span>LUDE</span><span>TRANSMUTA</span><span>INTEGRA</span></div>
-              </div>
-              <figcaption>{locale === "es" ? "Muestra de composición del folleto, sin información comercial." : "Brochure layout sample, without commercial details."}</figcaption>
+            </figure> : desk === "web" ? <figure key={webCase.name} className={`${styles.studioPiece} ${styles.websitePreview}`}>
+              <div className={styles.websiteBar}><span aria-hidden="true">•••</span><strong>{webCase.name}</strong></div>
+              <iframe src={webCase.preview} title={(locale === "es" ? "Vista previa del sitio: " : "Website preview: ") + webCase.name} loading="lazy" sandbox="allow-same-origin" referrerPolicy="strict-origin-when-cross-origin" />
+              <figcaption><a href={webCase.href} target="_blank" rel="noreferrer">{locale === "es" ? "Ver la página completa" : "Open the full website"} ↗</a></figcaption>
+            </figure> : desk === "tarot" ? <figure key={tarotCase.file} className={styles.studioPiece}>
+              <Image src={tarotCase.file} alt={tarotCase[locale][0] + " · Tarot Evigila"} width={1200} height={1200} sizes="(max-width: 820px) 88vw, 39vw"/>
+              <figcaption>{tarotCase[locale][0]} · Tarot Evigila</figcaption>
             </figure> : <figure key={workStage.id} className={styles.studioPiece}>
               <Image src={workStage.image} alt={workStage[locale][3]} width={1000} height={1000} sizes="(max-width: 820px) 88vw, 39vw"/>
               <figcaption>{workStage[locale][3]}</figcaption>

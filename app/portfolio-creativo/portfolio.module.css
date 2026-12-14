@@ -263,11 +263,9 @@
 .mesaHeader .studioTabs{margin-bottom:0}
 .studioCopy .studioStory h2{font-size:clamp(2.25rem,4.2vw,4.35rem)}
 .mesaDoors{display:flex;flex-wrap:wrap;gap:10px}
-.brochureSample{max-width:440px;margin:auto;padding:clamp(19px,5vw,42px);text-align:left;border:1px solid #967b45;border-radius:8px;background:radial-gradient(ellipse at 95% 10%,#682547,transparent 42%),linear-gradient(155deg,#4a1b39,#211424);color:#f7e9f1;box-shadow:0 20px 35px rgba(0,0,0,.42);transform:rotateY(-6deg) rotateX(2deg) translateZ(10px)}
-.brochureMark{display:flex;align-items:center;gap:12px;border-bottom:1px solid #967b45;padding-bottom:12px;margin-bottom:16px}
-.brochureMark span,.brochureSample>p{font:700 .7rem/1.35 Arial,sans-serif;letter-spacing:.11em;color:#dbc6a3}
-.studioPiece .brochureMark img{width:58px;height:58px;margin:0;transform:none;filter:none}
-.brochureSample h3{margin:8px 0;color:#f8e9f3;font:600 clamp(2.6rem,5vw,4.3rem)/.95 'Cormorant Garamond',Georgia,serif}
-.brochureSample em{color:#ef9ac6;font:italic 500 1.15rem/1.45 'Cormorant Garamond',Georgia,serif}
-.brochureSteps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
-.brochureSteps span{padding:8px;border:1px solid rgba(150,123,69,.6);border-radius:6px;font:600 .7rem Arial,sans-serif;color:#e3ccac}
+
+.websitePreview{overflow:hidden;border:1px solid #967b45;border-radius:15px;background:#170e1b;box-shadow:0 24px 54px rgba(0,0,0,.39)}
+.websiteBar{display:flex;align-items:center;gap:13px;padding:10px 14px;text-align:start;background:#301c35;color:#e8d7df;font:.82rem/1.35 Arial,sans-serif}
+.websiteBar span{color:#c19d62;letter-spacing:.17em}
+.websitePreview iframe{display:block;width:100%;height:clamp(330px,43vw,560px);border:0;background:#1b1320}
+.websitePreview figcaption{margin:0;padding:10px 14px;line-height:1.4}.websitePreview figcaption a{color:#e2c9a4;text-underline-offset:3px}
