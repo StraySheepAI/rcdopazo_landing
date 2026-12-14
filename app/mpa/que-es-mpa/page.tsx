@@ -29,7 +29,7 @@ export default function QueEsMpaPage() {
               <span className="current">{t.nav.queEsMpa}</span>
             </nav>
             <div className="mpa-about-heading">
-              <Image src="/mpa-general-logo.png" alt="Símbolo MPA" width={320} height={320} priority />
+              <Image src="/mpa-simbolo-dorado.webp" alt="Símbolo MPA" width={320} height={320} priority />
               <h1>{t.nav.queEsMpa}</h1>
             </div>
           </div>

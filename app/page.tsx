@@ -94,6 +94,11 @@ export default function Home() {
               <div className="hero-copy rd-home-welcome">
                 <p className="eyebrow">{locale === "es" ? "Autora · Arquitecta de sistemas" : "Author · Systems architect"}</p>
                 <h1>Rocío Dopazo</h1>
+                <div className="rd-home-thought">
+                  <p>{locale === "es" ? "No confundas lo que expresás con lo que sos." : "Don’t confuse what you express with who you are."}</p>
+                  <strong>{locale === "es" ? "No sos una forma fija." : "You are not a fixed form."}</strong>
+                </div>
+                <p className="hero-body rd-home-attention">{locale === "es" ? "Dónde ponés tu atención cambia lo que ves, lo que priorizás y lo que podés hacer con otros." : "Where you put your attention changes what you notice, what you prioritize, and what you can do together."}</p>
                 <p className="hero-tagline">{locale === "es" ? "Diseño y orquesto transformaciones." : "I design and orchestrate transformations."}</p>
                 <p className="hero-body">{locale === "es" ? "Trabajo con personas y organizaciones desde la Arquitectura de Triangulación Sistémica." : "I work with people and organizations through Systems Triangulation Architecture."}</p>
                 <div className="hero-actions rd-home-doors">
@@ -133,24 +138,9 @@ export default function Home() {
           <div className="container">
             <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
             <h2 id="rd-system-heading">{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
-            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde entrar: el juego, el trabajo con organizaciones o la filosofía y la formación." : "Choose where to begin: play, working with organizations, or philosophy and education."}</p>
+            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde entrar: la filosofía y la formación, el juego o el trabajo con organizaciones." : "Choose where to begin: philosophy and education, play, or working with organizations."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid">
-              <article className="node-card reveal">
-                <Link className="rd-system-emblem" href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-simbolo-dorado.webp" alt="" width={90} height={90} unoptimized /></Link>
-                <span>{locale === "es" ? "Personas" : "People"}</span>
-                <h3>Magia para Atrevidos</h3>
-                <p>{locale === "es" ? "Transformación personal a través del juego, la narrativa y las experiencias compartidas." : "Personal transformation through play, storytelling and shared experiences."}</p>
-                <Link href="/mpa" className="home-section-link">{locale === "es" ? "Explorar MPA" : "Explore MPA"} →</Link>
-                <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
-              </article>
-              <article className="node-card reveal">
-                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="MPA Flow · RD Consulting"><Image src="/mpa-flow-oro-suave.webp" alt="" width={90} height={90} unoptimized /></a>
-                <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
-                <h3>MPA Flow</h3>
-                <p>{locale === "es" ? "El sistema que aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones, con el método FLOW." : "The system I apply through RD Consulting to redesign how organizations work, using the FLOW method."}</p>
-                <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
-              </article>
               <article className="node-card reveal">
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
@@ -158,6 +148,23 @@ export default function Home() {
                 <p>{locale === "es" ? "La filosofía y la práctica que dan fundamento a los otros sistemas. Acá están la investigación, la formación y la Escuela Pulsus Fractum." : "The philosophy and practice behind the other systems. This is home to research, education and the Pulsus Fractum School."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
                 <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
+              </article>
+              <article className="node-card reveal">
+                <Link className="rd-system-emblem" href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-simbolo-dorado.webp" alt="" width={90} height={90} unoptimized /></Link>
+                <span>{locale === "es" ? "Personas" : "People"}</span>
+                <h3>Magia para Atrevidos</h3>
+                <p>{locale === "es" ? "Transformación personal a través del juego, la narrativa y las experiencias compartidas." : "Personal transformation through play, storytelling and shared experiences."}</p>
+                <Link href="/mpa" className="home-section-link">{locale === "es" ? "Explorar MPA" : "Explore MPA"} →</Link>
+                <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
+                <a href="https://evigilatarot.rociodopazo.com/tarot" className="home-section-link">Tarot Evigila ↗</a>
+                <Link href="/stray-sheep" className="home-section-link">Stray Sheep →</Link>
+              </article>
+              <article className="node-card reveal">
+                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="RD Consulting"><Image src="https://consulting.rociodopazo.com/assets/rd-simbolo-brillo.png" alt="" width={90} height={60} unoptimized /></a>
+                <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
+                <h3>RD Consulting</h3>
+                <p><strong>MPA Flow</strong>{locale === "es" ? " es el sistema que aplico para rediseñar cómo trabajan las organizaciones, con el método FLOW." : " is the system I apply to redesign how organizations work, using the FLOW method."}</p>
+                <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
               </article>
             </div>
           </div>
@@ -193,6 +200,7 @@ export default function Home() {
             <Link href="/obras" className="home-section-link">
               {t.obrasDestacadas.verTodas} <span aria-hidden="true">→</span>
             </Link>
+            <Link href="/mpa/publishing-house" className="home-section-link">RD Publishing House →</Link>
           </div>
         </section>
 
@@ -294,14 +302,15 @@ export default function Home() {
             <div className="about-layout">
               <div className="about-copy">
                 <h2 id="rd-about-heading">{locale === "es" ? "Sobre Rocío" : "About Rocío"}</h2>
-                <p>{t.sobreRC.body}</p>
+                <p>{locale === "es" ? "Donde va tu atención, va tu energía. Mi trabajo empieza por observar dónde la ponés y qué relaciones sostienen lo que está pasando." : "Where your attention goes, your energy goes. My work starts by noticing where you put it and which relationships sustain what’s happening."}</p>
+                <p>{locale === "es" ? "A eso le llamo leer las correspondencias. En una conversación, me ayuda a distinguir qué te toca y qué estás sosteniendo de más. En un equipo, a ver dónde se traba el trabajo y qué hace falta coordinar para avanzar." : "I call that reading correspondences. In a conversation, it helps me distinguish what’s yours to do from what you’re carrying unnecessarily. In a team, it helps me see where work gets stuck and what needs to be coordinated so it can move forward."}</p>
                 <details className="rd-about-more" open={openPanel === "about" || undefined}>
                   <summary>{locale === "es" ? "Mi forma de mirar y crear" : "How I see and create"}</summary>
                   <p className="about-statement">{t.sobreRC.statement}</p>
                 </details>
                 <div className="about-mensaje">
                   <p className="section-kicker">{t.sobreRC.mensajeKicker}</p>
-                  <p>{t.sobreRC.mensajeIntro}</p>
+                  <p>{locale === "es" ? "¿Qué margen de acción hay acá que todavía no estamos viendo?" : "What room for action is there here that we’re not seeing yet?"}</p>
                   <Link href="/bitacora" className="home-section-link">
                     {t.sobreRC.mensajeCta} <span aria-hidden="true">→</span>
                   </Link>

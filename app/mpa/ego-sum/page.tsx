@@ -42,7 +42,7 @@ export default function PrimerDestelloPage() {
   const saveDestello = () => window.print();
 
   return (
-    <main className="destello-page">
+    <main className="destello-page rd-ego-sum">
       <div className="destello-stars" aria-hidden="true" />
       <SiteHeader />
       <header className="destello-header" style={{ marginTop: 82 }}>
@@ -82,7 +82,7 @@ export default function PrimerDestelloPage() {
                 <h3>Siendo mi propio motor</h3>
                 <p>{tx("Rocío pone a prueba la Metalkimia en su propia vida, en público, durante 90 días. Una puerta cada tres días.", "Rocío tests Metalkimia in her own life, in public, for 90 days. One door every three days.")}</p>
                 <p><b>{tx("Día", "Day")} {diaExperimento ?? "·"} / {desafio.totalDias}</b></p>
-                <Link href={rutaExperimento} style={{ display: "inline-flex", alignItems: "center", gap: 13, minHeight: 56, padding: "0 27px", border: "1px solid rgba(150,123,69,.62)", borderRadius: 999, background: "#967B45", color: "#130812", fontSize: ".64rem", fontWeight: 700, letterSpacing: ".14em", textDecoration: "none", textTransform: "uppercase" }}>{tx("Entrar al experimento", "Enter the experiment")} <b>→</b></Link>
+                <Link href={rutaExperimento} style={{ display: "inline-flex", alignItems: "center", gap: 13, minHeight: 56, padding: "0 27px", border: "1px solid rgba(150,123,69,.62)", borderRadius: 999, background: "var(--rd-ego-gold-reflection)", color: "#130812", fontSize: ".64rem", fontWeight: 700, letterSpacing: ".14em", textDecoration: "none", textTransform: "uppercase" }}>{tx("Entrar al experimento", "Enter the experiment")} <b>→</b></Link>
               </article>
               <article>
                 <span>{tx("Tu experimento", "Your experiment")}</span>

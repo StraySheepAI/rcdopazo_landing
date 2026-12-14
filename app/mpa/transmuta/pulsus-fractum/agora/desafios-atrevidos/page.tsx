@@ -97,7 +97,7 @@ export default async function Reto({ searchParams }: Props) {
         </>
       )}
       <footer className={styles.signature} aria-label={en ? 'Who created the challenge' : 'Quién propone el reto'}>
-        <Image src="/mpa-general-logo.png" width={44} height={44} alt="Magia para Atrevidos" unoptimized />
+        <Image src="/mpa-simbolo-dorado.webp" width={44} height={44} alt="Magia para Atrevidos" unoptimized />
         <a href="https://www.rociodopazo.com/">
           <Image src="/RD_Brillante_Web.webp" width={44} height={36} alt="" unoptimized />
           <span>RocíoDopazo.com ↗</span>

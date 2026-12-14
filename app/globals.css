@@ -1997,3 +1997,35 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
 .pulsus-brand .pulsus-board-grid>:is(a,button)>.pulsus-experience-thumb{margin:0;color:#c3af86}
 .rd-home-systems .node-card{display:grid;grid-template-rows:84px auto auto 1fr}
 @media(max-width:620px){.rd-home-systems .node-card{grid-template-rows:67px auto auto 1fr}}
+
+/* The same warm metal as Club MPA, with ivory reflection rather than yellow. */
+.rd-home-thought{margin:clamp(14px,2vw,26px) 0 12px}
+.rd-home-thought p{margin:0 0 4px;color:#ddcdd6;line-height:1.45}
+.rd-home-thought strong{display:block;color:#c5b698;font:600 clamp(1.65rem,3.1vw,2.75rem)/1.05 'Cormorant Garamond',Georgia,serif}
+.rd-home-welcome .rd-home-attention{margin-block:0 14px}
+.rd-home-systems .rd-system-emblem{aspect-ratio:1}
+.rd-home-systems .rd-system-emblem img{object-fit:contain}
+.rd-ego-sum{
+  --rd-ego-gold-reflection:linear-gradient(105deg,#967B45 0%,#A28B60 29%,#B6A681 43%,#DFD7C3 49%,#C7B999 53%,#A18B60 63%,#967B45 86%,#AE9970 100%);
+  --rd-ego-gold-text:linear-gradient(105deg,#AC986F 0%,#B3A079 31%,#C5B698 44%,#E2DACA 49%,#C7BA9E 53%,#AF9B74 63%,#B3A079 88%);
+  --rd-ego-gold-glow:0 12px 28px -16px rgba(150,123,69,.57),inset 0 1px 0 rgba(226,218,202,.52);
+}
+.rd-ego-sum .ego-sum-world :is(h1,h2,h3),.rd-ego-sum .destello-card :is(h1,h2,h3){color:#c5b698}
+@supports (background-clip:text){
+  .rd-ego-sum .ego-sum-world :is(h1,h2,h3),.rd-ego-sum .destello-card :is(h1,h2,h3){
+    background:var(--rd-ego-gold-text);background-clip:text;color:transparent
+  }
+}
+.rd-ego-sum .ego-sum-world button:not(.secondary),.rd-ego-sum .ego-sum-world .ego-sum-threshold a:not(.secondary),
+.rd-ego-sum .destello-card button:not(.secondary),.rd-ego-sum .destello-card .destello-actions a:not(.secondary){
+  background-image:var(--rd-ego-gold-reflection);box-shadow:var(--rd-ego-gold-glow);border-color:#A28B60;color:#130812
+}
+.rd-ego-sum .ego-sum-world a.secondary,.rd-ego-sum .destello-card button.secondary{
+  color:#c5b698;border-color:#A28B60
+}
+@media(prefers-reduced-motion:reduce){
+  .rd-ego-sum .ego-sum-world :is(button,a),.rd-ego-sum .destello-card :is(button,a){animation:none}
+}
+@media(forced-colors:active){
+  .rd-ego-sum .ego-sum-world :is(h1,h2,h3),.rd-ego-sum .destello-card :is(h1,h2,h3){background:none;color:CanvasText}
+}
