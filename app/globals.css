@@ -1942,3 +1942,7 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   background-position:100% 0;box-shadow:var(--shadow-glow-gold),inset 0 1px rgba(226,218,202,.72);
 }
 @media(prefers-reduced-motion:reduce){.pulsus-brand .school-agora-challenges .school-agora-reto-copy>b{transition:none}}
+
+.pulsus-brand .agora-free-map>summary{cursor:pointer;color:var(--pulsus-gold-text);padding:9px 0}
+.pulsus-brand .agora-free-experience [id^="principios-paso-"]{scroll-margin-top:92px}
+.pulsus-brand .agora-free-experience [id^="principios-paso-"]:focus-visible{outline:2px solid #df62a8;outline-offset:4px}
