@@ -2097,12 +2097,14 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   font-size:clamp(1.45rem,2.65vw,2.15rem);
   margin-bottom:12px;
 }
+.rd-home-welcome .rd-home-thought{color:#eee9f1}
+.rd-home-welcome .rd-home-thought strong{color:inherit}
 .rd-home-welcome :is(.rd-home-thought p,.hero-body){
-  font-family:'Rajdhani',Arial,sans-serif;
-  font-size:clamp(1.04rem,1.75vw,1.22rem);
-  font-weight:500;
-  line-height:1.55;
-  color:#eadce6;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.2rem,2vw,1.42rem);
+  font-weight:600;
+  line-height:1.42;
+  color:#eee9f1;
 }
 
 .fragment-prose .fragment-epigraph{margin:0 0 1.5rem;padding-inline-start:1rem;border-inline-start:1px solid #967b45}
