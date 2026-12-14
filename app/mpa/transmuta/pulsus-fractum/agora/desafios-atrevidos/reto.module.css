@@ -33,3 +33,6 @@
 .signature{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;width:min(100%,820px);margin:20px auto 0;padding:18px 0;border-top:1px solid var(--pulsus-gold-edge);color:var(--pulsus-gold-text)}
 .signature>a{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .signature img{object-fit:contain}
+.form fieldset:disabled,.form input:disabled,.form button:disabled{cursor:not-allowed}
+.form button:disabled{background:#271c2b;color:var(--pulsus-gold-text);border-style:dashed}
+.form input:disabled{opacity:.75}
