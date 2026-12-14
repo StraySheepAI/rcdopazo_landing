@@ -184,3 +184,17 @@
 .creativeMedia p{line-height:1.5;margin:10px 0;color:#503e52}
 .creativeMedia a{display:inline-flex;align-items:center;min-height:44px;color:var(--plum);text-underline-offset:3px}
 @media(max-width:600px){.creativeMedia{grid-template-columns:1fr}.hero{min-height:auto}.heroVisionImage{width:min(76vw,360px)}.more{margin-top:12px}}
+
+/* Add depth to the gallery without replacing its work or making access depend on motion. */
+.page :where(article[id],section[id]){scroll-margin-top:100px}
+.chapterNav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:26px auto 0;max-width:730px}
+.chapterNav a{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;padding:8px 14px;border:1px solid #967B45;border-radius:999px;background:linear-gradient(110deg,rgba(150,123,69,.13),rgba(255,255,255,.64) 49%,rgba(150,123,69,.10));color:var(--plum);font:600 .88rem/1.25 Arial,sans-serif;text-decoration:none}
+.chapterNav a:hover,.chapterNav a:focus-visible{background:#eee2e9;text-decoration:underline;text-underline-offset:.2em}
+.chapterNav a:focus-visible,.page .actions a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.heroVisionImage{isolation:isolate}
+.heroVisionImage::after{content:"";position:absolute;inset:2% -3%;z-index:-1;pointer-events:none;border-radius:48% 48% 28px 28px;background:radial-gradient(ellipse at var(--vision-x,51%) var(--vision-y,38%),rgba(202,153,191,.29),rgba(150,123,69,.12) 43%,transparent 69%);transform:rotate(1.5deg);border:1px solid rgba(150,123,69,.23)}
+@media(prefers-reduced-motion:no-preference){
+  .heroVisionImage img{transform:perspective(900px) rotateX(var(--vision-rx,0deg)) rotateY(var(--vision-ry,0deg));transition:transform .28s ease-out}
+  .project[data-creative-arrived] .projectText,.creativeMedia[data-creative-arrived]{animation:editorial-arrival .58s ease-out both}
+  @keyframes editorial-arrival{from{opacity:.78;translate:0 12px}to{opacity:1;translate:0 0}}
+}

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Cosmos } from "./components/Cosmos";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -13,6 +13,23 @@ import { CosmicMotion } from "./components/CosmicMotion";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { OBRA_CATEGORIES, getFeaturedObras, getObrasByCategory, getPublishedObras } from "./lib/obras";
 import { getVisibleContactChannels } from "./lib/contact";
+
+function directPortalLight(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+  const element = event.currentTarget;
+  const box = element.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const x = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));
+  const y = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));
+  element.style.setProperty("--portal-x", (50 + (x - .5) * 50) + "%");
+  element.style.setProperty("--portal-y", (50 + (y - .5) * 50) + "%");
+  element.style.setProperty("--portal-ry", ((x - .5) * 19) + "deg");
+  element.style.setProperty("--portal-rx", ((.5 - y) * 14) + "deg");
+}
+
+function releasePortalLight(event: PointerEvent<HTMLElement>) {
+  ["--portal-x", "--portal-y", "--portal-rx", "--portal-ry"].forEach((key) => event.currentTarget.style.removeProperty(key));
+}
 
 export default function Home() {
   const mainRef = useRef<HTMLElement>(null);
@@ -141,15 +158,19 @@ export default function Home() {
             <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde entrar: la filosofía y la formación, el juego o el trabajo con organizaciones." : "Choose where to begin: philosophy and education, play, or working with organizations."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid">
-              <article className="node-card reveal">
+              <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
                 <p>{locale === "es" ? "La filosofía y la práctica que dan fundamento a los otros sistemas. Acá están la investigación, la formación y la Escuela Pulsus Fractum." : "The philosophy and practice behind the other systems. This is home to research, education and the Pulsus Fractum School."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
                 <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
+                <details className="rd-portal-peek">
+                  <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
+                  <p>{locale === "es" ? "En el Primer Destello, tomás una frase con la que te definís y separás lo que pasó de la forma en que aprendiste a nombrarte." : "In the First Flash, you take a phrase you use to define yourself and separate what happened from the way you learned to name yourself."}</p>
+                </details>
               </article>
-              <article className="node-card reveal">
+              <article className="node-card reveal rd-system-portal rd-portal-mpa" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-simbolo-dorado.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Personas" : "People"}</span>
                 <h3>Magia para Atrevidos</h3>
@@ -158,13 +179,21 @@ export default function Home() {
                 <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
                 <a href="https://evigilatarot.rociodopazo.com/tarot" className="home-section-link">Tarot Evigila ↗</a>
                 <Link href="/stray-sheep" className="home-section-link">Stray Sheep →</Link>
+                <details className="rd-portal-peek">
+                  <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
+                  <p>{locale === "es" ? "En Dale la espalda a tu realidad, imaginás algo que querés vivir y elegís un gesto chiquito que podés hacer hoy." : "In Turn Your Back on Your Reality, you picture something you want to experience and choose one small action you can take today."}</p>
+                </details>
               </article>
-              <article className="node-card reveal">
+              <article className="node-card reveal rd-system-portal rd-portal-flow" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="RD Consulting"><Image src="https://consulting.rociodopazo.com/assets/rd-simbolo-brillo.png" alt="" width={90} height={60} unoptimized /></a>
                 <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
                 <h3>RD Consulting</h3>
                 <p><strong>MPA Flow</strong>{locale === "es" ? " es el sistema que aplico para rediseñar cómo trabajan las organizaciones, con el método FLOW." : " is the system I apply to redesign how organizations work, using the FLOW method."}</p>
                 <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
+                <details className="rd-portal-peek">
+                  <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
+                  <p>{locale === "es" ? "Si un equipo quiere automatizar un proceso, primero observamos dónde se traba el trabajo y qué decisiones quedan sin resolver. Así no automatizamos el caos." : "If a team wants to automate a process, first we look at where work gets stuck and which decisions remain unresolved. That way we don’t automate the chaos."}</p>
+                </details>
               </article>
             </div>
           </div>

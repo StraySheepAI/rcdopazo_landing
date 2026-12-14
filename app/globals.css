@@ -2029,3 +2029,25 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
 @media(forced-colors:active){
   .rd-ego-sum .ego-sum-world :is(h1,h2,h3),.rd-ego-sum .destello-card :is(h1,h2,h3){background:none;color:CanvasText}
 }
+
+/* The three doors: only the emblems and light move, not the copy or links. */
+.rd-home-systems .rd-system-portal{position:relative;isolation:isolate;--portal-tint:135,82,155}
+.rd-home-systems .rd-portal-mpa{--portal-tint:192,77,142}
+.rd-home-systems .rd-portal-flow{--portal-tint:150,123,69}
+.rd-home-systems .rd-system-portal::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at var(--portal-x,50%) var(--portal-y,32%),rgba(var(--portal-tint),.25),transparent 64%);opacity:.43;transition:opacity .25s ease}
+.rd-home-systems .rd-system-portal:is(:hover,:focus-within)::after{opacity:1}
+.rd-system-portal .rd-system-emblem{position:relative;isolation:isolate;perspective:500px;margin-block:6px 19px}
+.rd-system-portal .rd-system-emblem::before,.rd-system-portal .rd-system-emblem::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%}
+.rd-system-portal .rd-system-emblem::before{inset:-8%;border:1px solid rgba(179,160,121,.44);background:radial-gradient(circle at 52% 40%,rgba(var(--portal-tint),.26),transparent 71%);box-shadow:0 9px 18px -15px #000,inset 0 0 19px rgba(150,123,69,.14);transform:rotateX(22deg) rotateY(-7deg)}
+.rd-system-portal .rd-system-emblem::after{inset:-17%;border:1px dashed rgba(179,160,121,.30);transform:rotateX(36deg) rotateY(-15deg) rotateZ(-16deg)}
+.rd-system-portal .rd-system-emblem img{position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.rd-portal-peek{width:100%;margin-top:12px;border-top:1px solid rgba(179,160,121,.28);color:#e4d7dd}
+.rd-portal-peek>summary{cursor:pointer;min-height:44px;align-content:center;color:#c5b698;font-size:.92rem}
+.rd-portal-peek>p{margin:0 0 10px;line-height:1.55}
+.rd-portal-peek[open]>summary{color:#e2daca}
+@media(prefers-reduced-motion:no-preference){
+  .rd-system-portal .rd-system-emblem img{transform:rotateX(var(--portal-rx,0deg)) rotateY(var(--portal-ry,0deg));transition:transform .28s ease,filter .28s ease}
+  .rd-system-portal:is(:hover,:focus-within) .rd-system-emblem img{filter:drop-shadow(0 10px 13px rgba(var(--portal-tint),.35))}
+  .rd-portal-peek[open]>p{animation:rdHomeNarrative .4s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){.rd-home-systems .rd-system-portal::after{transition:none}}

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
@@ -9,8 +10,8 @@ import styles from "./portfolio.module.css";
 
 const copy = {
   es: {
-    eyebrow: "Espacio creativo · R.C. Dopazo",
-    world: "Entrar al mundo 3D", more: "Más", professional: "Portfolio profesional", voice: "Voz y expresión", voiceBody: "Enciende tu Voz: exploración de la voz, el canto y la expresión.", music: "Música", musicBody: "El universo sonoro de Rocío Dopazo y Magia para Atrevidos.",
+    eyebrow: "Vision Builder · Portfolio creativo",
+    world: "Entrar al Espacio Creativo 3D", more: "Más", professional: "Portfolio profesional", voice: "Voz y expresión", voiceBody: "Enciende tu Voz: exploración de la voz, el canto y la expresión.", music: "Música", musicBody: "El universo sonoro de Rocío Dopazo y Magia para Atrevidos.",
     title: "Construyo nuevas formas de ver, narrar y jugar.",
     intro: "Soy R.C. Dopazo, escritora, ilustradora, diseñadora de experiencias y Vision Builder. Traduzco una intención en un sistema visual, narrativo o lúdico capaz de expresar lo que todavía no encontraba su forma.",
     pdf: "Descargar dossier breve",
@@ -48,8 +49,8 @@ const copy = {
     contact: "Conversar sobre un proyecto",
   },
   en: {
-    eyebrow: "Creative space · R.C. Dopazo",
-    world: "Enter the 3D world", more: "More", professional: "Professional portfolio", voice: "Voice and expression", voiceBody: "Enciende tu Voz: explore voice, singing and expression.", music: "Music", musicBody: "The sound of Rocío Dopazo and Magia para Atrevidos.",
+    eyebrow: "Vision Builder · Creative portfolio",
+    world: "Enter the 3D Creative Space", more: "More", professional: "Professional portfolio", voice: "Voice and expression", voiceBody: "Enciende tu Voz: explore voice, singing and expression.", music: "Music", musicBody: "The sound of Rocío Dopazo and Magia para Atrevidos.",
     title: "I build new ways of seeing, narrating and playing.",
     intro: "I'm R.C. Dopazo, writer, illustrator, experience designer and Vision Builder. I translate an intention into a visual, narrative or playful system capable of expressing what had not yet found its form.",
     pdf: "Download short portfolio",
@@ -91,11 +92,50 @@ const copy = {
 export default function PortfolioCreativoPage() {
   const { locale } = useLanguage();
   const t = copy[locale];
+  const galleryRef = useRef<HTMLElement>(null);
+  const chapters = [
+    ["libro-y-miniapp", locale === "es" ? "Libro y miniapp" : "Book and mini app"],
+    ["evigila-tarot", "EVIGILA Tarot"],
+    ["territorios-digitales", locale === "es" ? "Mundos digitales" : "Digital worlds"],
+    ["juegos", locale === "es" ? "Juegos" : "Games"],
+    ["voz-y-musica", locale === "es" ? "Voz y música" : "Voice and music"],
+  ];
+
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-creative-arrived", "");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .16 });
+    gallery.querySelectorAll("[data-creative-project]").forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  const followHeroLight = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const element = event.currentTarget;
+    const rect = element.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    element.style.setProperty("--vision-x", (28 + x * 44) + "%");
+    element.style.setProperty("--vision-y", (26 + y * 46) + "%");
+    element.style.setProperty("--vision-rx", ((.5 - y) * 9) + "deg");
+    element.style.setProperty("--vision-ry", ((x - .5) * 11) + "deg");
+  };
+
+  const resetHeroLight = (event: PointerEvent<HTMLElement>) => {
+    ["--vision-x", "--vision-y", "--vision-rx", "--vision-ry"].forEach((key) => event.currentTarget.style.removeProperty(key));
+  };
 
   return (
     <>
       <SiteHeader />
-      <main className={styles.page}>
+      <main className={styles.page} ref={galleryRef}>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>{t.eyebrow}</p>
@@ -111,7 +151,7 @@ export default function PortfolioCreativoPage() {
               <a href="/portfolio-creativo/rocio-dopazo-portfolio-creativo.pdf" download>{t.pdf} ↓</a>
             </details>
           </div>
-          <figure className={styles.heroVisionImage}>
+          <figure className={styles.heroVisionImage} onPointerMove={followHeroLight} onPointerLeave={resetHeroLight}>
             <Image src="/portfolio-creativo/portfolio-creativo-hero.png" alt="Mujer escribiendo frente a un libro abierto del que emergen las cartas, caminos, símbolos y portales del universo creativo MPA" width={690} height={962} priority sizes="(max-width: 900px) 92vw, 44vw" />
           </figure>
         </section>
@@ -120,9 +160,12 @@ export default function PortfolioCreativoPage() {
           <header>
             <p className={styles.kicker}>{t.selected}</p>
             <h2>{t.selectedTitle}</h2>
+            <nav className={styles.chapterNav} aria-label={locale === "es" ? "Ir a una obra" : "Jump to a work"}>
+              {chapters.map(([id, name]) => <a href={"#" + id} key={id}>{name} <span aria-hidden="true">↓</span></a>)}
+            </nav>
           </header>
 
-          <article className={`${styles.project} ${styles.embole}`}>
+          <article id="libro-y-miniapp" className={`${styles.project} ${styles.embole}`} data-creative-project>
             <div className={styles.projectText}><p className={styles.kicker}>{t.emboleKicker}</p><h3>{t.emboleTitle}</h3><p>{t.emboleBody}</p><Link href="/mpa/publishing-house/stray-sheep-collection">Abrir universo →</Link></div>
             <div className={styles.emboleGallery}>
               <Image className={styles.book} src="/portfolio-creativo/embole-book-cover.png" alt="Ejemplar físico de ¡Qué Embole!" width={1086} height={1448} sizes="28vw" />
@@ -144,7 +187,7 @@ export default function PortfolioCreativoPage() {
             </div>
           </article>
 
-          <article id="evigila-tarot" className={`${styles.project} ${styles.tarot}`}>
+          <article id="evigila-tarot" className={`${styles.project} ${styles.tarot}`} data-creative-project>
             <div className={styles.tarotGallery}>
               <Image className={styles.tarotProductDeck} src="/portfolio-creativo/tarot-product-deck.png" alt="Producto físico del Tarot MPA: composición del mazo Infants" width={1152} height={1441} sizes="36vw" />
               <Image className={styles.tarotProductHarmonia} src="/portfolio-creativo/tarot-product-harmonia.png" alt="Producto físico del Tarot MPA: carta Harmonia Pactum" width={1152} height={1402} sizes="30vw" />
@@ -157,14 +200,14 @@ export default function PortfolioCreativoPage() {
             <div className={styles.projectText}><p className={styles.kicker}>{t.tarotKicker}</p><h3>{t.tarotTitle}</h3><p>{t.tarotBody}</p></div>
           </article>
 
-          <article className={`${styles.project} ${styles.products}`}>
+          <article className={`${styles.project} ${styles.products}`} data-creative-project>
             <div className={styles.productGallery}>
               <Image src="/portfolio-creativo/products/evigila-universo-completo.png" alt="Universo EVIGILA con Box Tábula, caja cerrada, cartas del tarot y dorso integrado" width={1536} height={1024} sizes="(max-width: 900px) 92vw, 44vw" />
             </div>
             <div className={styles.projectText}><p className={styles.kicker}>{t.productsKicker}</p><h3>{t.productsTitle}</h3><p>{t.productsBody}</p></div>
           </article>
 
-          <article className={`${styles.project} ${styles.digital}`}>
+          <article id="territorios-digitales" className={`${styles.project} ${styles.digital}`} data-creative-project>
             <div className={styles.projectText}>
               <p className={styles.kicker}>{t.digitalKicker}</p>
               <h3>{t.digitalTitle}</h3>
@@ -177,7 +220,7 @@ export default function PortfolioCreativoPage() {
             </div>
           </article>
 
-          <article className={`${styles.project} ${styles.games}`}>
+          <article id="juegos" className={`${styles.project} ${styles.games}`} data-creative-project>
             <div className={styles.projectText}><p className={styles.kicker}>{t.gamesKicker}</p><h3>{t.gamesTitle}</h3><p>{t.gamesBody}</p><Link href="/dima">Explorar DIMA →</Link></div>
             <div className={styles.gameGallery}>
               <Image src="/stray-laboratorio.png" alt="Experiencia lúdica del universo Stray Sheep" width={715} height={944} sizes="30vw" />
@@ -187,7 +230,7 @@ export default function PortfolioCreativoPage() {
           </article>
         </section>
 
-        <section className={styles.creativeMedia} aria-label={locale === "es" ? "Voz y música" : "Voice and music"}>
+        <section id="voz-y-musica" className={styles.creativeMedia} data-creative-project aria-label={locale === "es" ? "Voz y música" : "Voice and music"}>
           <div><h2>{t.voice}</h2><p>{t.voiceBody}</p><Link href="/mpa/enciende-tu-voz">Enciende tu Voz →</Link></div>
           <div><h2>{t.music}</h2><p>{t.musicBody}</p><Link href="/obras?filtro=musica">{locale === "es" ? "Explorar música" : "Explore music"} →</Link></div>
         </section>

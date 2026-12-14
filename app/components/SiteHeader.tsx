@@ -56,21 +56,12 @@ export function SiteHeader() {
       ],
     },
     {
-      href: "/portfolio-creativo",
-      label: "Creative Studio",
+      href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`,
+      label: "Vision Builder Portfolio",
       kind: "text",
       children: [
-        { href: "/portfolio-creativo", label: "Vision Builder Portfolio" },
-        {
-          href: "/obras?filtro=todas",
-          label: "All Works",
-          children: [
-            { href: "https://snd.click/a450", label: t.nav.obrasMusica },
-            { href: "/obras?filtro=juegos", label: t.nav.obrasJuegos },
-            { href: "/obras?filtro=apps-experiencias", label: "Experience" },
-            { href: "/obras?filtro=libros", label: "Books" },
-          ],
-        },
+        { href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`, label: locale === "es" ? "Entrar al Espacio Creativo 3D" : "Enter the 3D Creative Space" },
+        { href: "/portfolio-creativo", label: locale === "es" ? "Ver portfolio creativo" : "See creative portfolio" },
       ],
     },
     { href: "/#sobre", label: t.nav.sobreRC },
