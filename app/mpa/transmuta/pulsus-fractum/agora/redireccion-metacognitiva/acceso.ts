@@ -1,0 +1,30 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+export const retoPath = '/mpa/transmuta/pulsus-fractum/agora/redireccion-metacognitiva';
+export const retoCookie = 'mpa_radar_aula_acceso_v1';
+export const maxAge = 7 * 24 * 60 * 60;
+
+export function getRetoSecret() {
+  try {
+    const { key, pass } = JSON.parse(process.env.MPA_RADAR_CURSO_ACCESS ?? '');
+    if (typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key) || typeof pass !== 'string' || !pass) return null;
+    return { key: Buffer.from(key, 'hex'), pass };
+  } catch { return null; }
+}
+const mac = (key: Buffer, value: string) => createHmac('sha256', key).update(value).digest('hex');
+const normalize = (v: string) => v.trim().replace(/\s+/g, ' ').toUpperCase();
+
+export function issueRetoToken(code: string) {
+  const config = getRetoSecret();
+  if (!config || typeof code !== 'string' || code.length > 100 ||
+      !timingSafeEqual(Buffer.from(mac(config.key, normalize(code))), Buffer.from(mac(config.key, normalize(config.pass))))) return null;
+  const expiry = String(Math.floor(Date.now() / 1000) + maxAge);
+  return expiry + '.' + mac(config.key, 'radar-aula-v1.' + expiry);
+}
+
+export function hasRetoAccess(token?: string) {
+  const config = getRetoSecret();
+  const match = token?.match(/^(\d{10})\.([0-9a-f]{64})$/);
+  if (!config || !match || Number(match[1]) <= Math.floor(Date.now() / 1000)) return false;
+  return timingSafeEqual(Buffer.from(match[2]), Buffer.from(mac(config.key, 'radar-aula-v1.' + match[1])));
+}

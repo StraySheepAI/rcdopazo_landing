@@ -28,7 +28,7 @@ export function SiteHeader() {
     {
       href: "/mpa",
       label: t.nav.mpa,
-      logo: "/mpa-general-logo.png",
+      logo: "/mpa-simbolo-dorado.webp",
       children: [
         { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa },
         { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · ETV FLOW" },
@@ -38,10 +38,10 @@ export function SiteHeader() {
     },
     {
       href: "https://consulting.rociodopazo.com",
-      label: locale === "es" ? "Consultoría" : "Consulting",
+      label: "MPA Flow",
       kind: "text",
       children: [
-        { href: "https://consulting.rociodopazo.com", label: "RD Consulting · Consultoría" },
+        { href: "https://consulting.rociodopazo.com", label: locale === "es" ? "RD Consulting · Consultoría" : "RD Consulting" },
         { href: "https://consulting.rociodopazo.com/flow-systems/", label: "Flow Systems" },
         { href: "https://consulting.rociodopazo.com/flow-potentia/", label: "Flow Potentia" },
       ],
@@ -49,7 +49,7 @@ export function SiteHeader() {
     {
       href: "/mpa/ego-sum",
       label: "EgoSUM",
-      logo: "/ego-sum-vigente.svg",
+      logo: "/egosum-simbolo-oro.webp",
       children: [
         { href: "/mpa/ego-sum", label: "EgoSUM" },
         { href: "/mpa/transmuta/pulsus-fractum?entry=mpa", label: "Pulsus Fractum · Escuela de Metalkimia" },
@@ -116,7 +116,7 @@ export function SiteHeader() {
                   <button className="nav-text-trigger" type="button">{link.label}</button>
                 ) : (
                   <button className="nav-mpa-trigger" type="button" aria-label={link.label} title={link.label}>
-                    <Image src={link.logo || "/mpa-general-logo.png"} alt="" width={64} height={64} />
+                    <Image src={link.logo || "/mpa-simbolo-dorado.webp"} alt="" width={64} height={64} />
                   </button>
                 )}
                 <div className="nav-dropdown">
@@ -180,7 +180,7 @@ export function SiteHeader() {
                 onClick={() => setMobileSection((current) => current === link.href ? null : link.href)}
               >
                 <span className="mobile-parent-label">
-                  {link.kind !== "text" && <Image src={link.logo || "/mpa-general-logo.png"} alt="" width={58} height={58} />}
+                  {link.kind !== "text" && <Image src={link.logo || "/mpa-simbolo-dorado.webp"} alt="" width={58} height={58} />}
                   <span>{link.label}</span>
                 </span>
                 <span className="mobile-parent-chevron" aria-hidden="true">⌄</span>

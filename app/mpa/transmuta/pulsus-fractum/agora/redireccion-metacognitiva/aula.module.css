@@ -1,0 +1,11 @@
+.exercise{display:grid;gap:12px;margin-top:16px}
+.exercise>div:not([hidden]){display:grid;gap:4px}
+.exercise label{font-weight:700;color:#ecdde7}
+.exercise textarea{padding:10px 12px;min-height:50px;max-width:100%;font:inherit;font-size:16px;color:#f5eaf0;background:#160f1a;border:1px solid #967b45;border-radius:9px;resize:vertical}
+.exercise small{color:#d9c6d4}
+.exercise button,.practica{display:inline-flex;align-items:center;min-height:46px;width:fit-content;padding:9px 14px;border:1px solid #B3A079;border-radius:999px;color:#160f1a;background:var(--pulsus-rd-reflection);box-shadow:var(--pulsus-rd-glow);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.exercise button:disabled{color:var(--pulsus-gold-text);background:#211226;box-shadow:none;cursor:not-allowed}
+.info{display:grid;gap:8px;margin-top:14px}
+.info summary{min-height:44px;cursor:pointer;color:var(--pulsus-gold-text);font-weight:700;padding:10px 0}
+.info p{padding:10px 12px;border-inline-start:2px solid #967b45;background:#1a121e}
+.exercise :is(textarea,button):focus-visible,.info summary:focus-visible,.practica:focus-visible{outline:2px solid #df62a8;outline-offset:3px}

@@ -91,18 +91,15 @@ export default function Home() {
           </div>
           <div className="container">
             <div className="hero-grid">
-              <div className="hero-copy">
-                <p className="eyebrow">{t.hero.eyebrow}</p>
-                <h1>{t.hero.title}</h1>
-                <p className="hero-tagline">{t.hero.tagline}</p>
-                <p className="hero-body">{t.hero.body}</p>
-                <div className="hero-actions">
-                  <button className="button primary" type="button" onClick={() => togglePanel("polaris", "polaris")}>
-                    {t.hero.ctaExplorar} <span aria-hidden="true">↗</span>
-                  </button>
-                  <button className="button secondary" type="button" onClick={() => togglePanel("revelation", "distincion")}>
-                    {t.hero.ctaRevelacion}
-                  </button>
+              <div className="hero-copy rd-home-welcome">
+                <p className="eyebrow">{locale === "es" ? "Autora · Arquitecta de sistemas" : "Author · Systems architect"}</p>
+                <h1>Rocío Dopazo</h1>
+                <p className="hero-tagline">{locale === "es" ? "Diseño y orquesto transformaciones." : "I design and orchestrate transformations."}</p>
+                <p className="hero-body">{locale === "es" ? "Trabajo con personas y organizaciones desde la Arquitectura de Triangulación Sistémica." : "I work with people and organizations through Systems Triangulation Architecture."}</p>
+                <div className="hero-actions rd-home-doors">
+                  <a className="button primary" href="#dimensiones">{locale === "es" ? "Explorar mis sistemas" : "Explore my systems"} <span aria-hidden="true">↓</span></a>
+                  <a className="button secondary" href="#sobre">{locale === "es" ? "Sobre Rocío" : "About Rocío"}</a>
+                  <a className="home-section-link" href="#libro">{locale === "es" ? "Mis libros y obras →" : "My books and works →"}</a>
                 </div>
               </div>
               <div className="hero-portrait" aria-label="R.C. Dopazo">
@@ -132,31 +129,33 @@ export default function Home() {
         </section>
 
         {/* SISTEMAS — tres expresiones de una misma mirada. */}
-        <section className="section" id="dimensiones">
+        <section className="section rd-home-systems" id="dimensiones" aria-labelledby="rd-system-heading">
           <div className="container">
             <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
-            <h2>{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
+            <h2 id="rd-system-heading">{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
+            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde entrar: el juego, el trabajo con organizaciones o la filosofía y la formación." : "Choose where to begin: play, working with organizations, or philosophy and education."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid">
               <article className="node-card reveal">
-                <Link href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-general-logo.png" alt="MPA" width={90} height={90} style={{objectFit:"contain"}} /></Link>
+                <Link className="rd-system-emblem" href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-simbolo-dorado.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Personas" : "People"}</span>
                 <h3>Magia para Atrevidos</h3>
-                <p>{locale === "es" ? "Experiencias, juego y herramientas para explorar y reconfigurar la vida." : "Experiences, play and tools to explore and reconfigure life."}</p>
+                <p>{locale === "es" ? "Transformación personal a través del juego, la narrativa y las experiencias compartidas." : "Personal transformation through play, storytelling and shared experiences."}</p>
                 <Link href="/mpa" className="home-section-link">{locale === "es" ? "Explorar MPA" : "Explore MPA"} →</Link>
                 <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
               </article>
               <article className="node-card reveal">
+                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="MPA Flow · RD Consulting"><Image src="/mpa-flow-oro-suave.webp" alt="" width={90} height={90} unoptimized /></a>
                 <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
                 <h3>MPA Flow</h3>
-                <p>{locale === "es" ? "Arquitectura, estrategia, tecnología y capacidades humanas mediante el método FLOW." : "Architecture, strategy, technology and human capabilities through the FLOW method."}</p>
+                <p>{locale === "es" ? "El sistema que aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones, con el método FLOW." : "The system I apply through RD Consulting to redesign how organizations work, using the FLOW method."}</p>
                 <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
               </article>
               <article className="node-card reveal">
-                <Link href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/ego-sum-vigente.svg" alt="EgoSUM" width={90} height={90} style={{objectFit:"contain"}} /></Link>
+                <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
-                <p>{locale === "es" ? "Filosofía metalkímica, investigación, experimentación y formación." : "Metalkimia philosophy, research, experimentation and education."}</p>
+                <p>{locale === "es" ? "La filosofía y la práctica que dan fundamento a los otros sistemas. Acá están la investigación, la formación y la Escuela Pulsus Fractum." : "The philosophy and practice behind the other systems. This is home to research, education and the Pulsus Fractum School."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
                 <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
               </article>
@@ -238,7 +237,7 @@ export default function Home() {
               </div>
               <div className="note-card" id="ego-sum">
                 <p className="note-kicker">Ego SUM</p>
-                <Image className="ego-sum-emblem" src="/ego-sum-vigente.svg" alt="Ego SUM" width={220} height={220} />
+                <Image className="ego-sum-emblem" src="/egosum-simbolo-oro.webp" alt="Ego SUM" width={220} height={220} />
                 <h3>{t.revelacion.correspondencesTitle}</h3>
                 <p>{t.revelacion.correspondencesBody}</p>
                 <p className="fragment-closing">{t.revelacion.integrationQuote}</p>
@@ -258,6 +257,8 @@ export default function Home() {
           <div className="container">
             <p className="section-kicker">Polos · Grados · Configuración · Presente</p>
             <h2 className="polaris-title">{t.revelacion.threeTitle}</h2>
+            <blockquote className="revelation-balance-quote">{t.hero.title}</blockquote>
+            <p className="section-body">{t.hero.tagline}</p>
             <p className="section-body">{t.revelacion.threeBody}</p>
             <p className="polaris-note">{t.revelacion.polarisNote}</p>
             <div className="revelation-triad">
@@ -287,15 +288,17 @@ export default function Home() {
 
         {/* SOBRE R.C. — la persona y la foto aparecen después de la distinción,
             para que la nueva esencia se entienda antes de entrar en la obra. */}
-        {openPanel === "about" && <section className="section home-panel-content" id="sobre">
+        <section className="section home-panel-content rd-home-about" id="sobre" aria-labelledby="rd-about-heading">
           <div className="container">
             <p className="section-kicker">{t.sobreRC.kicker}</p>
             <div className="about-layout">
               <div className="about-copy">
-                <h2>{t.sobreRC.title}</h2>
-                <p className="about-statement">{t.sobreRC.statement}</p>
+                <h2 id="rd-about-heading">{locale === "es" ? "Sobre Rocío" : "About Rocío"}</h2>
                 <p>{t.sobreRC.body}</p>
-
+                <details className="rd-about-more" open={openPanel === "about" || undefined}>
+                  <summary>{locale === "es" ? "Mi forma de mirar y crear" : "How I see and create"}</summary>
+                  <p className="about-statement">{t.sobreRC.statement}</p>
+                </details>
                 <div className="about-mensaje">
                   <p className="section-kicker">{t.sobreRC.mensajeKicker}</p>
                   <p>{t.sobreRC.mensajeIntro}</p>
@@ -316,7 +319,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>}
+        </section>
 
         {/* PHRASE TICKER */}
         <div className="phrase-ticker">

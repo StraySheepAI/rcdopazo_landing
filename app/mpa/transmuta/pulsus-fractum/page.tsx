@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Miniatura } from "./Miniatura";
 
 const RETO_HREF = "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos";
 
@@ -28,6 +29,43 @@ export default function PulsusFractumPage() {
   const [agencyDomain, setAgencyDomain] = useState<string | null>(null);
   const [vigiliaNote, setVigiliaNote] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const overlay = useRef<HTMLDivElement>(null);
+  const modalOpen = place !== null;
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => overlay.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }));
+    const keyboard = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); setPlace(null); }
+      if (e.key !== "Tab") return;
+      const nodes = [...(overlay.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary,input:not([disabled]),[tabindex="0"]') ?? [])].filter(n => n.getClientRects().length);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (!first || !last) return;
+      const active = document.activeElement;
+      if (!nodes.includes(active as HTMLElement) || (e.shiftKey ? active === first : active === last)) {
+        e.preventDefault(); (e.shiftKey ? last : first).focus();
+      }
+    };
+    document.addEventListener("keydown", keyboard);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", keyboard);
+      document.body.style.overflow = oldOverflow;
+      if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true });
+    };
+  }, [modalOpen]);
+
+  useEffect(() => {
+    if (place && overlay.current) {
+      const heading = overlay.current.querySelector<HTMLElement>("h2");
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+      overlay.current.querySelector("article")?.scrollTo({ top: 0 });
+    }
+  }, [place]);
 
   useEffect(() => {
     const syncHash = () => {
@@ -103,6 +141,7 @@ export default function PulsusFractumPage() {
           <div>
             <button type="button" onClick={() => setView("agora")}>Visitar el Ágora</button>
             {mpaEntry ? <button className="school-campus-access-button" type="button" onClick={requestCampusAccess}>Acceso de cursantes</button> : <a href="#vigilia-abierta">Conocer la primera experiencia ↓</a>}
+            <a className="school-mobile-board-shortcut" href="#cartelera">Ver cartelera de retos y talleres →</a>
           </div>
         </div>
 
@@ -149,11 +188,11 @@ export default function PulsusFractumPage() {
         </div>
 
         <nav className="school-agora-mobile-paths" aria-label="Accesos del Ágora">
-          <button className="school-agora-mobile-tile" type="button" onClick={() => setPlace("orientation")}><b>Cartelera viva</b><span>Desafíos atrevidos, talleres y encuentros</span></button>
-          <button className="school-agora-mobile-tile" type="button" aria-expanded={ludusOpen} onClick={() => ludusOpen ? closeVigilia() : openVigilia()}><b>Vigilia I</b><span>Experiencia abierta</span></button>
-          <Link className="school-agora-mobile-tile" href="/mpa/transmuta/pulsus-fractum/oraculo"><b>Oráculo de los Pasajes</b><span>Descubrí tus puertas</span></Link>
-          <Link className="school-agora-mobile-tile" href="/mpa/transmuta/pulsus-fractum/mi-recorrido"><b>Mi recorrido</b><span>Grado I</span></Link>
-          <button className="school-agora-mobile-tile" type="button" onClick={() => setPlace("fundamentos")}><b>Libro de Fundamentos</b><span>Abrí el índice</span></button>
+          <button className="school-agora-mobile-tile" type="button" onClick={() => setPlace("orientation")}><Miniatura kind="cartelera" /><b>Cartelera viva</b><span>Desafíos atrevidos, talleres y encuentros</span></button>
+          <button className="school-agora-mobile-tile" type="button" aria-expanded={ludusOpen} onClick={() => ludusOpen ? closeVigilia() : openVigilia()}><Miniatura kind="platos" /><b>Vigilia I</b><span>Experiencia abierta</span></button>
+          <Link className="school-agora-mobile-tile" href="/mpa/transmuta/pulsus-fractum/oraculo"><Miniatura kind="oraculo" /><b>Oráculo de los Pasajes</b><span>Descubrí tus puertas</span></Link>
+          <Link className="school-agora-mobile-tile" href="/mpa/transmuta/pulsus-fractum/mi-recorrido"><Miniatura kind="recorrido" /><b>Mi recorrido</b><span>Grado I</span></Link>
+          <button className="school-agora-mobile-tile" type="button" onClick={() => setPlace("fundamentos")}><Miniatura kind="libro" /><b>Libro de Fundamentos</b><span>Abrí el índice</span></button>
           <details className="school-agora-mobile-fold"><summary>Ver pasajes</summary><div>
             <button className="school-agora-mobile-tile" type="button" onClick={() => setPlace("custos")}>Casa de Custos</button>
             <button className="school-agora-mobile-tile" type="button" onClick={() => setPlace("reconfigura")}>Casa de los Reconfiguradores</button>
@@ -202,24 +241,40 @@ export default function PulsusFractumPage() {
         )}
 
         {place && (
-          <div className="school-place-overlay" role="dialog" aria-modal="true" aria-label="Información del espacio">
+          <div ref={overlay} className="school-place-overlay" role="dialog" aria-modal="true" aria-label="Información del espacio">
             <article>
               <button className="school-place-close" type="button" onClick={() => setPlace(null)} aria-label="Cerrar">×</button>
-              {place === "orientation" && <><p>Cartelera viva · niveles de acceso</p><h2>Elegí cómo acercarte</h2><span className="school-place-lead">Cada puerta responde a un nivel diferente. Podés vivir una experiencia abierta, solicitar una clave gratuita para Fundamentos o conocer los Pasajes que requieren inscripción.</span>
+              {place === "orientation" && <>
+                <p>Cartelera viva · Ágora Pulsus</p><h2>Retos, prácticas y talleres</h2>
+                <span className="school-place-lead">Elegí qué querés explorar. Cada ficha indica si podés entrar, si hace falta una clave o si el aula todavía está en preparación.</span>
                 <section className="school-agora-challenges" aria-labelledby="school-reto-heading">
                   <p>Retos del Club MPA</p><h3 id="school-reto-heading">Desafíos atrevidos</h3>
                   <Link href={RETO_HREF} className="school-agora-reto-link">
-                    <div className="school-agora-reto-copy">
-                      <strong>Dale la espalda a tu realidad</strong>
-                      <span>Una práctica gratuita de 27 días para ampliar tu visión y elegir qué podés hacer hoy.</span>
-                      <b>Entrar al reto →</b>
-                    </div>
+                    <div className="school-agora-reto-copy"><strong>Dale la espalda a tu realidad</strong><span>Reto gratuito · 27 días · Con clave</span><b>Entrar al reto →</b></div>
                     <Image className="school-agora-reto-thumb" src="/pulsus-dale-la-espalda-miniatura.webp" alt="Atrevia escribe en su cuaderno junto a los nueve días de práctica." width={480} height={680} unoptimized />
                   </Link>
                 </section>
-                <Link className="school-agora-free-card" href="/mpa/transmuta/pulsus-fractum/agora/el-tercero"><small>Ágora · taller gratuito con clave</small><b>Introducción a los principios universales y su papel en la creación de tu realidad</b><em>Una perspectiva metalkímica de MPA</em><span>Ver acceso al taller · 7 minutos →</span></Link><div className="school-course-grid"><Link href="/mpa/transmuta/pulsus-fractum/agora/no-entendi"><small>Nivel 1 · comunicación con clave</small><b>No entendí</b><em>Taller presencial + recorrido de campus</em><span>Abrir la práctica</span></Link>
-                <Link href="/mpa/transmuta/pulsus-fractum/agora/redireccion-metacognitiva"><small>Herramientas de Metalkimia · Grado 1</small><b>Redirección metacognitiva</b><em>Introducción al Radar de Agencia</em><span>Ver acceso del curso →</span></Link>
-                <Link href="/mpa/transmuta/pulsus-fractum/agora/principios-universales"><small>Nivel 0 · taller con clave</small><b>Principios universales</b><em>Encuentro guiado · 60 minutos</em><span>Entrar al aula →</span></Link><button onClick={() => { setPlace(null); setLudusOpen(true); }}><small>Nivel 0 · abierto</small><b>Vigilia I</b><em>Práctica de discernimiento</em><span>Comenzar ahora →</span></button><button onClick={() => setPlace("fundamentos")}><small>Nivel 1 · gratuito con clave</small><b>Fundamentos</b><em>Clase, práctica y material</em><span>Ver el índice →</span></button><button onClick={() => setPlace("custos")}><small>Nivel 2 · recorrido pago</small><b>Custos</b><em>Acceso por inscripción</em><span>Conocer su propósito →</span></button><button onClick={() => setPlace("reconfigura")}><small>Nivel 2 · recorrido pago</small><b>Reconfiguración</b><em>Acceso por inscripción</em><span>Conocer su propósito →</span></button></div><div className="school-student-entry"><div><b>¿Tenés una clave activa?</b><span>La clave abre únicamente el contenido correspondiente a tu inscripción.</span></div><button onClick={requestCampusAccess}>Ingresar clave →</button></div></>}
+                <section className="pulsus-board-section" aria-labelledby="pulsus-board-practicas">
+                  <h3 id="pulsus-board-practicas">Prácticas y talleres</h3>
+                  <div className="school-course-grid pulsus-board-grid">
+                    <Link href="/mpa/transmuta/pulsus-fractum/agora/el-tercero"><Miniatura kind="escena" /><small>Práctica breve · 7 min · Con clave</small><b>Introducción a los principios universales</b><em>Correspondencia y Generación, a partir de una escena.</em><span>Ver acceso al taller →</span></Link>
+                    <Link href="/mpa/transmuta/pulsus-fractum/agora/no-entendi"><Miniatura kind="dialogo" /><small>Comunicación · Con clave</small><b>No entendí</b><em>Taller presencial + recorrido de campus.</em><span>Abrir la práctica →</span></Link>
+                    <Link href="/mpa/transmuta/pulsus-fractum/agora/redireccion-metacognitiva"><Miniatura kind="radar" /><small>Herramientas de Metalkimia · Grado 1</small><b>Redirección metacognitiva</b><em>Introducción al Radar de Agencia.</em><span>Ver acceso · En preparación →</span></Link>
+                    <a href="https://radar-agencia-presencia-ludusmpa.netlify.app/" target="_blank" rel="noopener noreferrer"><Miniatura kind="radar" /><small>Juego interactivo · Abierto</small><b>Radar de Agencia</b><em>Ubicá tus fichas y observá dónde está tu atención.</em><span>Probar el juego ↗</span></a>
+                    <Link href="/mpa/transmuta/pulsus-fractum/agora/principios-universales"><Miniatura kind="lentes" /><small>Taller guiado · 60 min · Con clave</small><b>Principios universales</b><em>Un recorrido de práctica por las siete lentes.</em><span>Entrar al aula →</span></Link>
+                    <button type="button" onClick={() => { setPlace(null); openVigilia(); }}><Miniatura kind="platos" /><small>Práctica abierta · 5 min</small><b>Vigilia I</b><em>Una experiencia de discernimiento.</em><span>Comenzar ahora →</span></button>
+                  </div>
+                </section>
+                <section className="pulsus-board-section" aria-labelledby="pulsus-board-cursantes">
+                  <h3 id="pulsus-board-cursantes">Recorridos de la Escuela</h3>
+                  <div className="school-course-grid pulsus-board-grid">
+                    <button type="button" onClick={() => setPlace("fundamentos")}><Miniatura kind="libro" /><small>Grado I · Gratuito con clave</small><b>Fundamentos</b><em>Clase, práctica y material.</em><span>Ver el índice →</span></button>
+                    <button type="button" onClick={() => setPlace("custos")}><Miniatura kind="custos" /><small>Pasaje · Con inscripción</small><b>Custos</b><em>Observar y delimitar.</em><span>Conocer su propósito →</span></button>
+                    <button type="button" onClick={() => setPlace("reconfigura")}><Miniatura kind="reconfigura" /><small>Pasaje · Con inscripción</small><b>Reconfiguración</b><em>Intervenir y transformar.</em><span>Conocer su propósito →</span></button>
+                  </div>
+                </section>
+                <div className="school-student-entry"><div><b>¿Tenés una clave activa?</b><span>La clave abre únicamente el contenido correspondiente a tu inscripción.</span></div><button onClick={requestCampusAccess}>Ingresar clave →</button></div>
+              </>}
               {place === "fundamentos" && <><p>Grado I · recorrido común</p><h2>Materias troncales</h2><span>El primer Grado se construye entre Fundamentos de Metalkimia, Fundamentos de Lógica y ATRS. Cada línea entrena una capacidad distinta: comprender, discernir y operar.</span><div className="school-degree-route school-degree-route-three"><div><small>Fundamento · comprender</small><b>Metalkimia I</b><span><i>F1</i> Vigilia y semiverdad</span><span>Aprender qué estamos mirando.</span></div><div><small>Lógica · discernir</small><b>Fundamentos de Lógica I</b><span><i>L1</i> Distinción y proposición</span><span>Probar cómo pensamos lo observado.</span><button type="button" onClick={() => setPlace("logica")}>Conocer la materia →</button></div><div><small>ATRS · operar</small><b>ATRS I</b><span><i>A1</i> Triangulación inicial</span><span>Trabajar con lo que pudimos distinguir.</span></div></div><div className="school-depth"><b>Visitante</b><i>Puede conocer el recorrido y su primera experiencia</i><b>Con clave</b><i>Clases, laboratorios, encuentros, bitácora y materiales</i></div><p className="school-route-note">Recorrido estimado: entre tres y seis meses. El avance no se mide sólo por teoría, sino por una nueva capacidad operativa.</p><Link className="school-place-primary" href="/mpa/transmuta/pulsus-fractum/fundamentos/clase-1">Abrir Metalkimia I · Vigilia →</Link></>}
               {place === "logica" && <><p>Grado I · Materia troncal</p><h2>Fundamentos de Lógica I</h2><span>Una experiencia para separar lo ocurrido, lo dicho y la relación que introdujiste entre ambos. Los símbolos no se memorizan: vuelven visible la arquitectura que el lenguaje cotidiano suele esconder.</span><div className="school-logic-preview"><div><small>Lo observado</small><b>p</b><span>No respondió mi mensaje.</span></div><i>→</i><div><small>Lo concluido</small><b>q</b><span>No le importo.</span></div></div><blockquote className="school-logic-question">¿La relación estaba en los datos o apareció en tu lectura?</blockquote><div className="school-depth"><b>Capacidad</b><i>Distinguir</i><b>Recorrido</b><i>Concepto · símbolo · lenguaje · fractura · prueba · integración</i></div><button className="school-place-secondary" type="button" onClick={() => setPlace("fundamentos")}>← Volver a las materias</button><Link className="school-place-primary" href="/mpa/transmuta/pulsus-fractum/logica/clase-1">Entrar a Lógica I →</Link></>}
               {place === "custos" && <><p>Nivel 2 · Pasaje hacia la Casa de Custos</p><h2>Casa de Custos</h2><span>El camino de quienes aprenden a sostener el marco, cuidar el encuadre y reconocer dónde comienza y termina cada dominio antes de intervenir.</span><details className="school-path-fold"><summary><i>◐</i><span><small>Explorá tu afinidad</small><b>Este camino puede ser para vos si…</b></span></summary><div className="school-path-preview"><ul><li>Sos quien cuida que algo valioso no pierda su forma.</li><li>Antes de actuar, necesitás observar qué corresponde y qué no.</li><li>Te interesa aprender a poner límites sin cerrar posibilidades.</li></ul><div><b>Se entrena</b><span>Marco metodológico · Encuadre · Aion</span></div><p>No es una identidad fija. Custos es una capacidad que también puede convivir con la intervención y el diseño.</p></div></details><div className="school-depth"><b>Visitante</b><i>Puede reconocerse y conocer el propósito del Pasaje</i><b>Inscripto</b><i>Recibe acceso privado a prácticas y aulas</i></div><div className="school-seal-lock">◐ <b>El acceso no se abre desde la página pública</b></div></>}

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/material/*": ["./private/mpa-reto/*.bin"],
+    "/mpa/transmuta/pulsus-fractum/agora/redireccion-metacognitiva": ["./private/mpa-radar/aula.bin"],
   },
   async rewrites() {
     return {
