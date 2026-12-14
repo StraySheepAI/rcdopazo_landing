@@ -22,7 +22,7 @@ export default function MpaPage() {
       <Cosmos />
       <SiteHeader />
 
-      <main>
+      <main className="rd-editorial-page">
         <section className="page-hero">
           <div className="container">
             <nav className="breadcrumb">

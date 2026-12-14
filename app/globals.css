@@ -16,6 +16,9 @@
   --fuchsia-soft:#d65a9f;
   --fuchsia-dim:#d65a9f;
   --violet-glow:96,54,168;
+  --rd-editorial-face:'Cormorant Garamond',Georgia,serif;
+  --rd-editorial-copy:#c99abc;
+  --rd-editorial-rose:#df62a8;
   --text:#8d8983;
   --text-dim:#646269;
   --gray:#4f4d53;
@@ -2097,17 +2100,37 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   font-size:clamp(1.45rem,2.65vw,2.15rem);
   margin-bottom:12px;
 }
-.rd-home-welcome .rd-home-thought{color:#eee9f1}
-.rd-home-welcome .rd-home-thought strong{color:#df62a8}
+.rd-home-welcome .rd-home-thought{color:var(--rd-editorial-copy)}
+.rd-home-welcome .rd-home-thought strong{color:var(--rd-editorial-rose)}
 .rd-home-welcome :is(.rd-home-thought p,.hero-body),
 .rd-home-welcome .rd-home-thought strong{
-  font-family:'Cormorant Garamond',Georgia,serif;
+  font-family:var(--rd-editorial-face);
   font-size:clamp(1.2rem,2vw,1.42rem);
   font-weight:600;
   line-height:1.42;
 }
-.rd-home-welcome :is(.rd-home-thought p,.hero-body){color:#eee9f1}
+.rd-home-welcome :is(.rd-home-thought p,.hero-body){color:var(--rd-editorial-copy)}
 
 .fragment-prose .fragment-epigraph{margin:0 0 1.5rem;padding-inline-start:1rem;border-inline-start:1px solid #967b45}
 .fragment-prose .fragment-epigraph blockquote{margin:0;color:#ddd0ac;font:500 clamp(1.25rem,2.4vw,1.6rem)/1.35 'Cormorant Garamond',Georgia,serif}
 .fragment-prose .fragment-epigraph figcaption{margin-top:.4rem;color:#d6cad1;font-size:.9rem}
+
+
+/* Editorial reading across the personal site and its first-level portals.
+   Navigation, filters, buttons and each world's visual language stay intact. */
+#top :is(.rd-system-guide,.rd-system-portal p,.about-copy p:not(.about-statement,.section-kicker),.home-panel-content .section-body,.revelation-triad-card p:not(.triad-label),.filter-description,#notas .section-body,#contacto .section-body),
+.rd-editorial-page :is(.page-body > .container > p:not([class]),.fragment-prose > div > p,.fragment-prose details p,.filter-description),
+.rd-ego-sum .ego-sum-world p:not(.destello-kicker,.destello-welcome,.ego-sum-overline){
+  font-family:var(--rd-editorial-face);
+  font-size:clamp(1.13rem,1.6vw,1.28rem);
+  line-height:1.48;
+  font-weight:600;
+  color:var(--rd-editorial-copy);
+}
+#top :is(.rd-home-systems,.rd-home-about,.home-panel-content,.novedades,#notas,#contacto) :is(h2,h3),
+.rd-editorial-page :is(.page-hero h1,.fragment-card h2),
+.rd-ego-sum .ego-sum-world :is(h1,h2,h3){
+  font-family:var(--rd-editorial-face);
+}
+.rd-editorial-page .fragment-prose .fragment-epigraph :is(blockquote,figcaption),
+.rd-editorial-page .fragment-prose .fragment-closing{color:var(--rd-editorial-copy)}

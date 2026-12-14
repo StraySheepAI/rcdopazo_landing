@@ -269,3 +269,12 @@
 .websiteBar span{color:#c19d62;letter-spacing:.17em}
 .websitePreview iframe{display:block;width:100%;height:clamp(330px,43vw,560px);border:0;background:#1b1320}
 .websitePreview figcaption{margin:0;padding:10px 14px;line-height:1.4}.websitePreview figcaption a{color:#e2c9a4;text-underline-offset:3px}
+
+
+/* Same editorial face as Rocío's home, with the studio's own paper and plum. */
+.page :is(.lead,.projectText p,.studioStory p){
+  font-family:var(--rd-editorial-face);
+  font-weight:600;
+  font-size:clamp(1.13rem,1.6vw,1.28rem);
+  line-height:1.48;
+}
