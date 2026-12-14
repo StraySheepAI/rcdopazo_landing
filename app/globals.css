@@ -2146,3 +2146,15 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   font-weight:600;
   color:var(--rd-editorial-copy);
 }
+
+
+/* Keep campus status legible without changing what opens or is locked. */
+.campus-journey .journey-grid small{color:var(--rd-editorial-copy)}
+.campus-journey .journey-grid .is-locked{opacity:1;border-style:dashed}
+.school-agora .school-agora-agenda-event small,
+.school-agora .school-agora-countdown small{
+  font-size:.7rem;
+  line-height:1.3;
+  letter-spacing:.065em;
+  color:var(--rd-editorial-copy);
+}
