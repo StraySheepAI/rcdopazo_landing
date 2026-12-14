@@ -185,10 +185,10 @@ export default function Home() {
                 </details>
               </article>
               <article className="node-card reveal rd-system-portal rd-portal-flow" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
-                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="RD Consulting"><Image src="https://consulting.rociodopazo.com/assets/rd-simbolo-brillo.png" alt="" width={90} height={60} unoptimized /></a>
+                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="MPA Flow · RD Consulting"><Image src="/mpa-flow-oro-suave.webp" alt="" width={90} height={90} unoptimized /></a>
                 <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
-                <h3>RD Consulting</h3>
-                <p><strong>MPA Flow</strong>{locale === "es" ? " es el sistema que aplico para rediseñar cómo trabajan las organizaciones, con el método FLOW." : " is the system I apply to redesign how organizations work, using the FLOW method."}</p>
+                <h3>MPA Flow</h3>
+                <p>{locale === "es" ? "El sistema que aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones, con el método FLOW." : "The system I apply through RD Consulting to redesign how organizations work, using the FLOW method."}</p>
                 <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>

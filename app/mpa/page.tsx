@@ -14,7 +14,7 @@ export default function MpaPage() {
     { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa, symbol: "/mpa-simbolo-dorado.webp" },
     { href: "/mpa/universe", label: t.nav.mpaUniverse, symbol: "/mpa-universe-logo.png" },
     { href: "/mpa/ego-sum", label: "EgoSUM", symbol: "/egosum-simbolo-oro.webp" },
-    { href: "https://consulting.rociodopazo.com/", label: "MPA Flow · RD Consulting", symbol: "https://consulting.rociodopazo.com/assets/rd-simbolo-brillo.png" },
+    { href: "https://consulting.rociodopazo.com/", label: "MPA Flow · RD Consulting", symbol: "/mpa-flow-oro-suave.webp" },
     { href: "/mpa/publishing-house", label: t.nav.mpaPublishingHouse, symbol: "/mpa-publishing-house-logo.png" },
   ];
 

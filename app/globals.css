@@ -2051,3 +2051,20 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   .rd-portal-peek[open]>p{animation:rdHomeNarrative .4s ease-out both}
 }
 @media(prefers-reduced-motion:reduce){.rd-home-systems .rd-system-portal::after{transition:none}}
+
+/* EgoSUM: deeper bronze base and a restrained reflection across the metal. */
+.rd-ego-sum{
+  --rd-ego-gold-reflection:linear-gradient(106deg,#967B45 0%,#A6844F 22%,#BE9C66 42%,#D9C29C 49%,#C8A978 55%,#A6844F 76%,#967B45 100%);
+  --rd-ego-gold-text:linear-gradient(104deg,#B38F53 0%,#BC9B64 27%,#C8AA79 43%,#DDC7A5 49%,#D0B387 55%,#BA985F 72%,#C0A06C 100%);
+  --rd-ego-gold-glow:0 13px 29px -17px rgba(150,123,69,.72),inset 0 1px 0 rgba(221,199,165,.56),inset 0 -1px 0 rgba(47,27,14,.36);
+}
+.rd-ego-sum .ego-sum-world button:not(.secondary),.rd-ego-sum .ego-sum-world .ego-sum-threshold a:not(.secondary),
+.rd-ego-sum .destello-card button:not(.secondary),.rd-ego-sum .destello-card .destello-actions a:not(.secondary){
+  background-size:100% 100%;background-repeat:no-repeat;background-position:center;
+  border-color:#BA985F;animation:none
+}
+.rd-ego-sum .ego-sum-world button:not(.secondary):is(:hover,:focus-visible),
+.rd-ego-sum .ego-sum-world .ego-sum-threshold a:not(.secondary):is(:hover,:focus-visible),
+.rd-ego-sum .destello-card button:not(.secondary):is(:hover,:focus-visible){
+  box-shadow:0 13px 30px -14px rgba(182,147,89,.83),inset 0 1px 0 rgba(221,199,165,.68)
+}
