@@ -59,10 +59,6 @@ export function SiteHeader() {
       href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`,
       label: "Vision Builder Portfolio",
       kind: "text",
-      children: [
-        { href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`, label: locale === "es" ? "Entrar al Espacio Creativo 3D" : "Enter the 3D Creative Space" },
-        { href: "/portfolio-creativo", label: locale === "es" ? "Ver portfolio creativo" : "See creative portfolio" },
-      ],
     },
     { href: "/#sobre", label: t.nav.sobreRC },
     { href: "/#contacto", label: t.nav.contacto },
