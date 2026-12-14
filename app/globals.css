@@ -1285,3 +1285,627 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   .school-agora .school-place-overlay article{max-height:calc(100dvh - 24px);padding:36px 16px 22px;overscroll-behavior:contain}
   .school-agora .school-place-close{width:44px;height:44px;top:3px;right:4px}
 }
+
+/* Brand gold for the School only; mirrors the direction and sheen of the personal brand. */
+.pulsus-brand{
+  display:contents;
+  --pulsus-gold-base:var(--gold,#967B45);
+  --pulsus-gold-edge:#967B45;
+  --pulsus-gold-text:#B3A079;
+  --pulsus-gold-shade:#A59168;
+  --pulsus-gold-matte:#76613D;
+  --pulsus-gold-metal:linear-gradient(105deg,var(--pulsus-gold-shade) 0%,var(--pulsus-gold-text) 37%,#BEAC87 50%,var(--pulsus-gold-shade) 73%,var(--pulsus-gold-text) 100%);
+  --pulsus-gold-surface:linear-gradient(105deg,var(--pulsus-gold-base) 0%,var(--pulsus-gold-text) 45%,var(--pulsus-gold-base) 60%,var(--pulsus-gold-shade) 100%);
+}
+:where(.pulsus-brand) .pu-managed-content>a,:where(.pulsus-brand) .pu-managed-content article>a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom {
+    --pf-gold: var(--pulsus-gold-base)
+}
+:where(.pulsus-brand) .pf-classroom-stars {
+    background-image: radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 76% 14%,rgba(222,82,160,.8) 0 2px,transparent 3px),radial-gradient(circle at 88% 64%,var(--pulsus-gold-base) 0 1px,transparent 2px),radial-gradient(circle at 32% 76%,rgba(255,255,255,.55) 0 1px,transparent 1.5px)
+}
+:where(.pulsus-brand) .pf-classroom-header a,:where(.pulsus-brand) .pf-classroom-header b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-index>h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-index nav em {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-resource a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-content>h1 {
+    background: var(--pulsus-gold-metal)
+}
+:where(.pulsus-brand) .pf-classroom-panel h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-lesson-callout b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-distinction-grid b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-panel label {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-media i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-media b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-degree-mini b.is-open {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-degree-mini small {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-controls button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-controls button.primary {
+    background: linear-gradient(135deg,#584525,var(--pulsus-gold-base) 48%,#594727)
+}
+:where(.pulsus-brand) .pf-correspondences b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-visitor {
+    --school-gold: var(--pulsus-gold-base)
+}
+:where(.pulsus-brand) .school-visitor-stars {
+    background-image: radial-gradient(circle,var(--pulsus-gold-base) 0 1px,transparent 1.5px),radial-gradient(circle,#e55eaa 0 1.2px,transparent 1.8px)
+}
+:where(.pulsus-brand) .school-visitor-header>a,:where(.pulsus-brand) .school-visitor-header>button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-visitor-header>span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-campus-copy h1 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-campus-copy button,:where(.pulsus-brand) .school-open-ludus button {
+    background: linear-gradient(110deg,var(--pulsus-gold-base),var(--pulsus-gold-base),var(--pulsus-gold-base))
+}
+:where(.pulsus-brand) .school-campus-path {
+    background: linear-gradient(90deg,var(--pulsus-gold-base),rgba(150,123,69,0))
+}
+:where(.pulsus-brand) .school-building strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-building-agora em {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-open-ludus h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-stars {
+    background-image: radial-gradient(circle at 12% 18%,#efb3d7 0 1px,transparent 2px),radial-gradient(circle at 74% 14%,var(--pulsus-gold-base) 0 1px,transparent 2px),radial-gradient(circle at 85% 72%,#a873d4 0 1px,transparent 2px),radial-gradient(circle at 33% 78%,var(--pulsus-gold-base) 0 1px,transparent 2px)
+}
+:where(.pulsus-brand) .pf-school-header a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-header span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-triangle {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-triangle i {
+    background: linear-gradient(145deg,var(--pulsus-gold-base),#6f4e2c)
+}
+:where(.pulsus-brand) .pf-school-subtitle {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-territories h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-footer {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-map-grid h3 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-campus-gate-symbol span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-campus-access button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-cosmogram-core strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-cosmogram-node b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-triangle-sum {
+    fill: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-triangle-node {
+    fill: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-nav>strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-core>i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-core h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-sequence span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-node {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-chamber>span b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-chamber>button b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-chamber>header h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-chamber>header button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-four-center strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-school-backbone div span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-mini-campus>button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-door-modal h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-locked-revelation span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-globe-tooltip em {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-atlas-lines .marker {
+    fill: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-passages-overlay h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-passage-card:before {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-passage-card b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-agency-public h3 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora {
+    --school-gold: var(--pulsus-gold-base)
+}
+:where(.pulsus-brand) .school-agora-place>h1 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-gates strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-architect {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-threshold h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-plates i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-threshold>button {
+    border: 1px solid var(--pulsus-gold-edge);
+    background: linear-gradient(110deg,var(--pulsus-gold-base),var(--pulsus-gold-base),var(--pulsus-gold-base))
+}
+:where(.pulsus-brand) .school-agora-intro h1 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-intro .school-agora-welcome {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-hotspot b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-place-overlay h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-place-list button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-depth b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-place-primary {
+    border: 1px solid var(--pulsus-gold-edge);
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-seal-lock b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora {
+    --school-gold: var(--pulsus-gold-base);
+    --school-gold-bright: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-magic-lights i {
+    background: var(--pulsus-gold-base)
+}
+:where(.pulsus-brand) .school-hotspot b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-hotspot:hover,:where(.pulsus-brand) .school-hotspot:focus-visible {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-hotspot-center b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-course-grid button:hover,:where(.pulsus-brand) .school-course-grid>a:hover {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-course-grid b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-course-grid span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-student-entry b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-student-entry button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-hotspot:hover,:where(.pulsus-brand) .school-hotspot:focus-visible {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-place-primary {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-degree-route b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-degree-route i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-path b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-path i {
+    background: linear-gradient(90deg,rgba(150,123,69,.15),var(--pulsus-gold-base),rgba(150,123,69,.15))
+}
+:where(.pulsus-brand) .school-ludus-start {
+    color: var(--pulsus-gold-text) !important
+}
+:where(.pulsus-brand) .school-ludus-start:hover {
+    color: var(--pulsus-gold-text) !important
+}
+:where(.pulsus-brand) .school-plates button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-plates button:hover,:where(.pulsus-brand) .school-plates button.is-held {
+    border-color: var(--pulsus-gold-edge);
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-response b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-sparks i {
+    background: var(--pulsus-gold-base)
+}
+:where(.pulsus-brand) .school-release-options button:hover,:where(.pulsus-brand) .school-domain-options button:hover,:where(.pulsus-brand) .school-release-options button.is-selected,:where(.pulsus-brand) .school-domain-options button.is-selected {
+    border-color: var(--pulsus-gold-edge);
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-ludus-register textarea:focus {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-vigilia-result b {
+    color: var(--pulsus-gold-text)
+}
+@media (max-width:1000px) {
+    :where(.pulsus-brand) .school-mobile-menu-button i {
+        background: var(--pulsus-gold-base)
+    }
+}
+:where(.pulsus-brand) .school-path-fold summary>i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-path-fold summary b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-path-fold summary:after {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-path-preview li:before {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-path-preview b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-path-preview p {
+    border-left: 2px solid var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-arrival-portrait>button>span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-arrival-resources a,:where(.pulsus-brand) .school-arrival-resources button,:where(.pulsus-brand) .school-campus-access-button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-campus-copy .school-campus-access-button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-arrival-resources a:hover,:where(.pulsus-brand) .school-arrival-resources button:hover,:where(.pulsus-brand) .school-campus-access-button:hover {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-access-back {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-access-gate label {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-access-gate form button {
+    background: linear-gradient(180deg,var(--pulsus-gold-base),var(--pulsus-gold-base))
+}
+:where(.pulsus-brand) .pf-language button.is-active {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-logic-equation>i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-logic-preview b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-logic-preview>i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-degree-route button,:where(.pulsus-brand) .school-place-secondary {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-truth-comparison b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-reasoning-map span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-reasoning-map>i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-free-card {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-free-card:hover {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .agora-free-workshop {
+    --gold: var(--pulsus-gold-base);
+    --gold-light: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .agora-free-threshold h1 {
+    background: var(--pulsus-gold-metal)
+}
+:where(.pulsus-brand) .agora-free-map>div span.active {
+    border-color: var(--pulsus-gold-edge);
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .agora-free-map blockquote {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-lang {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pf-classroom-resource button {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-complete,:where(.pulsus-brand) .pu-certificate-form button {
+    border: 1px solid var(--pulsus-gold-edge);
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-certificate-form h3 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-campus-benefits>b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-readings summary>em {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-readings summary b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-readings details>div blockquote {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-journey-steps em {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-journey-steps b {
+    color: var(--pulsus-gold-text)
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-workbook h1,:where(.pulsus-brand) .pu-print-certificate h1 {
+        color: var(--pulsus-gold-text)
+    }
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-workbook h3 {
+        border-bottom: 1px solid var(--pulsus-gold-edge);
+        color: var(--pulsus-gold-text)
+    }
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-workbook footer,:where(.pulsus-brand) .pu-print-certificate footer {
+        border-top: 1px solid var(--pulsus-gold-edge);
+        color: var(--pulsus-gold-text)
+    }
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-certificate {
+        border: 10mm double var(--pulsus-gold-edge)
+    }
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-certificate h2 {
+        border-bottom: 1px solid var(--pulsus-gold-edge)
+    }
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-certificate h3 {
+        color: var(--pulsus-gold-text)
+    }
+}
+@media print {
+    :where(.pulsus-brand) .pu-print-workbook blockquote {
+        border-left: 2px solid var(--pulsus-gold-edge)
+    }
+}
+:where(.pulsus-brand) .school-agora-agenda-heading h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-agenda-event>a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-countdown strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-countdown span b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-oracle-entry b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-mobile-menu a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-header a,:where(.pulsus-brand) .oracle-header button,:where(.pulsus-brand) .oracle-header span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-threshold h1,:where(.pulsus-brand) .oracle-question h1,:where(.pulsus-brand) .oracle-revelation h1,:where(.pulsus-brand) .oracle-reading h2 {
+    background: var(--pulsus-gold-metal)
+}
+:where(.pulsus-brand) .oracle-threshold label {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-threshold>button,:where(.pulsus-brand) .oracle-actions button,:where(.pulsus-brand) .oracle-actions a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-progress i {
+    background: linear-gradient(90deg,#d45a9f,var(--pulsus-gold-text))
+}
+:where(.pulsus-brand) .oracle-question>div>button:hover {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .oracle-question>div>button span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-doors article.is-first {
+    border: 2px solid var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .oracle-doors b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-reading blockquote {
+    border-left: 2px solid var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .oracle-reading footer b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .oracle-whisper b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .pu-campus-media.is-document a,:where(.pulsus-brand) .pu-campus-resource {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-journey-entry {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .campus-journey>header a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .campus-journey>header span {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-hero h1 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-hero>label {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-progress>div {
+    background: radial-gradient(circle,#110716 58%,transparent 60%),conic-gradient(var(--pulsus-gold-text) var(--progress),rgba(169,137,72,.16) 0)
+}
+:where(.pulsus-brand) .journey-progress b {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-progress strong {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-grid h2 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-grid em {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-grid i {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .journey-grid .is-complete {
+    border-color: var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .campus-journey>footer a {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-challenges {
+    border: 1px solid var(--pulsus-gold-edge)
+}
+:where(.pulsus-brand) .school-agora-challenges h3 {
+    color: var(--pulsus-gold-text)
+}
+:where(.pulsus-brand) .school-agora-challenges a b {
+    color: var(--pulsus-gold-text)
+}
+@media (max-width:767px) {
+    :where(.pulsus-brand) .school-agora-mobile-tile,:where(.pulsus-brand) .school-agora-mobile-fold>summary {
+        border: 1px solid var(--pulsus-gold-edge)
+    }
+}
+/* Put the same metal and readable link color on all cards in Cartelera viva. */
+.pulsus-brand :is(.school-agora-challenges,.school-agora-free-card,.school-course-grid>a,.school-course-grid>button,.school-agora-mobile-tile,.school-agora-mobile-fold>summary) {
+  border-color:var(--pulsus-gold-edge);
+}
+.pulsus-brand :is(.school-agora-challenges h3,.school-agora-free-card b,.school-course-grid b,.school-hotspot b,.school-campus-copy h1,.school-open-ludus h2,.school-agora-intro h1,.school-place-overlay h2,.school-ludus-threshold h2,.school-oracle-entry b,.school-agora-agenda-heading h2,.school-agora-mobile-tile b){
+  background-image:var(--pulsus-gold-metal);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.pulsus-brand .school-agora-free-card b{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+}
+.pulsus-brand :is(.school-agora-challenges a b,.school-agora-free-card>span,.school-course-grid span,.school-agora-agenda-event>a){
+  color:var(--pulsus-gold-text);
+}
+.pulsus-brand .school-agora-challenges a b{
+  background-image:none;
+  color:var(--pulsus-gold-text);
+}
+.pulsus-brand :is(.school-visitor-header a,.school-visitor-header>button,.school-mobile-menu a,.school-mobile-menu button,.school-journey-entry,.school-place-primary,.school-place-secondary){
+  color:var(--pulsus-gold-text);
+}
+@media(forced-colors:active){
+  .pulsus-brand :is(.school-agora-challenges h3,.school-agora-free-card b,.school-course-grid b,.school-hotspot b,.school-campus-copy h1,.school-open-ludus h2,.school-agora-intro h1,.school-place-overlay h2,.school-ludus-threshold h2,.school-oracle-entry b,.school-agora-agenda-heading h2,.school-agora-mobile-tile b){
+    background:none;color:CanvasText
+  }
+}
