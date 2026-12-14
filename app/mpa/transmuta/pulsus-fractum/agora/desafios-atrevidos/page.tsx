@@ -65,7 +65,7 @@ export default async function Reto({ searchParams }: { searchParams: Promise<{ c
             <h2 id="reto-en-vivo">Los miércoles, practicamos en vivo</h2>
             <p>Nos encontramos unos 20 minutos para hacer juntos la práctica del reto. Podés venir a practicar, traer una duda o compartir lo que observaste. No hace falta contar tu objetivo ni hablar si preferís escuchar.</p>
             <p>El horario lo compartimos en la comunidad del Club MPA.</p>
-            <p>Gracias por atreverte.<br /><strong>Rochi y Sofi</strong></p>
+            <p>Gracias por atreverte. Bienvenido a Magia para Atrevidos.<br /><strong>Rochi y Sofi</strong></p>
           </section>
         </>
       )}
