@@ -2073,6 +2073,13 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
 }
 
 .nav-direct-branded{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+/* Exterior frame around the complete Consulting mark; it does not change layout or artwork. */
+.nav-direct-frame{position:relative;display:block;flex:none;border-radius:6px}
+.nav-direct-frame .nav-direct-mark{display:block;border-radius:5px}
+.nav-direct-frame::after{content:"";position:absolute;inset:-2px;pointer-events:none;border:1px solid var(--gold);border-radius:8px}
+@supports (mask-composite:exclude){
+  .nav-direct-frame::after{border:0;padding:1px;background:var(--gold-metallic);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+}
 .nav-direct-branded .nav-direct-mark{width:54px;height:54px;object-fit:contain}
 .nav-territory-mark{display:inline-block;vertical-align:middle;width:48px;height:20px;object-fit:contain;margin-inline-end:.6rem}
 .pillar-link-symbol.mpa-voice-cover{object-fit:cover;border-radius:50%;border:1px solid rgba(150,123,69,.62);aspect-ratio:1}

@@ -117,7 +117,7 @@ export function SiteHeader() {
               </div>
             ) : (
               <Link className={link.logo ? "nav-direct-branded" : undefined} href={link.href}>
-                {link.logo && <Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized />}{link.label}
+                {link.logo && <span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized /></span>}{link.label}
               </Link>
             )}
             </Fragment>
@@ -179,7 +179,7 @@ export function SiteHeader() {
             <Link className={link.logo ? "mobile-nav-branded-link" : undefined} href={link.href} onClick={closeMobileMenu}>
               {link.logo ? (
                 <span className="mobile-parent-label">
-                  <span className="mobile-nav-mark-slot"><Image className="nav-direct-mark" src={link.logo} alt="" width={72} height={72} unoptimized /></span>
+                  <span className="mobile-nav-mark-slot"><span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={72} height={72} unoptimized /></span></span>
                   <span>{link.label}</span>
                 </span>
               ) : link.label}
