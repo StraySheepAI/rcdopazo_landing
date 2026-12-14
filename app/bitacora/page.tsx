@@ -7,8 +7,64 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
 
+const fragments = {
+  "es": {
+    "number": "Fragmento 01",
+    "title": "No sos una forma fija",
+    "prompt": "¿Qué forma de nombrarte empezaste a confundir con todo lo que sos?",
+    "titleNote": "Una distinción sobre el ego",
+    "note": "El ego no es la forma que adopta, no es la experiencia que atraviesa y no es Dios como totalidad. Es el punto de vista singular que vuelve posible una experiencia.",
+    "body": [
+      "Antes de poder decir «yo soy», el mundo ya había empezado a nombrarnos.",
+      "De esas palabras, miradas, silencios y respuestas nace una primera forma de reconocernos: ese pequeño yo desde el que empezamos a percibir, elegir y actuar.",
+      "Ese yo es ego: el punto de vista singular desde el que podemos experimentar.",
+      "Con el tiempo, una configuración puede volverse tan conocida que empezamos a confundirla con todo lo que somos: una historia, un rol, una profesión, un cuerpo, un diagnóstico o una manera de vincularnos.",
+      "Ahí aparece la fragmentación. No porque la forma sea falsa, sino porque deja de ser una forma entre otras alternativas y se convierte en una definición total.",
+      "La libertad no consiste en negar la forma. Consiste en verla, habitarla y reconocer que puede transformarse.",
+      "Una misma intención puede encontrar una palabra, una imagen, una voz, una experiencia, una herramienta, un sistema o una combinación de lenguajes.",
+      "Por eso no busco darte una respuesta cerrada ni decirte quién tenés que ser. Busco ampliar el campo para que puedas reconocer alternativas que no veías cuando parecía que solo había dos opciones.",
+      "Cuando aparecen más alternativas, la elección recupera grados. Podés ajustar la expresión y el contexto donde ocurre sin tener que ajustarte vos a una forma que ya no te alcanza.",
+      "La integración aparece cuando una forma deja de sentirse como una jaula y empieza a funcionar como un cauce: situado, temporal, propio.",
+      "Eso es lo que intento construir: formas de mirar e intervenir la realidad para que aquello que necesita expresarse pueda encontrar un cauce, llegar y transformarse."
+    ],
+    "close": [
+      "La forma tiene forma hasta que se integra.",
+      "No confundas lo que expresás con lo que sos."
+    ],
+    "read": "Leer el fragmento",
+    "hide": "Cerrar el fragmento"
+  },
+  "en": {
+    "number": "Fragment 01",
+    "title": "You are not a fixed form",
+    "prompt": "What way of naming yourself have you begun to mistake for all that you are?",
+    "titleNote": "A distinction about ego",
+    "note": "Ego is not the form it takes, the experience it goes through, or God as a whole. It is the singular point of view that makes an experience possible.",
+    "body": [
+      "Before we could say “I am,” the world had already begun to name us.",
+      "From those words, looks, silences, and responses comes an early way of recognizing ourselves: the little self from which we begin to perceive, choose, and act.",
+      "That self is ego: the singular point of view from which we can experience.",
+      "Over time, a configuration can become so familiar that we mistake it for all that we are: a story, a role, a profession, a body, a diagnosis, or a way of relating.",
+      "That is where fragmentation appears. Not because the form is false, but because it stops being one form among others and becomes a total definition.",
+      "Freedom doesn’t mean denying the form. It means seeing it, inhabiting it, and recognizing that it can change.",
+      "The same intention can find expression in a word, an image, a voice, an experience, a tool, a system, or a combination of languages.",
+      "That’s why I don’t set out to give you a final answer or tell you who you should be. I want to widen the field so you can notice alternatives you couldn’t see when it seemed there were only two options.",
+      "When more alternatives appear, choice regains its degrees. You can adjust the expression and the context in which it takes place without having to fit yourself into a form that no longer serves you.",
+      "Integration appears when a form stops feeling like a cage and starts working as a channel: situated, temporary, and your own.",
+      "That’s what I try to build: ways to look at and intervene in reality so that what needs to be expressed can find a channel, reach others, and change."
+    ],
+    "close": [
+      "Form has form until it is integrated.",
+      "Don’t confuse what you express with who you are."
+    ],
+    "read": "Read the fragment",
+    "hide": "Close the fragment"
+  }
+};
+
 export default function BitacoraPage() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const entry = fragments[locale];
   const [open, setOpen] = useState(false);
 
   const playThresholdSound = () => {
@@ -67,33 +123,24 @@ export default function BitacoraPage() {
             <p>{t.bitacora.intro}</p>
             <article className={`fragment-card fragment-message${open ? " is-open" : ""}`}>
               <span className="fragment-orbit" aria-hidden="true" />
-              <p className="fragment-label">{t.sobreRC.mensajeKicker}</p>
-              <blockquote>{t.bitacora.fragmento}</blockquote>
+              <p className="fragment-label">{entry.number}</p>
+              <h2>{entry.title}</h2>
+              <blockquote>{entry.prompt}</blockquote>
 
-              <div className="fragment-reveal" aria-hidden={!open}>
+              <div className="fragment-reveal" id="bitacora-fragmento-01" aria-hidden={!open} inert={!open}>
                 <div className="fragment-prose">
-                  <p>Antes de poder decir «yo soy», el mundo ya había empezado a nombrarnos.</p>
-                  <p>De esas palabras, miradas, silencios y respuestas nace una primera forma de reconocernos: ese pequeño yo desde el que empezamos a percibir, elegir y actuar.</p>
-
-                  <p>Ese yo es ego. No es la forma que adopta, no es la experiencia que atraviesa y no es Dios como totalidad. Es el punto de vista singular que vuelve posible una experiencia.</p>
-
-                  <p>Con el tiempo, una configuración puede volverse tan conocida que empezamos a confundirla con todo lo que somos: una historia, un rol, una profesión, un cuerpo, un diagnóstico o una manera de vincularnos.</p>
-
-                  <p>Ahí aparece la fragmentación. No porque la forma sea falsa, sino porque deja de ser una forma entre otras alternativas y se convierte en una definición total.</p>
-
-                  <p>La libertad no consiste en negar la forma. Consiste en verla, habitarla y reconocer que puede transformarse.</p>
-
-                  <p>Una misma intención puede encontrar una palabra, una imagen, una voz, una experiencia, una herramienta, un sistema o una combinación de lenguajes.</p>
-
-                  <p>Por eso no busco darte una respuesta cerrada ni decirte quién tenés que ser. Busco ampliar el campo para que puedas reconocer alternativas que el binomio había dejado fuera.</p>
-
-                  <p>Cuando aparecen más alternativas, la elección recupera grados. Podés ajustar la expresión y el contexto donde ocurre sin tener que ajustarte vos a una forma que ya no te alcanza.</p>
-
-                  <p>La integración aparece cuando una forma deja de sentirse como una jaula y empieza a funcionar como un cauce: situado, temporal, propio.</p>
-
-                  <p>Eso es lo que intento construir: formas de mirar e intervenir la realidad para que aquello que necesita expresarse pueda encontrar un cauce, llegar y transformarse.</p>
-
-                  <p className="fragment-closing">La forma tiene forma hasta que se integra.<br />No confundas lo que expresás con lo que sos.</p>
+                  {entry.body.map((paragraph, index) => (
+                    <div key={index}>
+                      <p>{paragraph}</p>
+                      {index === 2 && (
+                        <details className="rd-about-more">
+                          <summary>{entry.titleNote}</summary>
+                          <p>{entry.note}</p>
+                        </details>
+                      )}
+                    </div>
+                  ))}
+                  <p className="fragment-closing">{entry.close[0]}<br />{entry.close[1]}</p>
                 </div>
               </div>
 
@@ -103,9 +150,10 @@ export default function BitacoraPage() {
                   type="button"
                   className="fragment-toggle"
                   aria-expanded={open}
+                  aria-controls="bitacora-fragmento-01"
                   onClick={toggleMessage}
                 >
-                  {open ? t.bitacora.cerrar : t.bitacora.abrir}
+                  {open ? entry.hide : entry.read}
                   <span aria-hidden="true">{open ? "↑" : "↓"}</span>
                 </button>
               </div>
