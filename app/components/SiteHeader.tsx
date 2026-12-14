@@ -116,8 +116,8 @@ export function SiteHeader() {
                 </div>
               </div>
             ) : (
-              <Link href={link.href}>
-                {link.logo && <Image className="nav-direct-mark" src={link.logo} alt="" width={30} height={30} unoptimized />}{link.label}
+              <Link className={link.logo ? "nav-direct-branded" : undefined} href={link.href}>
+                {link.logo && <Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized />}{link.label}
               </Link>
             )}
             </Fragment>
@@ -155,7 +155,9 @@ export function SiteHeader() {
                 onClick={() => setMobileSection((current) => current === link.href ? null : link.href)}
               >
                 <span className="mobile-parent-label">
-                  {link.kind !== "text" && <Image src={link.logo || "/mpa-simbolo-dorado.webp"} alt="" width={58} height={58} />}
+                  {link.kind !== "text" && (
+                    <span className="mobile-nav-mark-slot"><Image src={link.logo || "/mpa-simbolo-dorado.webp"} alt="" width={58} height={58} /></span>
+                  )}
                   <span>{link.label}</span>
                 </span>
                 <span className="mobile-parent-chevron" aria-hidden="true">⌄</span>
@@ -174,8 +176,13 @@ export function SiteHeader() {
               )}
             </div>
           ) : (
-            <Link href={link.href} onClick={closeMobileMenu}>
-              {link.logo && <Image className="nav-direct-mark" src={link.logo} alt="" width={30} height={30} unoptimized />}{link.label}
+            <Link className={link.logo ? "mobile-nav-branded-link" : undefined} href={link.href} onClick={closeMobileMenu}>
+              {link.logo ? (
+                <span className="mobile-parent-label">
+                  <span className="mobile-nav-mark-slot"><Image className="nav-direct-mark" src={link.logo} alt="" width={72} height={72} unoptimized /></span>
+                  <span>{link.label}</span>
+                </span>
+              ) : link.label}
             </Link>
           )
           }
