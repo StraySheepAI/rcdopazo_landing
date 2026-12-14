@@ -2073,3 +2073,23 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
 .nav-territory-mark{display:inline-block;vertical-align:middle;width:48px;height:20px;object-fit:contain;margin-inline-end:.6rem}
 .pillar-link-symbol.mpa-voice-cover{object-fit:cover;border-radius:50%;border:1px solid rgba(150,123,69,.62);aspect-ratio:1}
 .rd-about-professional>.home-section-link{margin-top:16px}
+
+/* Home presentation: one editorial face and one supporting face. */
+.rd-home-welcome :is(.rd-home-thought strong,.hero-tagline){
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:normal;
+  font-weight:600;
+  line-height:1.08;
+  text-wrap:balance;
+}
+.rd-home-welcome .hero-tagline{
+  font-size:clamp(1.45rem,2.65vw,2.15rem);
+  margin-bottom:12px;
+}
+.rd-home-welcome :is(.rd-home-thought p,.hero-body){
+  font-family:'Rajdhani',Arial,sans-serif;
+  font-size:clamp(1.04rem,1.75vw,1.22rem);
+  font-weight:500;
+  line-height:1.55;
+  color:#eadce6;
+}
