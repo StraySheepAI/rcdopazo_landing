@@ -8,6 +8,27 @@ import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
 import styles from "./portfolio.module.css";
 
+const studioCase = [
+  {
+    id: "idea",
+    image: "/portfolio-creativo/embole-book-cover.png",
+    es: ["La idea", "Una sensación se vuelve relato", "¡Qué Embole! parte de una vida que parece funcionar, pero en la que algo ya no alcanza. Esa tensión abre la historia y orienta las decisiones de diseño.", "Tapa del libro ¡Qué Embole!"],
+    en: ["The idea", "A feeling becomes a story", "¡Qué Embole! begins with a life that seems to work, yet something no longer fits. That tension opens the story and guides the design decisions.", "Cover of ¡Qué Embole!"],
+  },
+  {
+    id: "libro",
+    image: "/portfolio-creativo/embole-book-bolas.png",
+    es: ["Abrir el libro", "La ilustración narra", "Los personajes, la composición y el ritmo de las páginas vuelven visible lo que el texto no dice solo. La identidad de la obra también está en cómo se la recorre.", "Doble página ilustrada de ¡Qué Embole!"],
+    en: ["Open the book", "Illustration tells the story", "Characters, composition, and the rhythm of the pages make visible what the words alone don’t say. How you move through the book is part of its identity.", "Illustrated spread from ¡Qué Embole!"],
+  },
+  {
+    id: "juego",
+    image: "/portfolio-creativo/embole-app-jugar.png",
+    es: ["Pasar al juego", "La historia se vuelve experiencia", "La miniapp no repite el libro: toma sus símbolos y los convierte en decisiones, recorridos y consignas. El lector pasa a participar.", "Una escena de juego de la miniapp de ¡Qué Embole!"],
+    en: ["Move into play", "The story becomes an experience", "The mini app doesn’t repeat the book. It turns its symbols into decisions, paths, and prompts. The reader becomes a participant.", "A play screen from the ¡Qué Embole! mini app"],
+  },
+] as const;
+
 const copy = {
   es: {
     eyebrow: "Vision Builder · Portfolio creativo",
@@ -90,8 +111,17 @@ const copy = {
 };
 
 export default function PortfolioCreativoPage() {
-  const { locale } = useLanguage();
+  const { locale, setLocale } = useLanguage();
+  const queryApplied = useRef(false);
+  useEffect(() => {
+    if (queryApplied.current) return;
+    queryApplied.current = true;
+    const choice = new URLSearchParams(window.location.search).get("lang");
+    if (choice === "es" || choice === "en") setLocale(choice);
+  }, [setLocale]);
   const t = copy[locale];
+  const [caseStep, setCaseStep] = useState(0);
+  const workStage = studioCase[caseStep];
   const galleryRef = useRef<HTMLElement>(null);
   const viewerRef = useRef<HTMLDialogElement>(null);
   const [frames, setFrames] = useState<{ src: string; alt: string }[]>([]);
@@ -113,7 +143,8 @@ export default function PortfolioCreativoPage() {
   const moveFrame = (step: number) => setFrame((index) => frames.length ? (index + step + frames.length) % frames.length : 0);
   const caption = locale === "es" ? "Ver imágenes en detalle" : "See images in detail";
   const chapters = [
-    ["libro-y-miniapp", locale === "es" ? "Libro y miniapp" : "Book and mini app"],
+    ["mesa-de-diseno", locale === "es" ? "Diseño y comunicación" : "Design and communication"],
+    ["libro-y-miniapp", locale === "es" ? "Literatura" : "Literature"],
     ["evigila-tarot", "EVIGILA Tarot"],
     ["territorios-digitales", locale === "es" ? "Mundos digitales" : "Digital worlds"],
     ["juegos", locale === "es" ? "Juegos" : "Games"],
@@ -161,8 +192,9 @@ export default function PortfolioCreativoPage() {
             <h1>{t.title}</h1>
             <p className={styles.lead}>{t.intro}</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href={`https://portfolio.rociodopazo.com/creativo?lang=${locale}`}>{t.world} ↗</a>
-              <a className={styles.secondary} href="#proyectos">{t.explore} →</a>
+              <a className={styles.primary} href="#mesa-de-diseno">{locale === "es" ? "Ver la mesa de diseño" : "See the design table"} ↓</a>
+              <a className={styles.secondary} href="#proyectos">{locale === "es" ? "Ver todas las obras" : "See all works"} →</a>
+              <a className={styles.secondary} href={`https://portfolio.rociodopazo.com/creativo?lang=${locale}`}>{locale === "es" ? "Volver al escritorio 3D" : "Back to the 3D desk"} ↗</a>
             </div>
             <details className={styles.more}>
               <summary>{t.more}</summary>
@@ -174,6 +206,29 @@ export default function PortfolioCreativoPage() {
           </figure>
         </section>
 
+        <section className={styles.studioTable} id="mesa-de-diseno" aria-labelledby="studio-table-title">
+          <div className={styles.studioCopy}>
+            <p className={styles.kicker}>{locale === "es" ? "Dirección creativa · Caso 01" : "Creative direction · Case 01"}</p>
+            <h2 id="studio-table-title">{locale === "es" ? "Mesa de diseño y comunicación" : "Design and communication table"}</h2>
+            <p>{locale === "es" ? "¿Cómo toma forma una idea? En ¡Qué Embole! podés seguirla desde el relato hasta el libro ilustrado y el juego." : "How does an idea take shape? In ¡Qué Embole!, follow it from the story to the illustrated book and the game."}</p>
+            <div className={styles.studioTabs} role="group" aria-label={locale === "es" ? "Etapas del caso" : "Case stages"}>
+              {studioCase.map((stage, index) => <button key={stage.id} type="button" aria-pressed={caseStep === index} aria-controls="studio-case-copy" onClick={() => setCaseStep(index)}>{index + 1}. {stage[locale][0]}</button>)}
+            </div>
+            <div id="studio-case-copy" className={styles.studioStory} aria-live="polite">
+              <h3>{workStage[locale][1]}</h3>
+              <p>{workStage[locale][2]}</p>
+            </div>
+            <a className={styles.studioLink} href="#libro-y-miniapp">{locale === "es" ? "Ver la obra completa" : "See the full work"} ↓</a>
+          </div>
+          <div className={styles.studioDisplay}>
+            <span className={styles.studioOrbit} aria-hidden="true"/>
+            <figure key={workStage.id} className={styles.studioPiece}>
+              <Image src={workStage.image} alt={workStage[locale][3]} width={1000} height={1000} sizes="(max-width: 820px) 88vw, 39vw"/>
+              <figcaption>{workStage[locale][3]}</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section className={styles.projects} id="proyectos">
           <header>
             <p className={styles.kicker}>{t.selected}</p>
@@ -181,7 +236,7 @@ export default function PortfolioCreativoPage() {
             <nav className={styles.chapterNav} aria-label={locale === "es" ? "Ir a una obra" : "Jump to a work"}>
               {chapters.map(([id, name]) => <a href={"#" + id} key={id}>{name} <span aria-hidden="true">↓</span></a>)}
             </nav>
-            <Link className={styles.allWorks} href="/obras?filtro=todas">{locale === "es" ? "Ver todas las obras" : "See all works"} →</Link>
+            <Link className={styles.allWorks} href="/obras?filtro=todas">{locale === "es" ? "Abrir el archivo completo" : "Open the complete archive"} →</Link>
           </header>
 
           <article id="libro-y-miniapp" className={`${styles.project} ${styles.embole}`} data-creative-project>

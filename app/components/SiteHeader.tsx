@@ -57,7 +57,7 @@ export function SiteHeader() {
       ],
     },
     {
-      href: "/portfolio-creativo",
+      href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`,
       label: locale === "es" ? "Portfolio creativo" : "Creative portfolio",
       kind: "text",
     },
