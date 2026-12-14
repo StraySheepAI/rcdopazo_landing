@@ -1,0 +1,28 @@
+.shell{min-height:100dvh;color:#f5eaf0;background:radial-gradient(ellipse at 56% 2%,#392039,transparent 34rem),#130e17;padding:clamp(18px,5vw,52px) 16px 64px}
+.nav,.hero,.panel{width:min(100%,820px);margin-inline:auto}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:clamp(28px,6vw,55px);font-size:.88rem;color:#d9c6d4}
+.nav a{color:#e3cb99;text-decoration:underline;text-underline-offset:4px}
+.hero{text-align:center;margin-bottom:26px}
+.hero h1{font:600 clamp(2.65rem,8vw,5.2rem)/.95 'Cormorant Garamond',Georgia,serif;color:#e1c893;margin:9px 0 16px;text-wrap:balance}
+.hero>p:last-of-type{max-width:34rem;margin:0 auto;line-height:1.55;color:#eadde6}
+.kicker{color:#ec94c1;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;margin:0}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;gap:8px;margin:16px 0 0}
+.meta li{border:1px solid #967b45;border-radius:100px;padding:6px 12px;color:#f2dcae;font-size:.84rem}
+.panel{padding:clamp(16px,4vw,34px);margin-block:14px;border:1px solid #765e43;border-radius:18px;background:#231727;box-sizing:border-box;text-align:left}
+.panel h2{font:600 clamp(1.65rem,4vw,2.65rem)/1.05 'Cormorant Garamond',Georgia,serif;color:#e1c893;margin:0 0 13px}
+.panel .kicker+h2{margin-top:6px}
+.panel p,.panel li{line-height:1.55}
+.panel p{margin-block:0 12px}
+.video{display:block;width:min(100%,325px);max-height:72vh;aspect-ratio:9/16;object-fit:contain;margin:auto;border-radius:12px;background:#120d15}
+.form{display:grid;gap:10px;max-width:23rem}
+.form input{background:#160f1a;border:1px solid #967b45;border-radius:8px;color:#fff;padding:12px;font-size:16px;width:100%;min-height:48px}
+.form [role=alert]{color:#ffc4d7}
+.action{display:inline-flex;width:fit-content;align-items:center;min-height:46px;margin-top:6px;padding:10px 16px;border:1px solid #c1a66b;border-radius:9px;background:linear-gradient(108deg,#967b45,#c1a66b 49%,#a88c55 58%,#967b45);color:#160f1a;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.shell :is(a,button,input):focus-visible{outline:2px solid #df62a8;outline-offset:3px}
+.steps{padding-left:21px;margin-block:13px}
+.steps li{margin-bottom:6px}
+.grados{display:grid;gap:10px;margin:0 0 14px}
+.grados article{padding:13px;border:1px solid #71506d;border-radius:11px;background:#1a121e}
+.grados h3{color:#f2dcae;margin:0 0 3px}
+.grados p:last-child{margin:7px 0 0}
+@media(min-width:710px){.grados{grid-template-columns:repeat(3,minmax(0,1fr))}}

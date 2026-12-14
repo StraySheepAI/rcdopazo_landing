@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/material/*": ["./private/mpa-reto/*.bin"],
+  },
   async rewrites() {
     return {
       beforeFiles: [
