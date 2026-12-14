@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import Link from 'next/link';
+import Image from 'next/image';
 import { hasRetoAccess, retoCookie, retoPath } from './acceso';
 import styles from './reto.module.css';
 
@@ -61,6 +62,13 @@ export default async function Reto({ searchParams }: { searchParams: Promise<{ c
           </section>
         </>
       )}
+      <footer className={styles.signature} aria-label="Quién propone el reto">
+        <Image src="/mpa-general-logo.png" width={44} height={44} alt="Magia para Atrevidos" unoptimized />
+        <a href="https://www.rociodopazo.com/">
+          <Image src="/RD_Brillante_Web.webp" width={44} height={36} alt="" unoptimized />
+          <span>RocíoDopazo.com ↗</span>
+        </a>
+      </footer>
     </main>
   );
 }

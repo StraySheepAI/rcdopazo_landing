@@ -1909,3 +1909,12 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
     background:none;color:CanvasText
   }
 }
+
+/* Public still from the challenge film; the film itself stays behind the Club key. */
+.pulsus-brand .school-agora-challenges>.school-agora-reto-link{
+  grid-template-columns:minmax(0,1fr) clamp(64px,22%,115px);
+  gap:clamp(9px,3vw,19px);align-items:center;
+}
+.school-agora-reto-copy{display:grid;gap:5px;min-width:0}
+.school-agora-reto-copy strong{overflow-wrap:anywhere}
+.school-agora-reto-thumb{display:block;width:100%;height:auto;aspect-ratio:12/17;object-fit:cover;border-radius:8px;border:1px solid var(--pulsus-gold-edge);background:#170e1d}

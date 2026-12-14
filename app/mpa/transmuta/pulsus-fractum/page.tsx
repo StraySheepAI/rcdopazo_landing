@@ -208,10 +208,13 @@ export default function PulsusFractumPage() {
               {place === "orientation" && <><p>Cartelera viva · niveles de acceso</p><h2>Elegí cómo acercarte</h2><span className="school-place-lead">Cada puerta responde a un nivel diferente. Podés vivir una experiencia abierta, solicitar una clave gratuita para Fundamentos o conocer los Pasajes que requieren inscripción.</span>
                 <section className="school-agora-challenges" aria-labelledby="school-reto-heading">
                   <p>Retos del Club MPA</p><h3 id="school-reto-heading">Desafíos atrevidos</h3>
-                  <Link href={RETO_HREF}>
-                    <strong>Dale la espalda a tu realidad</strong>
-                    <span>Una práctica gratuita de 27 días para ampliar tu visión y elegir qué podés hacer hoy.</span>
-                    <b>Entrar al reto →</b>
+                  <Link href={RETO_HREF} className="school-agora-reto-link">
+                    <div className="school-agora-reto-copy">
+                      <strong>Dale la espalda a tu realidad</strong>
+                      <span>Una práctica gratuita de 27 días para ampliar tu visión y elegir qué podés hacer hoy.</span>
+                      <b>Entrar al reto →</b>
+                    </div>
+                    <Image className="school-agora-reto-thumb" src="/pulsus-dale-la-espalda-miniatura.webp" alt="Atrevia escribe en su cuaderno junto a los nueve días de práctica." width={480} height={680} unoptimized />
                   </Link>
                 </section>
                 <Link className="school-agora-free-card" href="/mpa/transmuta/pulsus-fractum/agora/el-tercero"><small>Ágora libre · taller abierto</small><b>Introducción a los principios universales y su papel en la creación de tu realidad</b><em>Una perspectiva metalkímica de MPA</em><span>Entrar sin clave · 7 minutos →</span></Link><div className="school-course-grid"><Link href="/mpa/transmuta/pulsus-fractum/agora/no-entendi"><small>Nivel 1 · comunicación con clave</small><b>No entendí</b><em>Taller presencial + recorrido de campus</em><span>Abrir la práctica</span></Link><Link href="/mpa/transmuta/pulsus-fractum/agora/principios-universales"><small>Nivel 0 · taller con clave</small><b>Principios universales</b><em>Encuentro guiado · 60 minutos</em><span>Entrar al aula →</span></Link><button onClick={() => { setPlace(null); setLudusOpen(true); }}><small>Nivel 0 · abierto</small><b>Vigilia I</b><em>Práctica de discernimiento</em><span>Comenzar ahora →</span></button><button onClick={() => setPlace("fundamentos")}><small>Nivel 1 · gratuito con clave</small><b>Fundamentos</b><em>Clase, práctica y material</em><span>Ver el índice →</span></button><button onClick={() => setPlace("custos")}><small>Nivel 2 · recorrido pago</small><b>Custos</b><em>Acceso por inscripción</em><span>Conocer su propósito →</span></button><button onClick={() => setPlace("reconfigura")}><small>Nivel 2 · recorrido pago</small><b>Reconfiguración</b><em>Acceso por inscripción</em><span>Conocer su propósito →</span></button></div><div className="school-student-entry"><div><b>¿Tenés una clave activa?</b><span>La clave abre únicamente el contenido correspondiente a tu inscripción.</span></div><button onClick={requestCampusAccess}>Ingresar clave →</button></div></>}
