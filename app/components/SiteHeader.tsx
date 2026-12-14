@@ -40,7 +40,7 @@ export function SiteHeader() {
     {
       href: "https://consulting.rociodopazo.com/",
       label: locale === "es" ? "Consultoría" : "Consulting",
-      logo: "/rd-consulting-nav.png",
+      logo: "/rd-consulting-violeta.png",
     },
     {
       href: "/mpa/ego-sum",
