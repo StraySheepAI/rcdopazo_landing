@@ -3,11 +3,17 @@ import { getRetoSecret, issueRetoToken, maxAge, retoCookie, retoPath } from '../
 
 export async function POST(request: NextRequest) {
   if (!getRetoSecret()) return new Response('El acceso no está disponible en este momento.', { status: 503 });
-  const code = await request.formData().then(data => data.get('clave')).catch(() => null);
+  const data = await request.formData().catch(() => null);
+  const code = data?.get('clave');
+  const lang = data?.get('lang');
   const token = typeof code === 'string' ? issueRetoToken(code) : null;
+  const query = new URLSearchParams();
+  if (lang === 'en' || lang === 'es') query.set('lang', lang);
+  if (!token) query.set('clave', 'incorrecta');
+  const params = query.toString();
   const response = new NextResponse(null, {
     status: 303,
-    headers: { Location: retoPath + (token ? '' : '?clave=incorrecta'), 'Cache-Control': 'no-store' },
+    headers: { Location: retoPath + (params ? '?' + params : ''), 'Cache-Control': 'no-store' },
   });
   if (token) response.cookies.set(retoCookie, token, {
     httpOnly: true, secure: process.env.NODE_ENV !== 'development', sameSite: 'lax', path: retoPath, maxAge,

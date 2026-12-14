@@ -48,3 +48,8 @@
 .action:not(:disabled):is(:hover,:focus-visible){background-position:100% 0;box-shadow:var(--shadow-glow-gold),inset 0 1px rgba(226,218,202,.72)}
 @media(prefers-reduced-motion:reduce){.action{transition:none}}
 @media(forced-colors:active){.hero h1,.panel h2,.grados h3{background:none;color:CanvasText}}
+
+.localeNav{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.localeNav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
+.localeNav a[aria-current=true]{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.panel .signOff{color:#ec94c1}
