@@ -65,6 +65,22 @@ export default async function Reto({ searchParams }: Props) {
         </section>
       ) : (
         <>
+          <section className={`${styles.panel} ${styles.gameLaunch}`} aria-labelledby="reto-juego">
+            <div className={styles.gameIntro}>
+              <p className={styles.kicker}>{en ? "The challenge game · 27 days" : "El juego del reto · 27 días"}</p>
+              <h2 id="reto-juego">{en ? "A Day on the Other Side" : "Un día del otro lado"}</h2>
+              <p>{en ? "Pick a character, download the worksheet for your level, and move your token after each practice. Write in your notebook, not in the game." : "Elegí tu personaje, bajá la hoja de tu piso y mové tu ficha cuando termines la práctica. Escribís en tu cuaderno, no en el juego."}</p>
+              {process.env.MPA_RETO_NETLIFY_ORIGIN && process.env.MPA_GAME_ORIGIN_SECRET ? <a className={styles.action} href={`${retoPath}/jugar/?lang=${lang}`}>{en ? "Play the game" : "Entrar al juego"}</a> : null}
+            </div>
+            <details className={styles.howTo}>
+              <summary id="reto-tutorial">{en ? "How to play · 36 seconds" : "Cómo jugar · 36 segundos"}</summary>
+              <p>{en ? "Spanish audio. Turn on English captions in the player." : "Mirá cómo elegir tu ficha, descargar la hoja y marcar tu avance."}</p>
+              <video className={styles.tutorialVideo} controls playsInline preload="none" aria-labelledby="reto-tutorial" src={retoPath + '/material/tutorial'}>
+                <track kind="captions" src={retoPath + '/material/tutorial-sub-en'} srcLang="en" label="English" default={en} />
+                {en ? "Download the worksheets inside the game to follow along." : "Podés descargar las hojas dentro del juego."}
+              </video>
+            </details>
+          </section>
           <section className={styles.panel} aria-labelledby="reto-video">
             <h2 id="reto-video">{en ? "Watch the video to get started" : "Mirá el video para empezar"}</h2>
             {en && <p>The video is in Spanish. The full practice is explained in English below.</p>}

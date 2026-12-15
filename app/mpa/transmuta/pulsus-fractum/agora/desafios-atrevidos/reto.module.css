@@ -53,3 +53,13 @@
 .localeNav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
 .localeNav a[aria-current=true]{text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .panel .signOff{color:#ec94c1}
+
+/* First choice after the community passcode: play or watch a 36-second demo. */
+.gameLaunch{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.8fr);gap:clamp(1.1rem,4vw,3rem);align-items:start}
+.gameIntro{min-width:0}.gameIntro .action{margin-top:.38rem}
+.howTo{border:1px solid #a8896a66;border-radius:15px;background:#36243e78;max-width:100%;padding:0;color:inherit}
+.howTo summary{cursor:pointer;font-weight:650;padding:.94rem 1.04rem;min-height:44px;border-radius:14px}
+.howTo[open] summary{border-bottom:1px solid #a8896a44;border-radius:14px 14px 0 0}
+.howTo p{margin:.75rem 1rem!important;font-size:.88rem}
+.tutorialVideo{display:block;width:min(calc(100% - 2rem),232px);height:auto;aspect-ratio:9/16;margin:.55rem auto 1rem;background:#1b1126;border-radius:12px}
+@media(max-width:680px){.gameLaunch{grid-template-columns:1fr}.howTo{width:100%}}
