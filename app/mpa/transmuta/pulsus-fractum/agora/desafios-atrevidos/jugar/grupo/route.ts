@@ -2,19 +2,16 @@ import { get, put, list } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
-import { getRetoSecret, hasRetoAccess, retoCookie, retoPath } from '../../acceso';
+import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const prefix='mpa-reto-2027/v1/';
-const playerCookie='mpa_reto_player_v1';
-const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const checkpoints=[3,6,9,12,15,18,21,24,27];
 const duoDays=[6,18];
 const opts={headers:{'Cache-Control':'private, no-store'}};
 type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
-const signature=(id:string,key:Buffer)=>createHmac('sha256',key).update('lado-jugador-v1.'+id).digest('hex');
 function recoveryCode(id:string,key:Buffer) {
   const proof=createHmac('sha256',key).update('lado-recuperar-v1.'+id).digest().subarray(0,16);
   return Buffer.concat([Buffer.from(id.replace(/-/g,''),'hex'),proof]).toString('base64url');
@@ -44,11 +41,6 @@ async function rosterExport(request:NextRequest) {
     return new Response('\uFEFF'+rows.map(row=>row.map(csvField).join(',')).join('\r\n')+'\r\n',{headers:{...opts.headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="MPA-registro-jugadores.csv"','X-Content-Type-Options':'nosniff'}});
   }catch {return json({error:'storage'},503)}
 }
-function ownId(request:NextRequest,key:Buffer) {
-  const [id,proof,...rest]=(request.cookies.get(playerCookie)?.value??'').split('.');
-  if (rest.length || !uuid.test(id??'') || !/^[a-f0-9]{64}$/.test(proof??'')) return null;
-  return timingSafeEqual(Buffer.from(proof),Buffer.from(signature(id,key)))?id:null;
-}
 async function read<T>(path:string):Promise<T|null> {
   try{const result=await get(prefix+path,{access:'private',useCache:false});if(!result||result.statusCode!==200||!result.stream)return null;return await new Response(result.stream).json() as T;}
   catch(e){if(e&&typeof e==='object'&&'statusCode' in e&&e.statusCode===404)return null;throw e;}
@@ -69,14 +61,14 @@ function gate(request:NextRequest) {
   return config&&hasRetoAccess(request.cookies.get(retoCookie)?.value)?config:null;
 }
 function cookie(response:NextResponse,id:string,key:Buffer) {
-  response.cookies.set(playerCookie,id+'.'+signature(id,key),{path:retoPath,httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',maxAge:60*60*24*60});
+  response.cookies.set(playerCookie,id+'.'+playerSignature(id,key),{path:retoPath,httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',maxAge:60*60*24*60});
   return response;
 }
 export async function GET(request:NextRequest) {
   if(request.nextUrl.searchParams.get('export')==='csv')return rosterExport(request);
   const config=gate(request);if(!config)return json({error:'access'},401);
   if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
-  const id=ownId(request,config.key);
+  const id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
   if(!id)return json({me:null,others:[],pairs:[]});
   try{
     const [me,all,incoming,outgoing]=await Promise.all([read<Player>(rosterPath(id)),scan<Player>('players/'),scan<Pair>('in/'+id+'/'),scan<Pair>('out/'+id+'/')]);
@@ -102,7 +94,7 @@ export async function POST(request:NextRequest) {
   if(Number(request.headers.get('content-length')??0)>4096)return json({error:'size'},413);
   let payload;try{const raw=await request.text(); if(raw.length>4096)return json({error:'size'},413);payload=JSON.parse(raw)}catch{return json({error:'json'},400)}
   if(!payload||typeof payload!=='object')return json({error:'json'},400);
-  let id=ownId(request,config.key);
+  let id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
   try {
     const prev=id?await read<Player>(rosterPath(id)):null;
     if(payload.kind==='community') {

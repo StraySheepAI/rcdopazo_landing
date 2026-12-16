@@ -28,3 +28,12 @@ export function hasRetoAccess(token?: string) {
   if (!config || !match || Number(match[1]) <= Math.floor(Date.now() / 1000)) return false;
   return timingSafeEqual(Buffer.from(match[2]), Buffer.from(mac(config.key, 'reto-v1.' + match[1])));
 }
+
+export const playerCookie = 'mpa_reto_player_v1';
+export const playerUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export const playerSignature = (id:string,key:Buffer)=>mac(key,'lado-jugador-v1.'+id);
+export function readPlayerId(token:string|undefined,key:Buffer) {
+  const [id,proof,...rest]=(token??'').split('.');
+  if(rest.length||!playerUuid.test(id??'')||!/^[a-f0-9]{64}$/.test(proof??''))return null;
+  return timingSafeEqual(Buffer.from(proof),Buffer.from(playerSignature(id,key)))?id:null;
+}

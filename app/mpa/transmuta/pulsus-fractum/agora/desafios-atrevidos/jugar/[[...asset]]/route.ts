@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { hasRetoAccess, retoCookie, retoPath } from '../../acceso';
+import { hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const noStore = { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -213,6 +213,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   const key = parts.join('/') || (en ? 'en.html' : 'index.html');
   if (sheets[key]) return NextResponse.redirect(new URL(retoPath + '/material/' + sheets[key], req.nextUrl), {headers:noStore});
   if (!assets.test(key)) return new NextResponse(null,{status:404,headers:noStore});
+  if (key.endsWith('.html')) {
+    const config=getRetoSecret();
+    if(!config||!readPlayerId(req.cookies.get(playerCookie)?.value,config.key)) {
+      return NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
+    }
+  }
   const origin = process.env.MPA_RETO_NETLIFY_ORIGIN;
   const secret = process.env.MPA_GAME_ORIGIN_SECRET;
   if (!origin || !/^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin) || !secret) return NextResponse.redirect(new URL(retoPath + '?juego=preparando' +(en?'&lang=en':''), req.nextUrl), {headers:noStore});
