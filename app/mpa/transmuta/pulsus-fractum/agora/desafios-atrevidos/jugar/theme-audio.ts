@@ -56,6 +56,24 @@ export const themeAudioScript = String.raw`
     [[0,72,2.65]],
   ];
   const jingleChorus=jingleLead.concat(jingleFinal);
+  // Traditional carol, arranged here with a light 3/4 bell pulse.
+  const wishChorus=[
+    [[4,67,.85]],
+    [[0,72,.46],[1,72,.45],[2,74,.47],[3,72,.45],[4,71,.82]],
+    [[0,69,1.7],[4,69,.86]],
+    [[0,74,.46],[1,74,.45],[2,76,.47],[3,74,.45],[4,72,.82]],
+    [[0,71,1.7],[4,67,.84]],
+    [[0,76,.46],[1,76,.45],[2,77,.47],[3,76,.45],[4,74,.82]],
+    [[0,72,1.4],[3,69,.44],[4,67,.46],[5,67,.44]],
+    [[0,69,.85],[2,74,.83],[4,71,.86]],
+    [[0,72,2.45]],
+  ];
+  const wishHarmony=[
+    [48,[60,64,67]],[48,[60,64,67]],[53,[53,57,60]],[50,[57,62,65]],
+    [43,[55,59,62]],[48,[60,64,67]],[53,[53,57,60]],[43,[55,59,62,65]],[48,[60,64,67]],
+  ];
+  const xmasJingleSteps=jingleChorus.length*8, xmasSteps=xmasJingleSteps+wishChorus.length*6;
+
   const theme = () => themes[season.value] ? season.value : 'normal';
   function label() {
     const en = (document.documentElement.lang || '').startsWith('en');
@@ -126,21 +144,25 @@ export const themeAudioScript = String.raw`
         if(beat===0){tone(song.bass[bar],next,q*3.6,.1,'sine');chord.forEach((n,i)=>tone(n,next+i*.067,q*3.75,.041,'sine'));}
         if([0,3,6].includes(beat)) tone(motif[bar*4+[0,3,6].indexOf(beat)+(step>=32&&beat===6?1:0)],next,q*1.75,.077,'sine',true);
       }else if(current==='xmas'){
-        const swung=next+(beat%2===1?sub*.17:0);
-        const kickPattern=bar%2?[0,3,7]:[0,5];
-        if(kickPattern.includes(beat))holidayDrum('kick',swung,beat===0?1:.79);
-        if(beat===2||beat===6)holidayDrum('snare',swung+.009,beat===6?.90:1);
-        if(beat%2===1)holidayDrum('hat',swung,beat===7?1:.68);
-        if(beat===0||beat===3||beat===5)tone(song.bass[bar]-12+(beat===5?7:0),swung,q*(beat===0?1.17:.61),beat===0?.067:.053,'triangle');
-        if(beat===1||beat===5)chord.forEach((n,i)=>tone(n,swung+i*.013,q*.55,.019,'triangle'));
-        const note=jingleChorus[bar].find(entry=>entry[0]===beat);
+        const waltz=step>=xmasJingleSteps;
+        const measure=waltz?Math.floor((step-xmasJingleSteps)/6):bar;
+        const pulse=waltz?(step-xmasJingleSteps)%6:beat;
+        const swung=next+(pulse%2===1&&!waltz?sub*.11:0);
+        const root=waltz?wishHarmony[measure][0]:song.bass[measure];
+        const harmony=waltz?wishHarmony[measure][1]:chord;
+        if(pulse===0||!waltz&&pulse===5)holidayDrum('kick',swung,pulse===0?.62:.39);
+        if(!waltz&&(pulse===2||pulse===6))holidayDrum('snare',swung+.009,pulse===6?.44:.50);
+        if(pulse===0||!waltz&&pulse===5)tone(root-12+(pulse===5?7:0),swung,q*(pulse===0?1.21:.59),pulse===0?.049:.034,'triangle');
+        if(waltz?(pulse===2||pulse===4):(pulse===1||pulse===5))harmony.forEach((n,i)=>tone(n+12,swung+i*.016,q*.63,.012,'sine'));
+        const phrase=waltz?wishChorus[measure]:jingleChorus[measure];
+        const note=phrase.find(entry=>entry[0]===pulse);
         if(note){
-          tone(note[1],swung,q*note[2],beat===0?.073:.064,'triangle',true);
-          tone(note[1]+12,swung+.010,q*Math.min(note[2],.44),.025,'sine');
+          tone(note[1]+12,swung,q*note[2],pulse===0?.064:.056,'triangle');
+          tone(note[1]+24,swung+.012,q*Math.min(note[2],.50),.015,'sine');
         }
-        if(beat===3||beat===7){
-          const trins=beat===7&&bar%2===1?3:2;
-          for(let i=0;i<trins;i++) tone([93,98,101][i],swung+i*sub*.23,q*.23,[.020,.014,.010][i],'triangle');
+        if(waltz?pulse===3:pulse===3||pulse===7){
+          const trins=waltz||pulse===7&&measure%2===1?3:2;
+          for(let i=0;i<trins;i++)tone([100,105,108][i],swung+i*sub*.26,q*.31,[.018,.014,.010][i],'triangle');
         }
       }else{
         if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?12:0),next,q*.64,.096,'sine');
@@ -148,7 +170,7 @@ export const themeAudioScript = String.raw`
         if([0,2,5,7].includes(beat))tone(motif[bar*4+[0,2,5,7].indexOf(beat)],next,q*.52,.065,'triangle',true);
         if([0,2,4,6].includes(beat))drum(next,beat===0||beat===4);
       }
-      step=(step+1)%(current==='xmas'?jingleChorus.length*8:64);next+=sub;
+      step=(step+1)%(current==='xmas'?xmasSteps:64);next+=sub;
     }
   }
   function stop() {
