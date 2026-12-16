@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
 import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
-import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, pilotPrefix } from '../../google-pilot';
+import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, pilotPrefix, requiresGoogleRegistration } from '../../google-pilot';
+import { saveRegistrationToDrive } from '../../google-drive-roster';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const prefix=isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/';
@@ -17,7 +18,7 @@ type DieOutcome='tried'|'skipped';
 type DieResult={day:number;face:DieFace;status:'pending'|DieOutcome;house?:DieHouse;medal:boolean};
 type DieAction='die-roll'|'die-house'|'die-resolve';
 const opts={headers:{'Cache-Control':'private, no-store'}};
-type Player={id:string; googleKey?:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
+type Player={id:string; googleKey?:string; googleRow?:number; registeredAt?:number; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
 function recoveryCode(id:string,key:Buffer) {
@@ -43,7 +44,7 @@ class RegistryError extends Error{
   constructor(readonly code:string,readonly status:number,readonly details:object={}){super(code)}
 }
 const failure=(e:unknown)=>e instanceof RegistryError?json({error:e.code,...e.details},e.status):json({error:'storage'},503);
-const showPlayer=(p:Player)=>{const {inactive,priorIdentity,googleKey,...data}=p;void inactive;void priorIdentity;void googleKey;return data};
+const showPlayer=(p:Player)=>{const {inactive,priorIdentity,googleKey,googleRow,registeredAt,...data}=p;void inactive;void priorIdentity;void googleKey;void googleRow;void registeredAt;return data};
 const adminView=(r:Registry)=>({capacity:r.capacity,active:occupied(r),maxCapacity,requests:r.requests,players:r.players.map(({id,name,avatar,day,inactive,done})=>({id,name,avatar,day,inactive:Boolean(inactive),done}))});
 async function registry():Promise<Versioned>{
   const existing=await get(prefix+ledgerKey,{access:'private',useCache:false});
@@ -258,10 +259,11 @@ export async function POST(request:NextRequest) {
       const playerId=id??randomUUID();
       const next=await transact(r=>{
         if(verified){
-          const linked=r.players.find(p=>p.googleKey===verified);
-          if(linked)return showPlayer(requireActive(linked));
+          const linked=r.players.find(p=>p.googleKey===verified.googleKey);
+          if(linked)return requireActive(linked);
         }
         const prev=r.players.find(p=>p.id===playerId);
+        if(!prev&&requiresGoogleRegistration()&&!verified)throw new RegistryError('google-required',401);
         if(prev?.inactive)throw new RegistryError('inactive',403);
         if(!prev&&occupied(r)>=r.capacity)throw new RegistryError('capacity',409,{capacity:r.capacity});
       const claim=Number(payload.day);
@@ -274,13 +276,18 @@ export async function POST(request:NextRequest) {
       const prior=prev?.priorIdentity;
         const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
         const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
-        const out:Player={id:playerId,...(prev?.googleKey||verified?{googleKey:prev?.googleKey??verified??undefined}:{}),name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
+        const savedIdentity=prev?.googleKey?{googleKey:prev.googleKey,googleRow:prev.googleRow,registeredAt:prev.registeredAt}:verified?{googleKey:verified.googleKey,googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:{};
+        const out:Player={id:playerId,...savedIdentity,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
 
         if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);
         if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));
-        return showPlayer(out);
+        return out;
       });
-      const response=cookie(json({me:next}),next.id,config.key);
+      if(verified){
+        try{await saveRegistrationToDrive(next,verified.email);}
+        catch{return json({error:'drive-registration'},503);}
+      }
+      const response=cookie(json({me:showPlayer(next)}),next.id,config.key);
       if(verified)response.cookies.set(identityCookie,'',{...googleCookieOptions,maxAge:0});
       return response;
     }

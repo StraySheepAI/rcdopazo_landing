@@ -1,13 +1,10 @@
-# Piloto: acceso opcional con Google al reto MPA
+# Acceso Google y registro privado del reto
 
-No instalar en producción ni asignar sus dominios. El piloto solo habilita OAuth cuando VERCEL_ENV=preview; usa firmas y registros separados del juego real. El registro sin Google sigue disponible. El acceso a la página sigue protegido por la clave del reto y el límite de jugadores sigue aplicando.
+La rama de prueba usa un registro y una clave de jugador separados del grupo real. En producción, activar solo cuando todas las pruebas estén aprobadas.
 
-1. En Vercel, seleccionar el preview estable de la rama `reto-google-piloto`. No usar la URL individual que cambia con cada compilación.
-2. En un proyecto existente autorizado de Google Cloud, preparar una aplicación OAuth tipo Web y agregar únicamente la URL de callback de ese preview:
-   `https://<dominio-estable-del-preview>/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/registro/google/callback`
-3. Si la aplicación de Google está en modo Pruebas, agregar solo las cuentas de las personas que probarán. En Vercel, únicamente para esa rama Preview, configurar `MPA_GOOGLE_PREVIEW_ORIGIN` sin barra final, `MPA_GOOGLE_CLIENT_ID` y `MPA_GOOGLE_CLIENT_SECRET` como secreto. No guardar credenciales en Git ni pedir que se envíen por chat.
-4. Mantener Blob privado. El piloto usa otro prefijo y nunca copia fichas reales. Si se prueba un paso del juego, usar una ficha de prueba.
-5. Probar: la clave sigue siendo necesaria; cancelar Google no registra; confirmar Google no ocupa cupo hasta elegir y guardar la ficha; misma cuenta en otro navegador recupera la misma ficha y su progreso; otra cuenta no la recupera; un registro sin Google sigue funcionando. Revisar ambos idiomas y el estado de cupo lleno. No configurar un grupo de WhatsApp real para la prueba.
-
-Se solicita el alcance OpenID, sin acceso a Gmail, Drive u otros permisos. La única asociación guardada es un identificador derivado; no se guarda correo ni se muestran datos de Google a otros jugadores. No se vinculan automáticamente fichas que ya existen.
-Referencia: https://developers.google.com/identity/openid-connect/openid-connect
+- Google Auth Platform: cliente OAuth Web, modo pruebas y cuentas autorizadas, callback exacto `<origen>/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/registro/google/callback`. Ámbitos OpenID y correo. No se pide acceso a Gmail ni a Drive de participantes.
+- Cuenta de servicio: habilitar Sheets API y dar permiso de edición a esa identidad exclusivamente en la planilla privada del reto. No se necesita acceso a otras carpetas ni delegación organizacional.
+- En Vercel registrar MPA_GOOGLE_CLIENT_ID y MPA_GOOGLE_CLIENT_SECRET, MPA_GOOGLE_PREVIEW_ORIGIN (para preview), MPA_GOOGLE_SHEET_ID, MPA_GOOGLE_SHEETS_CLIENT_EMAIL y MPA_GOOGLE_SHEETS_PRIVATE_KEY. Mantener secretos fuera de Git y chats. Usar un alias estable de preview.
+- Hoja privada: los encabezados están en la fila 1. Usar vistas de filtro, no ordenar ni insertar filas del registro técnico. Las altas de preview se escriben solo en Pruebas; producción solo en Registro. El correo verificado nunca sale en el tablero ni en el CSV de fichas.
+- Pruebas: entrar como participante nuevo, clave correcta, Google, elegir ficha y apodo. Confirmar una fila en Pruebas. Volver con la misma cuenta, confirmar una sola fila y mismo avance. Una cuenta diferente no recupera la ficha. Confirmar registro bloqueado sin Google y que las fichas preexistentes pueden recuperar su avance con su código privado.
+- Para producción: conservar las fichas preexistentes. Usar MPA_GOOGLE_ORIGIN y MPA_GOOGLE_REQUIRED=1 únicamente después de verificar el cliente productivo, el acceso controlado al documento y el flujo completo. No publicar ni activar con credenciales faltantes.

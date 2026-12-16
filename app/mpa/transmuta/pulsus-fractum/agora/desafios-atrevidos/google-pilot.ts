@@ -1,11 +1,13 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual, createPublicKey, verify } from 'node:crypto';
 import type { NextRequest } from 'next/server';
+import { driveReady } from './google-drive-roster';
 import { retoPath } from './acceso';
 
 export const flowCookie='mpa_reto_google_oauth_trial';
 export const identityCookie='mpa_reto_google_verified_trial';
 export const pilotPrefix='mpa-reto-google-piloto/v1/';
 export const isGooglePreview = () => process.env.VERCEL_ENV === 'preview';
+export const requiresGoogleRegistration = () => isGooglePreview() || process.env.MPA_GOOGLE_REQUIRED === '1';
 export const googleCookieOptions = { path: retoPath, httpOnly: true, secure: true, sameSite: 'lax' as const, maxAge: 600 };
 const nonce = () => randomBytes(32).toString('base64url');
 const hexKey = /^[a-f0-9]{64}$/;
@@ -14,10 +16,10 @@ type Session = { at:number; state:string; nonce:string; verifier:string; lang:'e
 const now = () => Math.floor(Date.now()/1000);
 
 export function googleConfig(req:NextRequest) {
-  if (!isGooglePreview()) return null;
+  if (!requiresGoogleRegistration() || !driveReady()) return null;
   const clientId=process.env.MPA_GOOGLE_CLIENT_ID?.trim();
   const clientSecret=process.env.MPA_GOOGLE_CLIENT_SECRET?.trim();
-  const configuredOrigin=process.env.MPA_GOOGLE_PREVIEW_ORIGIN?.trim();
+  const configuredOrigin=(isGooglePreview()?process.env.MPA_GOOGLE_PREVIEW_ORIGIN:process.env.MPA_GOOGLE_ORIGIN)?.trim();
   if(!clientId?.endsWith('.apps.googleusercontent.com')||!clientSecret||!configuredOrigin)return null;
   try{
     const origin=new URL(configuredOrigin);
@@ -49,11 +51,13 @@ export function readGoogleFlow(key:Buffer,token?:string):Session|null {
   const f=unseal(key,'google-flow-v1',token);
   return f&&randomToken.test(f.state)&&randomToken.test(f.nonce)&&randomToken.test(f.verifier)&&(f.lang==='es'||f.lang==='en')?f:null;
 }
-export const sealGoogleIdentity=(key:Buffer,googleKey:string)=>seal(key,'google-player-v1',{at:now(),googleKey});
+type Identity={googleKey:string; email:string};
+const validEmail=(x:unknown):x is string=>typeof x==='string'&&x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+export const sealGoogleIdentity=(key:Buffer,value:Identity)=>seal(key,'google-player-with-email-v1',{at:now(),...value});
 export function googleIdentity(req:NextRequest,key:Buffer){
   if(!googleConfig(req))return null;
-  const p=unseal(key,'google-player-v1',req.cookies.get(identityCookie)?.value);
-  return typeof p?.googleKey==='string'&&hexKey.test(p.googleKey)?p.googleKey:null;
+  const p=unseal(key,'google-player-with-email-v1',req.cookies.get(identityCookie)?.value);
+  return typeof p?.googleKey==='string'&&hexKey.test(p.googleKey)&&validEmail(p.email)?{googleKey:p.googleKey,email:p.email}:null;
 }
 export async function verifiedGoogleKey(code:string,flow:Session,config:NonNullable<ReturnType<typeof googleConfig>>,key:Buffer) {
   const response=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({
@@ -74,6 +78,6 @@ export async function verifiedGoogleKey(code:string,flow:Session,config:NonNulla
   const c=JSON.parse(Buffer.from(parts[1],'base64url').toString('utf8'));
   if(!['https://accounts.google.com','accounts.google.com'].includes(c.iss)||c.aud!==config.clientId||(c.azp&&c.azp!==config.clientId)||
      c.nonce!==flow.nonce||!Number.isFinite(c.exp)||c.exp<=now()||!Number.isFinite(c.iat)||c.iat>now()+60||
-     typeof c.sub!=='string'||!c.sub.length||c.sub.length>255)return null;
-  return createHmac('sha256',key).update('google-account-v1.'+c.sub).digest('hex');
+     typeof c.sub!=='string'||!c.sub.length||c.sub.length>255||c.email_verified!==true||!validEmail(c.email))return null;
+  return {googleKey:createHmac('sha256',key).update('google-account-v1.'+c.sub).digest('hex'),email:c.email};
 }
