@@ -36,7 +36,7 @@ export const themeAudioScript = String.raw`
     : Boolean(bus && ac?.state==='running'));
   const themes = {
     normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
-    xmas: { bpm: 112, bass: [48,48,48,48,41,48,43,43,48,48,48,48,41,48,43,48], chords: [[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[55,59,62],[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[60,64,67]] },
+    xmas: { bpm: 126, bass: [48,48,48,48,41,48,43,43,48,48,48,48,41,48,43,48], chords: [[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[55,59,62],[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[60,64,67]] },
     beach: { bpm: 112, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
   };
   // Jingle Bells chorus (James Pierpont, 1857): original Web Audio arrangement, no sampled recording.
@@ -90,6 +90,32 @@ export const themeAudioScript = String.raw`
     osc.connect(amp);amp.connect(bus);voices.add(osc);
     osc.onended=()=>{voices.delete(osc);osc.disconnect();amp.disconnect();};osc.start(at);osc.stop(at+.16);
   }
+  let holidayNoise;
+  function holidayDrum(kind, at, strength=1) {
+    if(kind==='kick'){
+      const osc=ac.createOscillator(), amp=ac.createGain();
+      osc.type='sine';osc.frequency.setValueAtTime(139,at);
+      osc.frequency.exponentialRampToValueAtTime(49,at+.105);
+      amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(.114*strength,at+.008);
+      amp.gain.exponentialRampToValueAtTime(.0001,at+.186);
+      osc.connect(amp);amp.connect(bus);voices.add(osc);
+      osc.onended=()=>{voices.delete(osc);osc.disconnect();amp.disconnect();};osc.start(at);osc.stop(at+.19);
+      return;
+    }
+    if(!holidayNoise){
+      const rate=ac.sampleRate||44100;holidayNoise=ac.createBuffer(1,Math.ceil(rate*.19),rate);
+      const data=holidayNoise.getChannelData(0);
+      let seed=5933;for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[i]=(seed/2147483648)-1;}
+    }
+    const src=ac.createBufferSource(), filt=ac.createBiquadFilter(), amp=ac.createGain(), clap=kind==='snare';
+    const dur=clap?.13:.047;src.buffer=holidayNoise;filt.type=clap?'bandpass':'highpass';
+    filt.frequency.value=clap?1820:6500;filt.Q.value=clap?.65:.50;
+    amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime((clap?.087:.020)*strength,at+.006);
+    amp.gain.exponentialRampToValueAtTime(.0001,at+dur);
+    src.connect(filt);filt.connect(amp);amp.connect(bus);voices.add(src);
+    src.onended=()=>{voices.delete(src);src.disconnect();filt.disconnect();amp.disconnect();};src.start(at);src.stop(at+dur+.006);
+    if(clap)tone(49,at+.004,.085,.031*strength,'triangle');
+  }
   function schedule() {
     if (!ac || ac.state !== 'running' || !bus) return;
     const song=themes[current], q=60/song.bpm, sub=q/2;
@@ -100,14 +126,22 @@ export const themeAudioScript = String.raw`
         if(beat===0){tone(song.bass[bar],next,q*3.6,.1,'sine');chord.forEach((n,i)=>tone(n,next+i*.067,q*3.75,.041,'sine'));}
         if([0,3,6].includes(beat)) tone(motif[bar*4+[0,3,6].indexOf(beat)+(step>=32&&beat===6?1:0)],next,q*1.75,.077,'sine',true);
       }else if(current==='xmas'){
-        if(beat===0||beat===4)tone(song.bass[bar]+(beat===4?7:0),next,q*.85,.065,'sine');
-        if(beat===2||beat===6)chord.forEach((n,i)=>tone(n,next+i*.028,q*.67,.025,'triangle'));
+        const swung=next+(beat%2===1?sub*.17:0);
+        const kickPattern=bar%2?[0,3,7]:[0,5];
+        if(kickPattern.includes(beat))holidayDrum('kick',swung,beat===0?1:.79);
+        if(beat===2||beat===6)holidayDrum('snare',swung+.009,beat===6?.90:1);
+        if(beat%2===1)holidayDrum('hat',swung,beat===7?1:.68);
+        if(beat===0||beat===3||beat===5)tone(song.bass[bar]-12+(beat===5?7:0),swung,q*(beat===0?1.17:.61),beat===0?.067:.053,'triangle');
+        if(beat===1||beat===5)chord.forEach((n,i)=>tone(n,swung+i*.013,q*.55,.019,'triangle'));
         const note=jingleChorus[bar].find(entry=>entry[0]===beat);
         if(note){
-          tone(note[1],next,q*note[2],.064,'triangle',true);
-          tone(note[1]+12,next+.012,q*Math.min(note[2],.53),.017,'sine');
+          tone(note[1],swung,q*note[2],beat===0?.073:.064,'triangle',true);
+          tone(note[1]+12,swung+.010,q*Math.min(note[2],.44),.025,'sine');
         }
-        if(beat===1||beat===5){tone(94,next,q*.27,.012,'triangle');tone(103,next+.019,q*.17,.0055,'sine');}
+        if(beat===3||beat===7){
+          const trins=beat===7&&bar%2===1?3:2;
+          for(let i=0;i<trins;i++) tone([93,98,101][i],swung+i*sub*.23,q*.23,[.020,.014,.010][i],'triangle');
+        }
       }else{
         if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?12:0),next,q*.64,.096,'sine');
         if([1,3,5,7].includes(beat))chord.forEach((n,i)=>tone(n+12,next+i*.012,q*.33,.031,'triangle'));
