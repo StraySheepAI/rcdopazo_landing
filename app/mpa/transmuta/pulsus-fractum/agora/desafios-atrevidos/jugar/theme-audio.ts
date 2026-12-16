@@ -1,0 +1,137 @@
+export const themeAudioScript = String.raw`
+(() => {
+  if (globalThis.__mpaThemeAudio) return;
+  globalThis.__mpaThemeAudio = true;
+  const season = document.getElementById('season'), master = document.getElementById('sound');
+  if (!season || !master) return;
+  const normal = season.querySelector('option[value="normal"]');
+  if (normal) normal.textContent = 'MPA';
+  // Native normal was implicit until the player saved a theme choice.
+  if (typeof s !== 'undefined' && !['normal','xmas','beach'].includes(s.season)) {
+    season.value = 'xmas';
+    s.season = 'xmas';
+    if (typeof save === 'function') save();
+    if (typeof paintSeason === 'function') paintSeason();
+    if (typeof render === 'function') render();
+  }
+  const key = 'mpa.theme-music.v1';
+  let enabled = false;
+  try { enabled = localStorage.getItem(key) === 'on'; } catch (_) {}
+  const button = document.createElement('button');
+  button.id = 'mpa-theme-music';
+  button.type = 'button';
+  button.className = master.className;
+  button.style.marginInlineStart = '.4rem';
+  master.after(button);
+  let ac, bus, timer, current, step = 0, next = 0, activated = false;
+  const voices = new Set();
+  const themes = {
+    normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
+    xmas: { bpm: 104, bass: [48,45,41,43], chords: [[60,64,67],[57,60,64],[53,57,60],[55,59,62]], melody: [72,76,79,77, 76,72,74,76, 77,81,79,76, 74,71,74,67], wave: 'triangle' },
+    beach: { bpm: 112, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
+  };
+  const theme = () => themes[season.value] ? season.value : 'normal';
+  function label() {
+    const en = (document.documentElement.lang || '').startsWith('en');
+    button.textContent = (en ? 'Music: ' : 'Música: ') + (enabled ? (en ? 'on' : 'sí') : (en ? 'off' : 'no'));
+    button.setAttribute('aria-pressed', String(enabled));
+  }
+  function tone(n, at, len, volume, wave, overtone = false) {
+    const oscillator = ac.createOscillator(), envelope = ac.createGain(), hz = 440 * Math.pow(2,(n-69)/12);
+    oscillator.type = wave; oscillator.frequency.value = hz;
+    const attack = Math.min(len*.25, wave==='sine' ? .11 : .035);
+    envelope.gain.setValueAtTime(.0001,at);
+    envelope.gain.exponentialRampToValueAtTime(volume,at+attack);
+    envelope.gain.exponentialRampToValueAtTime(.0001,at+len);
+    oscillator.connect(envelope); envelope.connect(bus);
+    oscillator.onended = () => { voices.delete(oscillator); oscillator.disconnect(); envelope.disconnect(); };
+    voices.add(oscillator); oscillator.start(at); oscillator.stop(at+len+.02);
+    if(overtone) tone(n+19,at,len*.53,volume*.21,'sine');
+  }
+  function drum(at, bass) {
+    const osc = ac.createOscillator(), amp = ac.createGain();
+    osc.type='sine'; osc.frequency.setValueAtTime(bass?150:850,at);
+    osc.frequency.exponentialRampToValueAtTime(bass?51:230,at+.09);
+    amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(bass?.12:.027, at+.008);
+    amp.gain.exponentialRampToValueAtTime(.0001,at+.145);
+    osc.connect(amp);amp.connect(bus);voices.add(osc);
+    osc.onended=()=>{voices.delete(osc);osc.disconnect();amp.disconnect();};osc.start(at);osc.stop(at+.16);
+  }
+  function schedule() {
+    if (!ac || ac.state !== 'running' || !bus) return;
+    const song=themes[current], q=60/song.bpm, sub=q/2;
+    if(next<ac.currentTime)next=ac.currentTime+.045;
+    while(next<ac.currentTime+.24){
+      let bar=Math.floor(step/8)%4, beat=step%8, chord=song.chords[bar], motif=song.melody;
+      if(current==='normal'){
+        if(beat===0){tone(song.bass[bar],next,q*3.6,.1,'sine');chord.forEach((n,i)=>tone(n,next+i*.067,q*3.75,.041,'sine'));}
+        if([0,3,6].includes(beat)) tone(motif[bar*4+[0,3,6].indexOf(beat)+(step>=32&&beat===6?1:0)],next,q*1.75,.077,'sine',true);
+      }else if(current==='xmas'){
+        if(beat===0||beat===4)tone(song.bass[bar]+(beat===4?7:0),next,q*.81,.085,'sine');
+        if(beat===2||beat===6)chord.forEach((n,i)=>tone(n,next+i*.022,q*.55,.041,'triangle'));
+        if(beat%2===0)tone(motif[bar*4+beat/2],next,q*.79,.063,'triangle',true);
+        if(beat===3||beat===7)tone(92,next,q*.28,.020,'sine');
+      }else{
+        if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?12:0),next,q*.64,.096,'sine');
+        if([1,3,5,7].includes(beat))chord.forEach((n,i)=>tone(n+12,next+i*.012,q*.33,.031,'triangle'));
+        if([0,2,5,7].includes(beat))tone(motif[bar*4+[0,2,5,7].indexOf(beat)],next,q*.52,.065,'triangle',true);
+        if([0,2,4,6].includes(beat))drum(next,beat===0||beat===4);
+      }
+      step=(step+1)%64;next+=sub;
+    }
+  }
+  function stop() {
+    clearInterval(timer); timer=null;
+    if (!bus || !ac) return;
+    const old = bus, now = ac.currentTime;
+    old.gain.cancelScheduledValues(now);
+    old.gain.setTargetAtTime(0, now, .023);
+    for (const voice of voices) { try { voice.stop(now+.11); } catch (_) {} }
+    voices.clear(); bus=null;
+    setTimeout(()=>old.disconnect(),165);
+  }
+  const audible = () => enabled && !document.hidden && master.getAttribute('aria-pressed') !== 'false';
+  function sync() {
+    label();
+    if (!audible() || !ac || ac.state !== 'running') { stop(); return; }
+    const target=theme();
+    if (bus && current===target) return;
+    stop(); current=target; step=0;
+    bus=ac.createGain();bus.gain.value=0;
+    bus.connect(ac.destination);
+    bus.gain.setTargetAtTime(.32,ac.currentTime,.09);
+    next=ac.currentTime+.045;
+    schedule();timer=setInterval(schedule,70);
+  }
+  function unlock() {
+    if (!audible()) return;
+    const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!AC) { button.disabled=true; return; }
+    try {
+      if (!ac) {
+        ac=new AC();
+        ac.onstatechange=sync;
+      }
+      activated=true;
+      if (ac.state==='running') sync();
+      else ac.resume().then(sync,()=>{});
+    } catch (_) {}
+  }
+  button.addEventListener('click', event=>{
+    enabled=!enabled;
+    try {localStorage.setItem(key,enabled?'on':'off');}catch(_){}
+    if (event.isTrusted && enabled) unlock();
+    sync();
+  });
+  document.addEventListener('click', event=>{
+    if (event.isTrusted && audible() && (!activated || ac?.state!=='running')) unlock();
+  });
+  season.addEventListener('change',sync);
+  new MutationObserver(sync).observe(master,{attributes:true,attributeFilter:['aria-pressed']});
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',stop);
+  window.addEventListener('pageshow',sync);
+  label();
+})();
+`;

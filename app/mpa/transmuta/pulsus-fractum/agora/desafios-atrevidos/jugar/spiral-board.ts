@@ -1,4 +1,4 @@
-const spiralMarkup = "\n<style>\n#practiceBoard.spiral-active .mpa-only-classic-art{display:none!important}\n#mpaSpiral[hidden]{display:none!important}\n#mpaSpiral{width:100%;box-sizing:border-box;padding:clamp(.45rem,2.5vw,1rem);min-width:0;color:#efe7ed}\n#mpaSpiral .spiral-toolbar{display:flex;gap:.35rem .55rem;flex-wrap:wrap;align-items:center;margin:.25rem 0 .55rem}\n#mpaSpiral .spiral-toolbar button,#mpaLegacySwitch{min-height:44px;padding:.4rem .62rem;border:1px solid #8d7156;border-radius:.6rem;background:#392742;color:#ead2df;font:650 .84rem/1.2 system-ui,sans-serif;cursor:pointer}\n#mpaSpiral .spiral-toolbar button[aria-pressed=true]{background:#563550;border-color:#c19991;color:#fff1ee}\n#mpaSpiral button:focus-visible,#mpaLegacySwitch:focus-visible,#mpaSpiral svg [tabindex]:focus-visible{outline:2px solid #e7c5eb;outline-offset:3px}\n#mpaSpiral h2{margin:.1rem .2rem .35rem;font:650 clamp(1.2rem,5vw,1.8rem)/1.15 Georgia,serif;color:#ebd2df}\n#mpaSpiral p{margin:.28rem .2rem .4rem;font:.84rem/1.4 system-ui,sans-serif;color:#e8d5ec}\n#mpaSpiral .spiral-canvas{position:relative;min-width:0;border-radius:.75rem;overflow:hidden;border:1px solid #927098;background:#20162e;isolation:isolate;}\n#mpaSpiral .spiral-canvas svg{display:block;width:100%;height:auto;aspect-ratio:1.2;touch-action:pan-y;overflow:hidden;user-select:none;cursor:grab;-webkit-user-select:none}\n#mpaSpiralScenery{position:absolute;inset:0;z-index:-1;pointer-events:none}#mpaSpiralScenery svg{height:100%;width:100%;aspect-ratio:auto}#mpaSpiral .spiral-canvas>svg{z-index:1}#mpaSpiral svg:active{cursor:grabbing}\n#mpaSpiral svg [data-spiral-day]{cursor:pointer}\n#mpaSpiral svg text{pointer-events:none;font-family:system-ui,sans-serif;paint-order:stroke;stroke-width:2px;stroke:#201628;stroke-linejoin:round}\n#mpaSpiral svg .spiral-player{pointer-events:none}\n#mpaSpiral svg .spiral-tile:hover polygon.spiral-top,#mpaSpiral svg .spiral-tile:focus polygon.spiral-top{stroke:#efd5ef;stroke-width:2.4}\n#mpaSpiral .spiral-status{min-height:1.6em;margin-top:.45rem}\n#mpaSpiral .spiral-status strong{color:#efc9ea}\n#mpaLegacySwitch{margin:.15rem .85rem .65rem}\n@media(max-width:430px){#mpaSpiral .spiral-toolbar button{font-size:.79rem;padding:.35rem .49rem}#mpaSpiral svg{aspect-ratio:1.05}}\n\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]{pointer-events:all;cursor:grab;touch-action:none}\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]:active,#mpaSpiral .spiral-canvas.is-moving{cursor:grabbing}\n#mpaSpiral .spiral-move-destination polygon.spiral-top{stroke:#efd1ef;stroke-width:2.8}\n#mpaSpiral .spiral-ghost{width:46px;height:46px;position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-80%);filter:drop-shadow(0 0 8px #d3a3e3);object-fit:contain}\n#mpaSpiral .spiral-ghost[hidden],#mpaSpiralCommit[hidden]{display:none!important}\n#mpaSpiralCommit:not([hidden]){background:linear-gradient(115deg,#583552,#784668,#5f3b58);border-color:#dcafd2;color:#fff2fc}\n#mpaSpiral .spiral-move-note{color:#f1cce7;font-weight:650;min-height:1.5em;margin:.25rem .2rem}\n@media(prefers-reduced-motion:reduce){#mpaSpiral .magic-arc,#mpaSpiral .magic-dust{animation:none}}\n</style>\n<section id=\"mpaSpiral\" aria-labelledby=\"mpaSpiralHeading\">\n <h2 id=\"mpaSpiralHeading\"></h2>\n <p id=\"mpaSpiralGuide\"></p>\n <div class=\"spiral-toolbar\" aria-label=\"Cámara\">\n  <button type=\"button\" id=\"mpaSpiralFull\" aria-pressed=\"true\"></button>\n  <button type=\"button\" id=\"mpaSpiralOwn\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralLeft\"></button>\n  <button type=\"button\" id=\"mpaSpiralRight\"></button>\n  <button type=\"button\" id=\"mpaSpiralMove\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralCommit\" hidden></button>\n  <button type=\"button\" id=\"mpaSpiralHelp\"></button>\n </div>\n <div class=\"spiral-canvas\"><div id=\"mpaSpiralScenery\" aria-hidden=\"true\"></div><svg id=\"mpaSpiralSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg><img id=\"mpaSpiralGhost\" class=\"spiral-ghost\" alt=\"\" hidden></div>\n <p class=\"spiral-move-note\" id=\"mpaSpiralMoveNote\" role=\"status\"></p>\n <p class=\"spiral-status\" id=\"mpaSpiralStatus\" role=\"status\"></p>\n</section>\n<button id=\"mpaLegacySwitch\" type=\"button\" aria-expanded=\"false\"></button>";
+const spiralMarkup = "\n<style>\n#practiceBoard.spiral-active .mpa-only-classic-art{display:none!important}\n#mpaSpiral[hidden]{display:none!important}\n#mpaSpiral{width:100%;box-sizing:border-box;padding:clamp(.45rem,2.5vw,1rem);min-width:0;color:#efe7ed}\n#mpaSpiral .spiral-toolbar{display:flex;gap:.35rem .55rem;flex-wrap:wrap;align-items:center;margin:.25rem 0 .55rem}\n#mpaSpiral .spiral-toolbar button,#mpaLegacySwitch{min-height:44px;padding:.4rem .62rem;border:1px solid #8d7156;border-radius:.6rem;background:#392742;color:#ead2df;font:650 .84rem/1.2 system-ui,sans-serif;cursor:pointer}\n#mpaSpiral .spiral-toolbar button[aria-pressed=true]{background:#563550;border-color:#c19991;color:#fff1ee}\n#mpaSpiral button:focus-visible,#mpaLegacySwitch:focus-visible,#mpaSpiral svg [tabindex]:focus-visible{outline:2px solid #e7c5eb;outline-offset:3px}\n#mpaSpiral h2{margin:.1rem .2rem .35rem;font:650 clamp(1.2rem,5vw,1.8rem)/1.15 Georgia,serif;color:#ebd2df}\n#mpaSpiral p{margin:.28rem .2rem .4rem;font:.84rem/1.4 system-ui,sans-serif;color:#e8d5ec}\n#mpaSpiral .spiral-canvas{position:relative;min-width:0;border-radius:.75rem;overflow:hidden;border:1px solid #927098;background:#20162e;isolation:isolate;}\n#mpaSpiral .spiral-canvas svg{display:block;width:100%;height:auto;aspect-ratio:1.2;touch-action:pan-y;overflow:hidden;user-select:none;cursor:grab;-webkit-user-select:none}\n#mpaSpiralScenery{position:absolute;inset:0;z-index:-1;pointer-events:none}#mpaSpiralScenery svg{height:100%;width:100%;aspect-ratio:auto}#mpaSpiral .spiral-canvas>svg{z-index:1}#mpaSpiral svg:active{cursor:grabbing}\n#mpaSpiral svg [data-spiral-day]{cursor:pointer}\n#mpaSpiral svg text{pointer-events:none;font-family:system-ui,sans-serif;paint-order:stroke;stroke-width:2px;stroke:#201628;stroke-linejoin:round}\n#mpaSpiral svg .spiral-player{pointer-events:none}\n#mpaSpiral svg .spiral-tile:hover polygon.spiral-top,#mpaSpiral svg .spiral-tile:focus polygon.spiral-top{stroke:#efd5ef;stroke-width:2.4}\n#mpaSpiral .spiral-status{min-height:1.6em;margin-top:.45rem}\n#mpaSpiral .spiral-status strong{color:#efc9ea}\n#mpaLegacySwitch{margin:.15rem .85rem .65rem}\n@media(max-width:430px){#mpaSpiral .spiral-toolbar button{font-size:.79rem;padding:.35rem .49rem}#mpaSpiral svg{aspect-ratio:1.05}}\n\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]{pointer-events:all;cursor:grab;touch-action:none}\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]:active,#mpaSpiral .spiral-canvas.is-moving{cursor:grabbing}\n#mpaSpiral .spiral-move-destination polygon.spiral-top{stroke:#efd1ef;stroke-width:2.8}\n#mpaSpiral .spiral-ghost{width:46px;height:46px;position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-80%);filter:drop-shadow(0 0 8px #d3a3e3);object-fit:contain}\n#mpaSpiral .spiral-ghost[hidden],#mpaSpiralCommit[hidden]{display:none!important}\n#mpaSpiralCommit:not([hidden]){background:linear-gradient(115deg,#583552,#784668,#5f3b58);border-color:#dcafd2;color:#fff2fc}\n#mpaSpiral .spiral-move-note{color:#f1cce7;font-weight:650;min-height:1.5em;margin:.25rem .2rem}\n#mpaSpiral .spiral-milestone{transform-box:fill-box;transform-origin:center;animation:mpaSpiralPulse .93s ease-out both} @keyframes mpaSpiralPulse{0%{opacity:.98;transform:scale(.66)}100%{opacity:0;transform:scale(1.65)}}\n@media(prefers-reduced-motion:reduce){#mpaSpiral .magic-arc,#mpaSpiral .magic-dust{animation:none}}\n</style>\n<section id=\"mpaSpiral\" aria-labelledby=\"mpaSpiralHeading\">\n <h2 id=\"mpaSpiralHeading\"></h2>\n <p id=\"mpaSpiralGuide\"></p>\n <div class=\"spiral-toolbar\" aria-label=\"Cámara\">\n  <button type=\"button\" id=\"mpaSpiralFull\" aria-pressed=\"true\"></button>\n  <button type=\"button\" id=\"mpaSpiralOwn\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralLeft\"></button>\n  <button type=\"button\" id=\"mpaSpiralRight\"></button>\n  <button type=\"button\" id=\"mpaSpiralMove\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralCommit\" hidden></button>\n  <button type=\"button\" id=\"mpaSpiralHelp\"></button>\n </div>\n <div class=\"spiral-canvas\"><div id=\"mpaSpiralScenery\" aria-hidden=\"true\"></div><svg id=\"mpaSpiralSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg><img id=\"mpaSpiralGhost\" class=\"spiral-ghost\" alt=\"\" hidden></div>\n <p class=\"spiral-move-note\" id=\"mpaSpiralMoveNote\" role=\"status\"></p>\n <p class=\"spiral-status\" id=\"mpaSpiralStatus\" role=\"status\"></p>\n</section>\n<button id=\"mpaLegacySwitch\" type=\"button\" aria-expanded=\"false\"></button>";
 
 const spiralProgram = String.raw`
 (function mountMpaSpiral(){
@@ -17,7 +17,7 @@ byId('mpaSpiralHeading').textContent=tx('El camino en espiral','The spiral path'
 byId('mpaSpiralGuide').textContent=tx('Del borde al centro. Arrastrá el paisaje para girar. Tocá o arrastrá tu ficha para moverla.','From the outside to the center. Drag the scenery to turn. Tap or drag your token to move it.');
 full.textContent=tx('Vista general','Overview');own.textContent=tx('Desde mi ficha','From my token');
 left.textContent=tx('Girar a la izquierda','Turn left');right.textContent=tx('Girar a la derecha','Turn right');
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), width=83, scaleY=54, tilt=.79;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), width=83, scaleY=54, tilt=.91;
 const xy=[[-3.308,3.246],[-3.673,2.036],[-4.021,0.884],[-4.02,-0.315],[-3.668,-1.455],[-2.989,-2.439],[-2.04,-3.167],[-0.912,-3.56],[0.287,-3.568],[1.416,-3.182],[2.347,-2.436],[2.961,-1.407],[3.164,-0.233],[2.915,0.937],[2.239,1.917],[1.228,2.548],[0.042,2.704],[-1.09,2.332],[-1.928,1.492],[-2.265,0.353],[-1.983,-0.8],[-1.126,-1.618],[0.041,-1.789],[1.052,-1.19],[1.357,-0.062],[0.661,0.857],[-0.46699999999999997,0.778],[0,0]];
 let angle=-.26, mode='full', lastPick=null, legacy=false, gesture=null, didDrag=false, frame=0, previousMarkup='';
 const palettes={
@@ -68,16 +68,32 @@ function drawScenery(theme){
  if(theme===landscapeKey)return;
  landscapeKey=theme;
  const base=byId('mpaSpiralScenery'), winter=theme==='christmas', coast=theme==='beach';
- if(typeof landscape==='function'){
-  const original=landscape(false).replace(/id=\"([^\"]+)\"/g,(_,id)=>'id=\"mpa-native-'+id+'\"').replace(/url\(#([^\)]+)\)/g,(_,id)=>'url(#mpa-native-'+id+')');
-  base.innerHTML='<svg viewBox=\"0 0 500 675\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">'+original+'</svg>';return;
+ canvas.dataset.realm=theme;
+ const colors=winter?['#b5a3df','#d98ba8']:coast?['#5adbcb','#f7a584']:['#a671e1','#dd77ba'];
+ const specks=Array.from({length:66},(_,i)=>{
+  const x=(i*73+16)%501,y=(i*113+11)%675,r=i%9===0?2.15:.75+(i%3)*.27, a=i%7===0?.73:.19+(i%4)*.076;
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(winter?'#eff5ff':i%5===0?colors[1]:'#eadefb')+'" opacity="'+a+'"/>';
+ }).join('');
+ const defs='<defs><radialGradient id="mpaFieldGlow"><stop stop-color="'+colors[0]+'" stop-opacity="'+(coast?.31:.59)+'"/><stop offset="1" stop-color="'+colors[1]+'" stop-opacity="0"/></radialGradient><radialGradient id="mpaFieldVignette"><stop offset=".46" stop-color="#12091e" stop-opacity="0"/><stop offset="1" stop-color="#130b20" stop-opacity=".56"/></radialGradient><linearGradient id="mpaCosmos" x2=".83" y2="1"><stop stop-color="#100c29"/><stop offset=".48" stop-color="#36224f"/><stop offset="1" stop-color="#120e2a"/></linearGradient><linearGradient id="mpaAurora"><stop stop-color="'+colors[0]+'" stop-opacity="0"/><stop offset=".58" stop-color="'+colors[0]+'" stop-opacity=".68"/><stop offset="1" stop-color="'+colors[1]+'" stop-opacity="0"/></linearGradient></defs>';
+ let original=typeof landscape==='function'?landscape(false).replace(/id="([^"]+)"/g,(_,id)=>'id="mpa-native-'+id+'"').replace(/url\(#([^)]+)\)/g,(_,id)=>'url(#mpa-native-'+id+')'):'<rect width="500" height="675" fill="#22182f"/>';
+ let detail='';
+ if(winter){
+   detail='<path d="M-50 132Q96 62 194 114T531 68M-18 155Q121 92 259 135T555 92" fill="none" stroke="url(#mpaAurora)" stroke-width="33" opacity=".4"/><circle cx="414" cy="151" r="155" fill="url(#mpaFieldGlow)"/>'+specks;
+   for(const [x,y,g] of [[25,371,1.08],[463,430,1.15],[53,486,.74],[410,513,.79]]){
+    detail+='<g transform="translate('+x+' '+y+') scale('+g+')"><path d="M0 75V6M-4 6H4" stroke="#392a47" stroke-width="3"/><path d="M-21 67L0 9l21 58H10l17 27h-54l16-27Z" fill="#314b5d" stroke="#afabce" stroke-width="1"/><path d="M-25 88l13-21-6 3M-11 49L0 9l12 41" fill="none" stroke="#e8dbf2" stroke-width="2.6"/>'+Array.from({length:7},(_,i)=>'<circle cx="'+((i*17)%33-16)+'" cy="'+(45+i*7)+'" r="2.15" fill="'+(i%2?'#eed0ae':'#e98ab1')+'"/>').join('')+'</g>';
+   }
+ } else if(coast){
+   detail='<circle cx="93" cy="150" r="163" fill="url(#mpaFieldGlow)"/><path d="M-30 413Q99 375 201 409T536 380M-20 425Q108 389 207 420T535 393M-25 490Q121 449 232 482T527 455" fill="none" stroke="#b6efe2" stroke-width="1.8" opacity=".41"/><path d="M0 583Q108 537 233 563T500 547" fill="none" stroke="#ffe0bc" stroke-width="3.8" opacity=".58"/>';
+   if(typeof palm==='function')detail+=palm(19,489,1.8,1,.9)+palm(484,492,1.6,-1,.94)+palm(432,594,1.15,-1,.85);
+ } else {
+   original='<rect width="500" height="675" fill="url(#mpaCosmos)"/><circle cx="384" cy="181" r="244" fill="url(#mpaFieldGlow)"/><circle cx="129" cy="469" r="222" fill="url(#mpaFieldGlow)" opacity=".74"/>';
+   detail='<path d="M-60 494Q157 356 247 255T558 99M-44 550Q151 453 260 334T543 176" stroke="url(#mpaAurora)" stroke-width="55" opacity=".27" fill="none"/>'
+    +'<ellipse cx="250" cy="358" rx="220" ry="139" transform="rotate(-31 250 358)" fill="none" stroke="#af83bc" stroke-width=".9" opacity=".45"/><ellipse cx="249" cy="359" rx="241" ry="152" transform="rotate(-31 249 359)" fill="none" stroke="#d5adae" stroke-width=".7" opacity=".33"/>'
+    +'<g transform="translate(421 150)"><circle r="26" fill="#634478" stroke="#d7b5d1" stroke-opacity=".6"/><ellipse rx="45" ry="9" transform="rotate(-24)" fill="none" stroke="#e7bfdc" opacity=".6"/></g>'
+    +'<g transform="translate(75 220)" fill="none" stroke="#e2c5da" stroke-opacity=".56"><circle r="44" stroke-dasharray="2 8"/><image href="mpa.png" x="-32" y="-32" width="64" height="64" opacity=".55"/></g>'
+    +'<path d="M362 6l-26 56 18 8-45 62 14-44-18-5 23-50M186 378l-48 32 15 7-40 29 14-23-19-3 31-25" fill="none" stroke="#e2c6fd" stroke-width="1.9" opacity=".7"/>'+specks;
  }
- const c=coast?['#343354','#62496a','#87687c','#3b727c','#65a4a4']:winter?['#251c36','#534b69','#9a9ab3','#42566c','#687e8f']:['#251c38','#3b2d47','#584b68','#263d3c','#345554'];
- const stars=Array.from({length:47},(_,n)=>'<circle cx="'+((n*137+29)%830)+'" cy="'+((n*57+13)%(winter?600:345))+'" r="'+(n%7===0?(winter?2.25:1.35):0.85)+'" fill="'+(winter?'#f7eef7':'#ded0ef')+'" opacity="'+(n%5===0?.53:.21)+'"/>').join('');
- const pines=[[44,510,1],[111,418,.75],[749,439,.84],[792,534,1.2],[693,529,.63],[29,403,.68],[100,573,1.1]];
- const trees=pines.map(([x,y,z])=>'<g transform="translate('+x+' '+y+') scale('+z+')"><path d="M-3 29H5V48H-3Z" fill="#684a54"/><path d="M0-69L20-33H10L34 0H19L44 33H-44L-18 0H-34L-11-33H-20Z" fill="'+c[4]+'" stroke="'+(winter?'#d1c4de':'#8da1a7')+'" stroke-opacity=".48" stroke-width="1.4"/></g>').join('');
- const palms=[[75,493,1],[728,456,.8],[779,510,1.16]].map(([x,y,z])=>'<g transform="translate('+x+' '+y+') scale('+z+')"><path d="M0 45Q16-23-18-67" fill="none" stroke="#ab7774" stroke-width="8" stroke-linecap="round"/><path d="M-17-65Q-43-91-57-55Q-38-63-17-65Q8-99 36-72Q10-78-17-65Q11-79 31-49Q3-61-17-65Q-39-60-30-33Q-22-53-17-65Q-11-102-39-104Q-24-87-17-65Z" fill="#436f78" stroke="#81a5a3"/></g>').join('');
- base.innerHTML='<svg viewBox="0 0 830 610" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mpaTerrainSky" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><radialGradient id="mpaTerrainMoon"><stop stop-color="#eed8f5" stop-opacity=".24"/><stop offset="1" stop-color="#eed8f5" stop-opacity="0"/></radialGradient></defs><path d="M0 0H830V610H0Z" fill="url(#mpaTerrainSky)"/>'+stars+'<circle cx="700" cy="119" r="136" fill="url(#mpaTerrainMoon)"/><circle cx="700" cy="119" r="'+(coast?40:49)+'" fill="#e0cfe8" opacity=".42"/><path d="M0 415L121 244 210 379 304 274 438 394 546 232 645 379 717 286 830 422V610H0Z" fill="'+c[2]+'"/><path d="M0 478L98 360 227 437 338 352 459 456 555 362 645 456 728 387 830 471V610H0Z" fill="'+c[3]+'"/>'+(coast?'<path d="M0 456Q105 426 219 466T444 469T662 456T830 455V610H0Z" fill="#406e7e"/><path d="M0 460Q103 435 220 475T447 480T682 464T830 462M0 502Q105 477 220 516T448 519T683 503T830 503" fill="none" stroke="#a3c8c3" stroke-opacity=".45" stroke-width="2"/>'+palms:trees)+'</svg>';
+ base.innerHTML='<svg viewBox="0 0 500 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+defs+original+detail+'<rect width="500" height="675" fill="url(#mpaFieldVignette)"/></svg>';
 }
 const flat=(x,y)=>{const c=Math.cos(angle),q=Math.sin(angle);return [width*(x*c-y*q),scaleY*(x*q+y*c)]};
 function eye(){
@@ -85,14 +101,14 @@ function eye(){
  const [x,y]=xy[d], adjacent=d===27?xy[26]:xy[d+1];
  const theta=Math.atan2((adjacent[1]-y)*(d===27?-1:1),(adjacent[0]-x)*(d===27?-1:1))+angle;
  const fx=Math.cos(theta),fy=Math.sin(theta);
- return {cx:x-fx*2.25,cy:y-fy*2.25,fx,fy};
+ return {cx:x-fx*2.53,cy:y-fy*2.53,fx,fy};
 }
 function perspective(x,y){
  const c=eye(),dx=x-c.cx,dy=y-c.cy;
  const along=dx*c.fx+dy*c.fy;
- const depth=along*.951+1.23*.309;
+ const depth=along*.962+1.08*.273;
  const lateral=-dx*c.fy+dy*c.fx;
- return {depth,x:248*lateral/Math.max(.45,depth),y:248*(1.23*.951-along*.309)/Math.max(.45,depth)};
+ return {depth,x:248*lateral/Math.max(.45,depth),y:248*(1.08*.962-along*.273)/Math.max(.45,depth)};
 }
 function cameraScale(x,y) {
  if(mode!=='own')return 1;
@@ -127,13 +143,16 @@ function tile(d,centers,groups,current,colors){
  const title=formatDay(d)+(d===27?tx(' · centro',' · center'):'')+(me?tx(' · tu posición',' · your position'):'');
  let html='<g class="spiral-tile'+(target?' spiral-move-destination':'')+'" data-spiral-day="'+d+'" role="button" tabindex="0" aria-label="'+attr(title+(target?tx(' · próxima casilla',' · next tile'):''))+'"><title>'+attr(title)+'</title>';
  const drop=(a,z)=>[a[0],a[1]+z], face=(a,b,z)=>[a,b,drop(b,z),drop(a,z)].map(dot).join(' ');
- const depth=8.7;
+ const depth=mode==='own'?clamp(8+cameraScale(u,v)*4,9,17):12;
  html+='<polygon points="'+corners.map(p=>drop(p,depth+4)).map(dot).join(' ')+'" fill="#150d20" opacity=".66"/>';
  for(let i=0;i<corners.length;i++) {
   const a=corners[i],b=corners[(i+1)%corners.length];
-  html+='<polygon points="'+face(a,b,depth)+'" fill="'+(d===0?'#25533e':colors.sides[phase])+'" stroke="#241629" stroke-width=".86"/>';
+  html+='<polygon points="'+face(a,b,depth)+'" fill="'+(d===0?'#25533e':colors.sides[phase])+'" stroke="#241629" stroke-width=".86" stroke-linejoin="round"/>';
  }
  html+='<polygon class="spiral-top" points="'+upper+'" fill="'+palette+'" opacity="'+(open||d===0?.98:.87)+'" stroke="'+(me?'#f2d8c1':selected?'#ebcbe6':accent)+'" stroke-linejoin="round" stroke-width="'+(selected||me?2.2:1.25)+'"/>';
+ const shine=corners.map(([a,b])=>[x+(a-x)*.89,y+(b-y)*.85]);
+ html+='<path d="M'+dot(shine[3])+'L'+dot(shine[0])+'L'+dot(shine[1])+'" fill="none" stroke="#fff7f5" stroke-opacity=".29" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
+ if(phase===2&&d>0)html+='<polygon points="'+upper+'" fill="url(#mpaSpiralBrush)" opacity=".23" pointer-events="none"/>';
  if(d>0&&d%3===0){
   const p=corners.reduce((a,b)=>a[0]>b[0]?a:b), bx=x+(p[0]-x)*.57, by=y+(p[1]-y)*.55-10;
   const unlocked=Boolean(s.openedChests?.[d]);
@@ -153,17 +172,18 @@ function peopleAt(day,group,centers) {
  const [x,y]=centers[day];
  const items=group.slice().sort((a,b)=>Number(a.mine)-Number(b.mine));let html='';
  for(const [i,player] of items.entries()){
-   const scale=cameraScale(...xy[day]);const faceScale=player.mine&&mode==='own'?Math.min(1.90,scale):scale;const w=(player.mine?34:30)*faceScale,h=(player.mine?42:38)*faceScale;const n=Math.min(items.length,4),row=Math.floor(i/4),col=i%4;const inRow=Math.min(n,items.length-row*4);
-   const cx=x+(col-(inRow-1)/2)*18+(row%2?4:0),cy=y-3-row*14-(col%2?4:0);
+   const scale=cameraScale(...xy[day]);const faceScale=player.mine&&mode==='own'?Math.min(1.63,scale):scale;const w=(player.mine?33:31)*faceScale,h=(player.mine?40:39)*faceScale;const n=Math.min(items.length,4),row=Math.floor(i/4),col=i%4;const inRow=Math.min(n,items.length-row*4);
+   const cx=x+(col-(inRow-1)/2)*21+(row%2?5:0),cy=y-3-row*14-(col%2?4:0);
    const title=(player.mine?tx('Vos','You')+' · ':'')+(player.id?sharedPlayerLabel(player):player.name);
    html+='<g class="spiral-player" data-spiral-player="'+attr(player.mine?'self':'peer')+'"'+(player.mine?' role="button" tabindex="0" aria-label="'+attr(tx('Mi ficha: mover','My token: move'))+'"':'')+'><title>'+attr(title)+'</title>';
+   html+='<ellipse cx="'+cx+'" cy="'+(cy+3)+'" rx="'+Math.max(6,w*.37)+'" ry="'+Math.max(2.2,h*.077)+'" fill="#130b1b" opacity=".59"/>';
    if(player.mine){
     html+='<rect x="'+(cx-w*.58)+'" y="'+(cy-h-7)+'" width="'+(w*1.16)+'" height="'+(h+12)+'" fill="transparent"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="14" ry="5.4" fill="#725674" stroke="#edcbe4" stroke-width="2.1"/>';
     if(typeof aura==='function')html+=aura(cx,cy,scale*.74);
    }
    if(sprites[player.avatar])html+=sprite(player.avatar,cx-w/2,cy-h+3,w,h,'float-token');
    const label=String(player.name??'').slice(0,10), box=Math.max(23,label.length*4.45+8), yLabel=cy-h;
-   if(label&&(items.length<=3||player.mine))html+='<rect x="'+(cx-box/2)+'" y="'+(yLabel-11)+'" width="'+box+'" height="11" rx="4" fill="#2a1a3c" stroke="'+(player.mine?'#e9c6d9':'#be9bbf')+'" stroke-width=".7"/><text x="'+cx+'" y="'+(yLabel-3)+'" text-anchor="middle" fill="#fff2f6" font-size="7.4" font-weight="740">'+attr(label)+'</text>';
+   if(label&&(items.length<=4||player.mine||mode==='own'&&i<3))html+='<rect x="'+(cx-box/2)+'" y="'+(yLabel-11)+'" width="'+box+'" height="11" rx="4" fill="#2a1a3c" stroke="'+(player.mine?'#e9c6d9':'#be9bbf')+'" stroke-width=".7"/><text x="'+cx+'" y="'+(yLabel-3)+'" text-anchor="middle" fill="#fff2f6" font-size="8.1" font-weight="750">'+attr(label)+'</text>';
    html+='</g>';
  }
  return html;
@@ -193,7 +213,7 @@ function draw(){
     path+='L'+dot(before)+'Q'+dot(centers[i])+' '+dot(after);
    }else path+='L'+dot(centers[i]);
  }
- let html='<defs><linearGradient id="mpaSpiralTrail"><stop stop-color="'+colors.trail+'"/><stop offset=".54" stop-color="#e1b3d1"/><stop offset="1" stop-color="'+colors.trail+'"/></linearGradient><linearGradient id="mpaSpiralMetal" x1="0" y1="1" x2="1" y2=".12"><stop stop-color="#9e8c74"/><stop offset=".36" stop-color="#c4b89e"/><stop offset=".51" stop-color="#e1d7bd"/><stop offset=".64" stop-color="#d1c6af"/><stop offset="1" stop-color="#a99982"/></linearGradient></defs><path d="'+path+'" fill="none" stroke="#211629" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="url(#mpaSpiralTrail)" opacity=".87" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>';
+ let html='<defs><linearGradient id="mpaSpiralTrail"><stop stop-color="'+colors.trail+'"/><stop offset=".54" stop-color="#e1b3d1"/><stop offset="1" stop-color="'+colors.trail+'"/></linearGradient><linearGradient id="mpaSpiralMetal" x1="0" y1="1" x2="1" y2=".12"><stop stop-color="#9e8c74"/><stop offset=".36" stop-color="#c4b89e"/><stop offset=".51" stop-color="#e1d7bd"/><stop offset=".64" stop-color="#d1c6af"/><stop offset="1" stop-color="#a99982"/></linearGradient><pattern id="mpaSpiralBrush" width="7" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 .5H7M0 2.6H7" stroke="#5d4b3e" stroke-opacity=".53" stroke-width=".35"/><path d="M0 1.3H7" stroke="#fff7e8" stroke-opacity=".57" stroke-width=".33"/></pattern></defs><path d="'+path+'" fill="none" stroke="#211629" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="url(#mpaSpiralTrail)" opacity=".87" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>';
  const order=centers.map((p,d)=>d).filter(visible).sort((a,b)=>isOwn?perspective(...xy[b]).depth-perspective(...xy[a]).depth:centers[a][1]-centers[b][1]);
  if(isOwn){for(const d of order)html+=tile(d,centers,groups,current,colors)+peopleAt(d,groups[d],centers);}
  else{for(const d of order)html+=tile(d,centers,groups,current,colors);for(const d of order)html+=peopleAt(d,groups[d],centers);}
@@ -249,14 +269,17 @@ function playSpiralTrail(from,to,centers,visible){
  if(advanceEffect)advanceEffect.remove();
  const ns='http://www.w3.org/2000/svg',a=centers[from],b=centers[to],g=document.createElementNS(ns,'g');
  g.setAttribute('pointer-events','none');advanceEffect=g;
+ if(to>0&&to%3===0){
+  for(let i=0;i<2;i++){const pulse=document.createElementNS(ns,'ellipse');pulse.setAttribute('class','spiral-milestone');pulse.setAttribute('cx',String(b[0]));pulse.setAttribute('cy',String(b[1]));pulse.setAttribute('rx',String(25+i*10));pulse.setAttribute('ry',String(12+i*5));pulse.setAttribute('fill','none');pulse.setAttribute('stroke',i?'#d6b5ed':'#fff3dd');pulse.setAttribute('stroke-width',String(i?2:3));g.append(pulse);}
+ }
  if(visible(from)){
   const arc=document.createElementNS(ns,'path');arc.setAttribute('class','magic-arc');arc.setAttribute('d','M '+a[0]+' '+a[1]+' Q '+((a[0]+b[0])/2)+' '+(Math.min(a[1],b[1])-25)+' '+b[0]+' '+b[1]);arc.setAttribute('fill','none');arc.setAttribute('stroke','#efd0ef');arc.setAttribute('stroke-width','3');g.append(arc);
  }
- for(let n=0;n<8;n++){
-  const c=document.createElementNS(ns,'circle'),theta=n*Math.PI/4;
+ for(let n=0;n<(to%3===0?16:8);n++){
+  const c=document.createElementNS(ns,'circle'),theta=n*Math.PI*(to%3===0?.125:.25);
   c.setAttribute('class','magic-dust');c.setAttribute('cx',String(b[0]+Math.cos(theta)*19));c.setAttribute('cy',String(b[1]+Math.sin(theta)*14-8));c.setAttribute('r',n%2?'2.3':'3.1');c.setAttribute('fill',n%2?'#e6a5d6':'#f1dbea');g.append(c);
  }
- svg.append(g);setTimeout(()=>g.remove(),760);
+ svg.append(g);setTimeout(()=>g.remove(),to%3===0?990:760);
 }
 commitButton.onclick=()=>attemptAdvance(destination());
 moveButton.onclick=()=>{
@@ -332,10 +355,11 @@ if(typeof drawGroup==='function'){
   const roster=byId('groupRoster');if(roster&&typeof MutationObserver==='function')new MutationObserver(queueDraw).observe(roster,{childList:true,subtree:true});
  }
 }
-showLegacy(!new URLSearchParams(location.search).has('espiral'));
+showLegacy(new URLSearchParams(location.search).get('tablero')==='clasico');
 })();`;
 
 export function addMpaSpiralBoard(html: string) {
   if (!html.includes('id="practiceBoard"') || !html.includes('function sharedPlayerLabel(') || !html.includes('</script></html>')) return html;
   return html.replace('</script></html>', () => '\n' + spiralProgram + '\n</script></html>');
 }
+

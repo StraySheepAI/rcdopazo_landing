@@ -1,6 +1,7 @@
 import { get } from '@vercel/blob';
 import { addMpaSpiralBoard } from '../spiral-board';
 import { addMpaCheckpointDice } from '../checkpoint-dice';
+import { themeAudioScript } from '../theme-audio';
 import { readCampusRole } from '@/lib/campus-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
@@ -336,6 +337,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
     let html=gameWithPractice(gameWithToken(gameForGroup(await upstream.text()))).replace(/avatars\/(olas|tufito)\.png/g,'avatars/$1.png?v=personajes-2').replace(/(<head[^>]*>)/i, '$1<base href="'+retoPath+'/jugar/">');
     html = addMpaSpiralBoard(html);
     html = addMpaCheckpointDice(html);
+    html = html.replace('</script></html>', () => '</script><script>' + themeAudioScript + '</script></html>');
     if(readCampusRole(req)==='architect'){
       const label=en?'Manage tokens and spots':'Administrar fichas y cupos';
       html=html.replace('<div class="practiceJumps">','<div class="practiceJumps"><a href="/admin-campus#registro-reto" style="display:inline-flex;align-items:center;min-height:44px;padding:.35rem .55rem;color:#e6d4bb;text-underline-offset:.22em">'+label+' ↗</a>');
