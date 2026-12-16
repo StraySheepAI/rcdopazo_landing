@@ -25,6 +25,15 @@ export const themeAudioScript = String.raw`
   master.after(button);
   let ac, bus, timer, current, step = 0, next = 0, unsupported = false;
   const voices = new Set();
+  const ownerTrack = new Audio();
+  ownerTrack.loop = true;
+  ownerTrack.preload = 'none';
+  ownerTrack.setAttribute('playsinline','');
+  let trackFailed=false, pendingTrack=false, interacted=false;
+  const originalSelected = () => theme()==='normal' && !trackFailed;
+  const playing = () => audible() && (originalSelected()
+    ? !ownerTrack.paused && ownerTrack.readyState>=2
+    : Boolean(bus && ac?.state==='running'));
   const themes = {
     normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
     xmas: { bpm: 104, bass: [48,45,41,43], chords: [[60,64,67],[57,60,64],[53,57,60],[55,59,62]], melody: [72,76,79,77, 76,72,74,76, 77,81,79,76, 74,71,74,67], wave: 'triangle' },
@@ -33,15 +42,15 @@ export const themeAudioScript = String.raw`
   const theme = () => themes[season.value] ? season.value : 'normal';
   function label() {
     const en = (document.documentElement.lang || '').startsWith('en');
-    const playing = !!bus && ac?.state === 'running' && audible();
+    const playingNow=playing();
     const masterOff = master.getAttribute('aria-pressed') === 'false';
-    button.textContent = unsupported ? (en ? 'Music unavailable' : 'Música no disponible')
+    button.textContent = unsupported && !originalSelected() ? (en ? 'Music unavailable' : 'Música no disponible')
       : masterOff ? (en ? 'Enable sound and music' : 'Activar sonido y música')
-      : playing ? (en ? 'Mute music' : 'Silenciar música')
+      : playingNow ? (en ? 'Mute music' : 'Silenciar música')
       : (en ? 'Enable music' : 'Activar música');
-    button.setAttribute('aria-pressed', String(playing));
-    button.disabled = unsupported;
-    button.dataset.playing = String(playing);
+    button.setAttribute('aria-pressed', String(playingNow));
+    button.disabled = unsupported && !originalSelected();
+    button.dataset.playing = String(playingNow);
   }
   function tone(n, at, len, volume, wave, overtone = false) {
     const oscillator = ac.createOscillator(), envelope = ac.createGain(), hz = 440 * Math.pow(2,(n-69)/12);
@@ -98,8 +107,21 @@ export const themeAudioScript = String.raw`
     setTimeout(()=>old.disconnect(),165);
   }
   const audible = () => enabled && !document.hidden && master.getAttribute('aria-pressed') !== 'false';
+  function playOriginal() {
+    if(!audible() || !originalSelected() || pendingTrack || !ownerTrack.paused) return;
+    if(!ownerTrack.getAttribute('src'))ownerTrack.src='audio/mpa-theme.mp3?v=1';
+    pendingTrack=true;
+    ownerTrack.play().catch(error=>{
+      if(error?.name==='NotSupportedError'){trackFailed=true;unlock();}
+    }).finally(()=>{pendingTrack=false;if(!audible()||!originalSelected())ownerTrack.pause();label()});
+  }
+  for(const event of ['playing','pause','canplay','waiting'])ownerTrack.addEventListener(event,label);
+  ownerTrack.addEventListener('error',()=>{trackFailed=true;ownerTrack.pause();if(audible()&&theme()==='normal')unlock();label()});
   function sync() {
-    if (!audible() || !ac || ac.state !== 'running') { stop(); label(); return; }
+    if (!audible()) {ownerTrack.pause();stop();label();return;}
+    if (originalSelected()) {stop();if(interacted)playOriginal();label();return;}
+    ownerTrack.pause();
+    if (!ac || ac.state !== 'running') { stop(); label(); return; }
     const target=theme();
     if (bus && current===target) { label(); return; }
     stop(); current=target; step=0;
@@ -111,6 +133,8 @@ export const themeAudioScript = String.raw`
   }
   function unlock() {
     if (!audible()) return;
+    interacted=true;
+    if (originalSelected()){stop();playOriginal();label();}
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!AC) { unsupported=true; label(); return; }
     try {
@@ -131,7 +155,7 @@ export const themeAudioScript = String.raw`
   }
   button.addEventListener('click', event=>{
     if (!event.isTrusted) return;
-    enabled=!(bus && ac?.state==='running' && audible());
+    enabled=!(playing() || pendingTrack && audible());
     try {localStorage.setItem(key,enabled?'on':'off');}catch(_){}
     if (enabled && master.getAttribute('aria-pressed')==='false') master.click();
     if (enabled) unlock();
@@ -140,19 +164,20 @@ export const themeAudioScript = String.raw`
   const userGesture = event => {
     if (!event.isTrusted || event.target?.closest?.('#mpa-theme-music, #sound')) return;
     if (event.type==='keydown' && (event.repeat || !['Enter',' '].includes(event.key))) return;
-    if (audible() && (!ac || ac.state!=='running')) unlock();
+    if (audible() && (originalSelected()?ownerTrack.paused:!ac||ac.state!=='running')) unlock();
   };
   // pointerup covers touch browsers; click and keyboard provide reliable fallbacks.
   for(const evt of ['pointerup','touchend','click','keydown']) {
     document.addEventListener(evt,userGesture,{capture:true,passive:true});
   }
   master.addEventListener('click', event=>{ if (event.isTrusted && audible()) unlock(); });
-  season.addEventListener('change',sync);
+  season.addEventListener('change', event=>{if((event.isTrusted||interacted)&&audible())unlock();sync()});
   new MutationObserver(sync).observe(master,{attributes:true,attributeFilter:['aria-pressed']});
   new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('visibilitychange',sync);
-  window.addEventListener('pagehide',stop);
+  window.addEventListener('pagehide',()=>{ownerTrack.pause();stop()});
   window.addEventListener('pageshow',sync);
   label();
 })();
 `;
+

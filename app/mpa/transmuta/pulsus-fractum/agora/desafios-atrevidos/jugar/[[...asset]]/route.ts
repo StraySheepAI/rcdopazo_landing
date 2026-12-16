@@ -2,6 +2,7 @@ import { get } from '@vercel/blob';
 import { addMpaSpiralBoard } from '../spiral-board';
 import { addMpaCheckpointDice } from '../checkpoint-dice';
 import { themeAudioScript } from '../theme-audio';
+import { isMpaMedia, mpaSoundtrackResponse } from '../mpa-theme-media';
 import { readCampusRole } from '@/lib/campus-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
@@ -292,11 +293,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   if (!hasRetoAccess(req.cookies.get(retoCookie)?.value)) return NextResponse.redirect(new URL(retoPath + (en ? '?lang=en' : ''), req.nextUrl), {headers:noStore});
   const key = parts.join('/') || (en ? 'en.html' : 'index.html');
   if (sheets[key]) return NextResponse.redirect(new URL(retoPath + '/material/' + sheets[key], req.nextUrl), {headers:noStore});
-  if (!assets.test(key)) return new NextResponse(null,{status:404,headers:noStore});
-  if (key.endsWith('.html')) {
+  const ownerTrack = isMpaMedia(key);
+  if (!ownerTrack && !assets.test(key)) return new NextResponse(null,{status:404,headers:noStore});
+  if (key.endsWith('.html') || ownerTrack) {
     const config=getRetoSecret();
     const id=config?readPlayerId(req.cookies.get(playerCookie)?.value,config.key):null;
     if(!id) {
+      if(ownerTrack) return new NextResponse(null,{status:403,headers:noStore});
       return NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
     }
     if(process.env.BLOB_READ_WRITE_TOKEN){
@@ -312,6 +315,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
       }
     }
   }
+  if (ownerTrack) return mpaSoundtrackResponse(req,key);
   const origin = process.env.MPA_RETO_NETLIFY_ORIGIN;
   const secret = process.env.MPA_GAME_ORIGIN_SECRET;
   if (!origin || !/^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin) || !secret) return NextResponse.redirect(new URL(retoPath + '?juego=preparando' +(en?'&lang=en':''), req.nextUrl), {headers:noStore});
@@ -347,3 +351,4 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   headers.set('Content-Type', key.endsWith('.wav')?'audio/wav':'image/png');
   return new NextResponse(upstream.body,{headers});
 }
+
