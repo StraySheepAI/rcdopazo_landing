@@ -36,9 +36,26 @@ export const themeAudioScript = String.raw`
     : Boolean(bus && ac?.state==='running'));
   const themes = {
     normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
-    xmas: { bpm: 104, bass: [48,45,41,43], chords: [[60,64,67],[57,60,64],[53,57,60],[55,59,62]], melody: [72,76,79,77, 76,72,74,76, 77,81,79,76, 74,71,74,67], wave: 'triangle' },
+    xmas: { bpm: 112, bass: [48,48,48,48,41,48,43,43,48,48,48,48,41,48,43,48], chords: [[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[55,59,62],[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[60,64,67]] },
     beach: { bpm: 112, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
   };
+  // Jingle Bells chorus (James Pierpont, 1857): original Web Audio arrangement, no sampled recording.
+  const jingleLead=[
+    [[0,76,.83],[2,76,.83],[4,76,1.65]],
+    [[0,76,.83],[2,76,.83],[4,76,1.65]],
+    [[0,76,.85],[2,79,.86],[4,72,.89],[6,74,.85]],
+    [[0,76,3.25]],
+    [[0,77,.8],[2,77,.8],[4,77,.8],[6,77,.8]],
+    [[0,77,.77],[2,76,.46],[3,76,.47],[4,76,.78],[6,76,.82]],
+    [[0,74,.85],[2,74,.85],[4,76,.85],[6,74,.85]],
+    [[0,79,2.8]],
+  ];
+  const jingleFinal=[
+    ...jingleLead.slice(0,6),
+    [[0,79,.84],[2,79,.84],[4,77,.84],[6,74,.84]],
+    [[0,72,2.65]],
+  ];
+  const jingleChorus=jingleLead.concat(jingleFinal);
   const theme = () => themes[season.value] ? season.value : 'normal';
   function label() {
     const en = (document.documentElement.lang || '').startsWith('en');
@@ -78,22 +95,26 @@ export const themeAudioScript = String.raw`
     const song=themes[current], q=60/song.bpm, sub=q/2;
     if(next<ac.currentTime)next=ac.currentTime+.045;
     while(next<ac.currentTime+.24){
-      let bar=Math.floor(step/8)%4, beat=step%8, chord=song.chords[bar], motif=song.melody;
+      let bar=Math.floor(step/8)%(current==='xmas'?jingleChorus.length:4), beat=step%8, chord=song.chords[bar], motif=song.melody;
       if(current==='normal'){
         if(beat===0){tone(song.bass[bar],next,q*3.6,.1,'sine');chord.forEach((n,i)=>tone(n,next+i*.067,q*3.75,.041,'sine'));}
         if([0,3,6].includes(beat)) tone(motif[bar*4+[0,3,6].indexOf(beat)+(step>=32&&beat===6?1:0)],next,q*1.75,.077,'sine',true);
       }else if(current==='xmas'){
-        if(beat===0||beat===4)tone(song.bass[bar]+(beat===4?7:0),next,q*.81,.085,'sine');
-        if(beat===2||beat===6)chord.forEach((n,i)=>tone(n,next+i*.022,q*.55,.041,'triangle'));
-        if(beat%2===0)tone(motif[bar*4+beat/2],next,q*.79,.063,'triangle',true);
-        if(beat===3||beat===7)tone(92,next,q*.28,.020,'sine');
+        if(beat===0||beat===4)tone(song.bass[bar]+(beat===4?7:0),next,q*.85,.065,'sine');
+        if(beat===2||beat===6)chord.forEach((n,i)=>tone(n,next+i*.028,q*.67,.025,'triangle'));
+        const note=jingleChorus[bar].find(entry=>entry[0]===beat);
+        if(note){
+          tone(note[1],next,q*note[2],.064,'triangle',true);
+          tone(note[1]+12,next+.012,q*Math.min(note[2],.53),.017,'sine');
+        }
+        if(beat===1||beat===5){tone(94,next,q*.27,.012,'triangle');tone(103,next+.019,q*.17,.0055,'sine');}
       }else{
         if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?12:0),next,q*.64,.096,'sine');
         if([1,3,5,7].includes(beat))chord.forEach((n,i)=>tone(n+12,next+i*.012,q*.33,.031,'triangle'));
         if([0,2,5,7].includes(beat))tone(motif[bar*4+[0,2,5,7].indexOf(beat)],next,q*.52,.065,'triangle',true);
         if([0,2,4,6].includes(beat))drum(next,beat===0||beat===4);
       }
-      step=(step+1)%64;next+=sub;
+      step=(step+1)%(current==='xmas'?jingleChorus.length*8:64);next+=sub;
     }
   }
   function stop() {
