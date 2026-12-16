@@ -291,7 +291,15 @@ function gameWithPractice(html: string) {
 export async function GET(req: NextRequest, { params }: { params: Promise<{ asset?: string[] }> }) {
   const parts = (await params).asset ?? [];
   const en = req.nextUrl.searchParams.get('lang') === 'en' || parts[0] === 'en.html';
-  if (!hasRetoAccess(req.cookies.get(retoCookie)?.value)) return NextResponse.redirect(new URL(retoPath + (en ? '?lang=en' : ''), req.nextUrl), {headers:noStore});
+  if (!hasRetoAccess(req.cookies.get(retoCookie)?.value)) {
+    const launch = parts.length === 0 || (parts.length === 1 && ['index.html','en.html'].includes(parts[0]));
+    const target = new URL(retoPath, req.nextUrl);
+    if (launch) {
+      target.searchParams.set('lang',en?'en':'es');
+      target.searchParams.set('destino','registro');
+    } else if(en) target.searchParams.set('lang','en');
+    return NextResponse.redirect(target,{headers:noStore});
+  }
   const key = parts.join('/') || (en ? 'en.html' : 'index.html');
   if (sheets[key]) return NextResponse.redirect(new URL(retoPath + '/material/' + sheets[key], req.nextUrl), {headers:noStore});
   const ownerTrack = isMpaMedia(key);
