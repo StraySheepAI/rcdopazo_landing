@@ -2,7 +2,7 @@ import CampusArchitectTools from "@/app/components/CampusArchitectTools";
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import Image from 'next/image';
-import { hasRetoAccess, retoCookie, retoPath } from './acceso';
+import { getRetoSecret, hasRetoAccess, playerCookie, readPlayerId, retoCookie, retoPath } from './acceso';
 import styles from './reto.module.css';
 import { RetoLanguage } from './RetoLanguage';
 
@@ -33,7 +33,10 @@ export async function generateMetadata({ searchParams }: Props) {
 }
 
 export default async function Reto({ searchParams }: Props) {
-  const opened = hasRetoAccess((await cookies()).get(retoCookie)?.value);
+  const jar = await cookies();
+  const opened = hasRetoAccess(jar.get(retoCookie)?.value);
+  const config = getRetoSecret();
+  const hasPlayer = Boolean(config && readPlayerId(jar.get(playerCookie)?.value, config.key));
   const params = await searchParams;
   const failed = params.clave === 'incorrecta';
   const en = params.lang === 'en';
@@ -64,7 +67,7 @@ export default async function Reto({ searchParams }: Props) {
             <label htmlFor="reto-clave">{en ? "Community passcode" : "Clave de la comunidad"}</label>
             <input id="reto-clave" name="clave" type="password" required maxLength={100} autoComplete="current-password" aria-invalid={failed || undefined} aria-describedby={failed ? 'reto-error' : undefined} />
             {failed && <p id="reto-error" role="alert">{en ? "That passcode doesn’t match. Check it and try again." : "Esa clave no coincide. Revisala y volvé a intentar."}</p>}
-            <button className={styles.action} type="submit">{register ? (en ? "Continue to registration →" : "Seguir al registro →") : (en ? "Join the challenge →" : "Entrar al reto →")}</button>
+            <button className={styles.action} type="submit">{(register || !hasPlayer) ? (en ? "Continue to registration →" : "Seguir al registro →") : (en ? "Join the challenge →" : "Entrar al reto →")}</button>
           </form>
         </section>
       ) : (
