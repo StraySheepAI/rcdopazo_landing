@@ -86,7 +86,7 @@ export async function GET(req:NextRequest){
     start:'Registrarme y entrar al tablero', returning:'Ya tengo una ficha', recover:'Recuperá tu avance con el código privado que guardaste en tu otro dispositivo.', code:'Código de recuperación', resume:'Recuperar y entrar',
     busy:'Conectando…', invalid:'Revisá el apodo o el código e intentá de nuevo.', failed:'No pude guardar la ficha. Revisá la conexión y probá de nuevo.',
   };
-  const roster=avatars.map(([name,asset,es,eng,accent])=>[name,game+'avatars/'+asset+'.png',en?eng:es,accent]);
+  const roster=avatars.map(([name,asset,es,eng,accent])=>[name,game+'avatars/'+asset+'.png'+(asset==='olas'||asset==='tufito'?'?v=personajes-2':''),en?eng:es,accent]);
   const picker=`<div class="picker" id="picker"><div class="stage" id="stage"><button class="arrow" id="previous" type="button" aria-label="${txt.prev}">‹</button><div class="scene"><div class="avatar"><img id="portrait" src="${roster[0][1]}" alt="" width="142" height="128" draggable="false"></div><p class="speech" id="speech" aria-live="polite">${roster[0][2]}</p></div><button class="arrow" id="next" type="button" aria-label="${txt.next}">›</button></div><div class="pickrow"><span class="identity"><strong id="character-name">${roster[0][0]}</strong><small id="character-index">1 / ${roster.length}</small></span><button id="choose" type="button" aria-describedby="character-name">${txt.select}</button></div><input id="avatar" name="avatar" type="hidden" value=""><p id="chosen-status" role="status"></p></div>`;
   const client = `
 const game=${JSON.stringify(game)}, lang=${JSON.stringify(query)}, msg=${JSON.stringify({busy:txt.busy,invalid:txt.invalid,failed:txt.failed,required:txt.required,selected:txt.selected})};

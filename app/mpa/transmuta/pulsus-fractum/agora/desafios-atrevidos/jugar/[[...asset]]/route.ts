@@ -241,7 +241,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   if (key.endsWith('.html')) {
     headers.set('Content-Type','text/html; charset=utf-8');
     headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'");
-    return new NextResponse(gameWithToken(gameForGroup(await upstream.text())).replace(/(<head[^>]*>)/i, '$1<base href="'+retoPath+'/jugar/">'), {headers});
+    return new NextResponse(gameWithToken(gameForGroup(await upstream.text())).replace(/avatars\/(olas|tufito)\.png/g,'avatars/$1.png?v=personajes-2').replace(/(<head[^>]*>)/i, '$1<base href="'+retoPath+'/jugar/">'), {headers});
   }
   headers.set('Content-Type', key.endsWith('.wav')?'audio/wav':'image/png');
   return new NextResponse(upstream.body,{headers});
