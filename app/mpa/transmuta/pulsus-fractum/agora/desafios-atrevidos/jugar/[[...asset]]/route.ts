@@ -267,7 +267,7 @@ function refreshPractice(){
   next.textContent=word('Tomate 12–15 minutos en tu cuaderno. Cuando termines, marcá este día como hecho.','Take 12–15 minutes in your notebook. When you finish, mark this day complete.');
   advance.textContent=word('Marcar día '+view+' como hecho','Mark day '+view+' complete');
  } else {
-  next.textContent=word('Seguí la consigna de esta casilla. Lo que escribas queda con vos.','Follow the prompt for this tile. What you write stays with you.');
+  next.textContent=word('Seguí la consigna de esta casilla. Los cofres suman a tu colección: no hace falta abrirlos para avanzar.','Follow the prompt for this tile. Chests are collectibles: you can advance without opening them.');
  }
 }
 const renderBeforePractice=render;
