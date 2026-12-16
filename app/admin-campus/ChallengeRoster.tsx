@@ -13,6 +13,11 @@ export default function ChallengeRoster(){
   const [note,setNote]=useState("");
   const [count,setCount]=useState("1");
   useEffect(()=>{
+    if(window.location.hash!=="#registro-reto")return;
+    const frame=requestAnimationFrame(()=>document.getElementById("registro-reto")?.scrollIntoView({block:"start"}));
+    return ()=>cancelAnimationFrame(frame);
+  },[]);
+  useEffect(()=>{
     const ctrl=new AbortController();
     fetch(endpoint+"?admin=1",{cache:"no-store",signal:ctrl.signal})
       .then(async response=>{if(!response.ok)throw new Error();return response.json() as Promise<Data>})
@@ -33,7 +38,7 @@ export default function ChallengeRoster(){
     finally{setBusy(false);}
   }
   const add=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();void mutate({kind:"add-seats",count:Number(count)});};
-  return <section aria-label="Registro del reto" className="campus-admin-toolbar" style={{display:"grid",gap:12}}>
+  return <section id="registro-reto" aria-label="Registro del reto" className="campus-admin-toolbar" style={{display:"grid",gap:12}}>
     <div><span>Magia para Atrevidos</span><b>Registro del reto · Un día del otro lado</b>
       <small>{data ? data.active+" de "+data.capacity+" cupos ocupados" : "Consultando cupos…"}</small>
       {note&&<small role="status">{note}</small>}
