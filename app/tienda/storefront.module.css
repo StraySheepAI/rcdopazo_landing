@@ -173,3 +173,36 @@
  .catalogInfo{min-height:8.3rem}
 }
 @media(prefers-reduced-motion:reduce){.heroBook{animation:none;transition:none}.bookScene:focus-visible .heroBook{transform:rotateX(10deg) rotateY(-24deg) rotateZ(-8deg)}.bookScene[aria-pressed=true]:focus-visible .heroBook{transform:rotateX(12deg) rotateY(32deg) rotateZ(-3deg)}}
+
+/* Same tokens as Rocío's homepage; pink for shopping actions, metal for ornament. */
+.store{
+  --shop-bg:var(--bg);
+  --shop-accent:var(--fuchsia);
+  --shop-line:var(--gold-dim);
+  --shop-metal-ink:var(--gold);
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--fuchsia) 16%,transparent),transparent 38%),var(--shop-bg);
+}
+.hero{
+  background:radial-gradient(ellipse at 80% 35%,color-mix(in srgb,var(--fuchsia) 37%,transparent),transparent 55%),
+    radial-gradient(ellipse at 14% 100%,color-mix(in srgb,var(--fuchsia) 17%,transparent),transparent 56%),var(--bg);
+}
+.hero::before{background-image:radial-gradient(1px 1px at 14% 21%,var(--gold),transparent),radial-gradient(1px 1px at 73% 11%,var(--fuchsia),transparent),radial-gradient(1px 1px at 39% 71%,var(--fuchsia),transparent)}
+.store .hero h1{color:var(--shop-ink)}
+.store :is(.eyebrow,.byline,.index a span){color:var(--fuchsia)}
+.eyebrow span,.status span{background:var(--gold-metallic-shine)}
+.store .primary{background:var(--fuchsia);border-color:var(--fuchsia);color:var(--bg);box-shadow:inset 0 1px 0 #ffffff48,0 5px 18px #0005}
+.store .primary:hover{background:color-mix(in srgb,var(--fuchsia) 88%,white);box-shadow:0 0 0 2px color-mix(in srgb,var(--fuchsia) 40%,transparent)}
+.store .secondary{border-color:var(--gold-dim);background:var(--bg-soft)}
+.store .textLink{color:var(--fuchsia)}
+.index a:hover,.index a:focus-visible{background:color-mix(in srgb,var(--fuchsia) 16%,var(--bg))}
+.catalogArt,.feature{
+  background:radial-gradient(ellipse at 47% 25%,color-mix(in srgb,var(--fuchsia) 30%,var(--bg-soft)),var(--bg-soft) 81%);
+}
+.feature{border-top:2px solid transparent;background:radial-gradient(ellipse at 18% 30%,color-mix(in srgb,var(--fuchsia) 29%,var(--bg-soft)),var(--bg-soft) 77%) padding-box,var(--gold-metallic-shine) border-box}
+.format{color:var(--bg);background:var(--fuchsia);border-color:var(--fuchsia)}
+.heroCopy .eyebrow,.catalogHeader .eyebrow{letter-spacing:.19em}
+.curated{background:radial-gradient(ellipse at 81% 48%,color-mix(in srgb,var(--fuchsia) 21%,transparent),transparent 70%)}
+.curatedArt{color:var(--gold)}
+.featureActions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+@media(max-width:540px){.featureActions{align-items:flex-start;flex-direction:column}}
+@media(forced-colors:active){.feature{background:Canvas}.store .primary,.format{border:1px solid ButtonText}}

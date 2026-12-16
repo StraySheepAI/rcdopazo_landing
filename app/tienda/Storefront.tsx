@@ -8,6 +8,8 @@ import { useLanguage } from "../lib/i18n/LanguageContext";
 import type { StorefrontLinks, StorefrontCatalog } from "./storefront-data";
 import styles from "./storefront.module.css";
 
+const bookPage = "https://queembolebook.magiaparaatrevidos.com/";
+
 const copy = {
   es: {
     nav: "Explorar la tienda",
@@ -15,7 +17,8 @@ const copy = {
     lead: "Tienda Rocío Dopazo",
     intro: "Libros, cartas y cursos. Encontrá mis creaciones y una selección de productos que recomiendo.",
     explore: "Ver catálogo",
-    jumpBook: "Ver el ebook",
+    jumpBook: "Conocé el e-book",
+    bookPageLabel: "Ir a la página del libro",
     catalog: "Catálogo",
     featured: "Destacados",
     viewDetails: "Ver detalles",
@@ -62,6 +65,7 @@ const copy = {
     intro: "Books, cards and courses. Find my own work and a selection of products I recommend.",
     explore: "Browse the catalog",
     jumpBook: "Explore the ebook",
+    bookPageLabel: "Visit the book’s website",
     catalog: "Catalog",
     featured: "Highlights",
     viewDetails: "View details",
@@ -141,7 +145,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
   return (
     <>
       <SiteHeader />
-      <main className={styles.store} id="top" data-store-revision="2">
+      <main className={styles.store} id="top" data-store-revision="3">
         <section className={styles.hero} aria-labelledby="store-title">
           <div className={styles.wrap}>
             <div className={styles.heroGrid}>
@@ -163,7 +167,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                   </defs>
                   <ellipse cx="270" cy="235" rx="232" ry="114" transform="rotate(-34 270 235)" stroke="url(#rd-store-orbit)" />
                   <ellipse cx="270" cy="235" rx="247" ry="145" transform="rotate(30 270 235)" stroke="url(#rd-store-orbit)" strokeDasharray="2 7" />
-                  <circle cx="412" cy="97" r="5" fill="var(--gold)"/><circle cx="113" cy="350" r="3" fill="#e895c2"/>
+                  <circle cx="412" cy="97" r="5" fill="var(--gold)"/><circle cx="113" cy="350" r="3" fill="var(--fuchsia)"/>
                   <path d="M444 262h26m-13-13v26M111 131h16m-8-8v16M379 368h20m-10-10v20" stroke="var(--gold)" strokeOpacity=".82" />
                 </svg>
                 <button type="button" className={styles.bookScene} aria-label={t.rotateBook} aria-pressed={rotated}
@@ -193,7 +197,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               <div><p className={styles.eyebrow}><span aria-hidden="true"/>{t.catalog}</p><h2 id="catalog-title">{t.featured}</h2></div>
             </div>
             <div className={styles.catalogGrid}>
-              <CatalogCard title="¡Qué Embole!" format={t.bookFormat} image="/book-cover.jpg" href="#digitales" view={t.viewDetails} status={links.ebook ? undefined : t.ebookBadge} />
+              <CatalogCard title="¡Qué Embole!" format={t.bookFormat} image="/book-cover.jpg" href={bookPage} view={t.viewDetails} status={links.ebook ? undefined : t.ebookBadge} />
               <CatalogCard title="¡Qué Embole!" format={t.printedFormat} image="/book-cover.jpg" href="#edicion-impresa" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
               <CatalogCard title={t.tarot} format={t.tarotFormat} image="/portfolio-creativo/tarot-product-deck.png" href="#tarot-evigila" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
             </div>
@@ -208,9 +212,12 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               <h2 id="feature-title" lang="es">¡Qué Embole!</h2>
               <p className={styles.byline}>Vol. I · Magia para Atrevidos</p>
               <p className={styles.bodyCopy}>{t.featureDesc}</p>
+              <div className={styles.featureActions}>
               {links.ebook
                 ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
                 : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
+                <a className={styles.secondary} href={bookPage}>{t.bookPageLabel}<span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </section>
 
