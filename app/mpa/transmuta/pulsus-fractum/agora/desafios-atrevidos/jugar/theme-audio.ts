@@ -204,7 +204,7 @@ export const themeAudioScript = String.raw`
     stop(); current=target; step=0;
     bus=ac.createGain();bus.gain.value=0;
     bus.connect(ac.destination);
-    bus.gain.setTargetAtTime(.32,ac.currentTime,.09);
+    bus.gain.setTargetAtTime(target === 'xmas' ? .23 : .32,ac.currentTime,.09);
     next=ac.currentTime+.045;
     schedule();timer=setInterval(schedule,70);label();
   }
