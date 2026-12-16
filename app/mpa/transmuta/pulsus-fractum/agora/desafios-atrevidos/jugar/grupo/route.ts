@@ -114,6 +114,14 @@ export async function GET(request:NextRequest) {
     if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
     try{return json(adminView((await registry()).value));}catch(e){return failure(e)}
   }
+  if(query.get('resumen')==='1'){
+    // Cartelera intentionally exposes an aggregate only; all player records stay behind the existing gate.
+    if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+    try {
+      const {value}=await registry();
+      return NextResponse.json({active:occupied(value)},{headers:{'Cache-Control':'public, max-age=0, s-maxage=45, stale-while-revalidate=30','X-Content-Type-Options':'nosniff'}});
+    }catch{return json({error:'storage'},503)}
+  }
   const config=gate(request);if(!config)return json({error:'access'},401);
   if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
   const id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);

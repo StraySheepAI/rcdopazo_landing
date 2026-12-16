@@ -36,8 +36,22 @@ export default function PulsusFractumPage() {
   const [agencyDomain, setAgencyDomain] = useState<string | null>(null);
   const [vigiliaNote, setVigiliaNote] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [challengeActive, setChallengeActive] = useState<number | null>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const modalOpen = place !== null;
+
+  useEffect(() => {
+    if (place !== "orientation") return;
+    const controller = new AbortController();
+    const refresh = () => fetch(RETO_HREF + "/jugar/grupo?resumen=1", { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!controller.signal.aborted && Number.isSafeInteger(data?.active) && data.active >= 0) setChallengeActive(data.active);
+      }).catch(() => {});
+    void refresh();
+    const timer = window.setInterval(refresh, 45000);
+    return () => { controller.abort(); window.clearInterval(timer); };
+  }, [place]);
 
   useEffect(() => {
     if (!modalOpen) return;
@@ -268,7 +282,7 @@ export default function PulsusFractumPage() {
                 <section className="school-agora-challenges" aria-labelledby="school-reto-heading">
                   <p>Retos del Club MPA</p><h3 id="school-reto-heading">Desafíos atrevidos</h3>
                   <Link href={RETO_HREF} className="school-agora-reto-link">
-                    <div className="school-agora-reto-copy"><strong>Dale la espalda a tu realidad</strong><span>Reto gratuito · 27 días · Con clave</span><b>Entrar al reto →</b></div>
+                    <div className="school-agora-reto-copy"><strong>Dale la espalda a tu realidad</strong><span>Reto gratuito · 27 días · Con clave</span>{challengeActive !== null && <span aria-label="Fichas activas en el reto">{challengeActive} {challengeActive === 1 ? "ficha activa" : "fichas activas"}</span>}<b>Entrar al reto →</b></div>
                     <Image className="school-agora-reto-thumb" src="/pulsus-dale-la-espalda-miniatura.webp" alt="Atrevia escribe en su cuaderno junto a los nueve días de práctica." width={480} height={680} unoptimized />
                   </Link>
                 </section>
