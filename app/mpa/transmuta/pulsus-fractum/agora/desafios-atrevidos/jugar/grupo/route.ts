@@ -1,6 +1,7 @@
 import { get, put, list } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { readCampusRole } from '@/lib/campus-auth';
 import { getRetoSecret, hasRetoAccess, retoCookie, retoPath } from '../../acceso';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,10 +11,39 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}
 const checkpoints=[3,6,9,12,15,18,21,24,27];
 const duoDays=[6,18];
 const opts={headers:{'Cache-Control':'private, no-store'}};
-type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; done:boolean; editedAt:number};
+type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
 const signature=(id:string,key:Buffer)=>createHmac('sha256',key).update('lado-jugador-v1.'+id).digest('hex');
+function recoveryCode(id:string,key:Buffer) {
+  const proof=createHmac('sha256',key).update('lado-recuperar-v1.'+id).digest().subarray(0,16);
+  return Buffer.concat([Buffer.from(id.replace(/-/g,''),'hex'),proof]).toString('base64url');
+}
+function recoverId(value:unknown,key:Buffer) {
+  if(typeof value!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(value.trim()))return null;
+  const supplied=value.trim(), raw=Buffer.from(supplied,'base64url').subarray(0,16).toString('hex');
+  const id=raw.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
+  if(!uuid.test(id))return null;
+  return timingSafeEqual(Buffer.from(supplied),Buffer.from(recoveryCode(id,key)))?id:null;
+}
+const avatars=['Atrevia','Stray','Parche','Dima','Olas','Tufito'];
+function csvField(input:unknown) {
+  const raw=String(input);
+  const value=/^\s*[=+@-]/.test(raw)?"'"+raw:raw;
+  return '"'+value.replaceAll('"','""')+'"';
+}
+async function rosterExport(request:NextRequest) {
+  if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
+  if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+  try {
+    const all=await scan<Player>('players/');
+    const rows=[['Apodo','Ficha','Casilla actual','Cofres abiertos','Cofres en equipo','Terminó','Última actividad UTC','ID de ficha']];
+    for(const p of all.sort((a,b)=>b.day-a.day||a.name.localeCompare(b.name,'es'))) {
+      rows.push([p.name,avatars[p.avatar]??'',String(p.day),String(p.opened.length),String(p.black.length),p.done?'Sí':'No',new Date(p.editedAt).toISOString(),p.id.slice(0,8)]);
+    }
+    return new Response('\uFEFF'+rows.map(row=>row.map(csvField).join(',')).join('\r\n')+'\r\n',{headers:{...opts.headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="MPA-registro-jugadores.csv"','X-Content-Type-Options':'nosniff'}});
+  }catch {return json({error:'storage'},503)}
+}
 function ownId(request:NextRequest,key:Buffer) {
   const [id,proof,...rest]=(request.cookies.get(playerCookie)?.value??'').split('.');
   if (rest.length || !uuid.test(id??'') || !/^[a-f0-9]{64}$/.test(proof??'')) return null;
@@ -43,6 +73,7 @@ function cookie(response:NextResponse,id:string,key:Buffer) {
   return response;
 }
 export async function GET(request:NextRequest) {
+  if(request.nextUrl.searchParams.get('export')==='csv')return rosterExport(request);
   const config=gate(request);if(!config)return json({error:'access'},401);
   if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
   const id=ownId(request,config.key);
@@ -74,6 +105,24 @@ export async function POST(request:NextRequest) {
   let id=ownId(request,config.key);
   try {
     const prev=id?await read<Player>(rosterPath(id)):null;
+    if(payload.kind==='community') {
+      if(!id||!prev)return json({error:'profile'},403);
+      const url=process.env.MPA_RETO_WHATSAPP_INVITE?.trim()??'';
+      if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{15,40}$/.test(url))return json({error:'not-configured'},404);
+      return json({url});
+    }
+    if(payload.kind==='recovery-code') {
+      if(!id||!prev)return json({error:'profile'},403);
+      return json({code:recoveryCode(id,config.key)});
+    }
+    if(payload.kind==='restore') {
+      const recovered=recoverId(payload.code,config.key);
+      if(!recovered)return json({error:'code'},400);
+      if(prev&&id!==recovered)return json({error:'occupied'},409);
+      const saved=await read<Player>(rosterPath(recovered));
+      if(!saved)return json({error:'code'},400);
+      return cookie(json({me:saved}),recovered,config.key);
+    }
     if(payload.kind==='player') {
       const name=typeof payload.name==='string'?payload.name.trim().replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g,'').slice(0,20):'';
       const avatar=Number(payload.avatar);
@@ -83,7 +132,10 @@ export async function POST(request:NextRequest) {
       const day=prev?Math.max(prev.day,Math.min(prev.day+1,(Number.isInteger(claim)&&claim>=0&&claim<=27)?claim:prev.day)):0;
       const opened=Array.isArray(payload.opened)?payload.opened.filter((d:unknown)=>typeof d==='number'&&checkpoints.includes(d)&&d<=day):[];
       const done=day===27&&Boolean(prev?.done||payload.done===true);
-      const out:Player={id,name,avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],done,editedAt:Date.now()};
+      const eligible=(value:unknown,allowed:number[])=>Array.isArray(value)?value.filter((n:unknown):n is number=>typeof n==='number'&&allowed.includes(n)):[];
+      const reviewed=[...new Set([...(prev?.reviewed??[]),...eligible(payload.reviewed,[0,1,2].filter(i=>i*9+3<=day))])];
+      const integrated=[...new Set([...(prev?.integrated??[]),...eligible(payload.integrated,checkpoints.filter(d=>d<=day))])];
+      const out:Player={id,name,avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now()};
       await write(rosterPath(id),out);
       return cookie(json({me:out}),id,config.key);
     }
