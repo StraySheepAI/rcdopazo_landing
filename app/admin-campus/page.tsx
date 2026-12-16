@@ -1,6 +1,7 @@
 "use client";
 
 import ChallengeRoster from "./ChallengeRoster";
+import CampusSignIn from "./CampusSignIn";
 
 import { useEffect, useState } from "react";
 import { DEFAULT_CAMPUS_EXPERIENCE, type CampusAccessMode, type CampusBlock, type CampusExperience, type CampusExperienceKind, type CampusLanguage, type CampusStage } from "@/lib/campus-content";
@@ -13,6 +14,7 @@ const blockNames = { text: "Texto", image: "Imagen", video: "Video", audio: "Aud
 export default function CampusAdmin() {
   const [role, setRole] = useState<Role | null>(null), [ready, setReady] = useState(false);
   const [password, setPassword] = useState(""), [error, setError] = useState(""), [notice, setNotice] = useState("");
+  const [loginPending, setLoginPending] = useState(false);
   const [saving, setSaving] = useState(false), [uploading, setUploading] = useState(false), [storageReady, setStorageReady] = useState(false);
   const [lang, setLang] = useState<CampusLanguage>("es"), [active, setActive] = useState(0);
   const [content, setContent] = useState<CampusExperience>(cloneDefault);
@@ -28,12 +30,24 @@ export default function CampusAdmin() {
     if (!response.ok) return;
     const data = await response.json(); setContent(data.content); setStorageReady(data.storageReady); setSelectedSlug(slug); setActive(0);
   };
-  useEffect(() => { fetch("/api/admin-campus/session").then(r => r.json()).then(async data => { setRole(data.role); if (data.role) { await Promise.all([loadExperiences(), loadDraft("principios-universales")]); } setReady(true); }); }, []);
+  useEffect(() => {
+    fetch("/api/admin-campus/session", { cache: "no-store" }).then(r=>r.json()).then(async data=>{
+      setRole(data.role ?? null);
+      if(data.role) await Promise.all([loadExperiences(),loadDraft("principios-universales")]);
+    }).catch(()=>setError("No pudimos comprobar tu sesión. Podés intentar entrar de nuevo.")).finally(()=>setReady(true));
+  }, []);
   const login = async (event: React.FormEvent) => {
-    event.preventDefault(); setError("");
-    const response = await fetch("/api/admin-campus/session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) });
-    const data = await response.json(); if (!response.ok) return setError(data.error);
-    setRole(data.role); setPassword(""); await Promise.all([loadExperiences(), loadDraft("principios-universales")]);
+    event.preventDefault();
+    if (!password || loginPending) return;
+    setError(""); setLoginPending(true);
+    try {
+      const response = await fetch("/api/admin-campus/session", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password }) });
+      const data = await response.json();
+      if (!response.ok) { setError(data.error || "No pudimos comprobar la clave."); return; }
+      setRole(data.role); setPassword("");
+      await Promise.all([loadExperiences(), loadDraft("principios-universales")]);
+    } catch { setError("No se pudo conectar. Volvé a intentar."); }
+    finally { setLoginPending(false); }
   };
   const logout = async () => { await fetch("/api/admin-campus/session", { method: "DELETE" }); setRole(null); };
   const locale = content.locales[lang], stage = locale.stages[active] || locale.stages[0];
@@ -104,8 +118,7 @@ export default function CampusAdmin() {
   const uploadMedia = (event: React.ChangeEvent<HTMLInputElement>) => uploadFile(event, url => updateStage({ mediaUrl: url }), "Archivo subido y conectado a esta etapa. Guardá o publicá para conservarlo.");
   const uploadBlockMedia = (index: number, event: React.ChangeEvent<HTMLInputElement>) => uploadFile(event, url => updateBlock(index, { url }), "Archivo subido y conectado al bloque. Guardá o publicá para conservarlo.");
 
-  if (!ready) return <main className="campus-admin-login" />;
-  if (!role) return <main className="campus-admin-login"><section><div className="campus-admin-seal">PF</div><p>Administrador del Campus</p><h1>La arquitectura se abre desde acá.</h1><span>Ingresá con tu clave de Editor o Arquitecta.</span><form onSubmit={login}><input type="password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Contraseña" autoFocus /><button>Entrar al administrador</button></form>{error && <small>{error}</small>}</section></main>;
+  if (!ready || !role) return <CampusSignIn password={password} onPassword={setPassword} onSubmit={login} checking={!ready} pending={loginPending} error={error}/>;
 
   const selectedExperience = experiences.find(item => item.slug === selectedSlug);
   return <main className="campus-admin"><header><div><span>PF</span><p><b>Administrador del Campus</b><small>{content.name || content.locales.es.eyebrow} · versión {content.version}</small></p></div><nav>{selectedExperience && <a href={selectedExperience.path} target="_blank">Ver página ↗</a>}<button onClick={logout}>Cerrar sesión</button></nav></header><div className="campus-admin-shell">
