@@ -1,4 +1,4 @@
-const spiralMarkup = "\n<style>\n#practiceBoard.spiral-active .mpa-only-classic-art{display:none!important}\n#mpaSpiral[hidden]{display:none!important}\n#mpaSpiral{width:100%;box-sizing:border-box;padding:clamp(.45rem,2.5vw,1rem);min-width:0;color:#efe7ed}\n#mpaSpiral .spiral-toolbar{display:flex;gap:.35rem .55rem;flex-wrap:wrap;align-items:center;margin:.25rem 0 .55rem}\n#mpaSpiral .spiral-toolbar button,#mpaLegacySwitch{min-height:44px;padding:.4rem .62rem;border:1px solid #8d7156;border-radius:.6rem;background:#392742;color:#ead2df;font:650 .84rem/1.2 system-ui,sans-serif;cursor:pointer}\n#mpaSpiral .spiral-toolbar button[aria-pressed=true]{background:#563550;border-color:#c19991;color:#fff1ee}\n#mpaSpiral button:focus-visible,#mpaLegacySwitch:focus-visible,#mpaSpiral svg [tabindex]:focus-visible{outline:2px solid #e7c5eb;outline-offset:3px}\n#mpaSpiral h2{margin:.1rem .2rem .35rem;font:650 clamp(1.2rem,5vw,1.8rem)/1.15 Georgia,serif;color:#ebd2df}\n#mpaSpiral p{margin:.28rem .2rem .4rem;font:.84rem/1.4 system-ui,sans-serif;color:#e8d5ec}\n#mpaSpiral .spiral-canvas{position:relative;min-width:0;border-radius:.75rem;overflow:hidden;border:1px solid #927098;background:#20162e;isolation:isolate;}\n#mpaSpiral .spiral-canvas svg{display:block;width:100%;height:auto;aspect-ratio:1.2;touch-action:pan-y;overflow:hidden;user-select:none;cursor:grab;-webkit-user-select:none}\n#mpaSpiralScenery{position:absolute;inset:0;z-index:-1;pointer-events:none}#mpaSpiralScenery svg{height:100%;width:100%;aspect-ratio:auto}#mpaSpiral .spiral-canvas>svg{z-index:1}#mpaSpiral svg:active{cursor:grabbing}\n#mpaSpiral svg [data-spiral-day]{cursor:pointer}\n#mpaSpiral svg text{pointer-events:none;font-family:system-ui,sans-serif;paint-order:stroke;stroke-width:2px;stroke:#201628;stroke-linejoin:round}\n#mpaSpiral svg .spiral-player{pointer-events:none}\n#mpaSpiral svg .spiral-tile:hover polygon.spiral-top,#mpaSpiral svg .spiral-tile:focus polygon.spiral-top{stroke:#efd5ef;stroke-width:2.4}\n#mpaSpiral .spiral-status{min-height:1.6em;margin-top:.45rem}\n#mpaSpiral .spiral-status strong{color:#efc9ea}\n#mpaLegacySwitch{margin:.15rem .85rem .65rem}\n@media(max-width:430px){#mpaSpiral .spiral-toolbar button{font-size:.79rem;padding:.35rem .49rem}#mpaSpiral svg{aspect-ratio:1.05}}\n\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]{pointer-events:all;cursor:grab;touch-action:none}\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]:active,#mpaSpiral .spiral-canvas.is-moving{cursor:grabbing}\n#mpaSpiral .spiral-move-destination polygon.spiral-top{stroke:#efd1ef;stroke-width:2.8}\n#mpaSpiral .spiral-ghost{width:46px;height:46px;position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-80%);filter:drop-shadow(0 0 8px #d3a3e3);object-fit:contain}\n#mpaSpiral .spiral-ghost[hidden],#mpaSpiralCommit[hidden]{display:none!important}\n#mpaSpiralCommit:not([hidden]){background:linear-gradient(115deg,#583552,#784668,#5f3b58);border-color:#dcafd2;color:#fff2fc}\n#mpaSpiral .spiral-move-note{color:#f1cce7;font-weight:650;min-height:1.5em;margin:.25rem .2rem}\n#mpaSpiral .spiral-milestone{transform-box:fill-box;transform-origin:center;animation:mpaSpiralPulse .93s ease-out both} @keyframes mpaSpiralPulse{0%{opacity:.98;transform:scale(.66)}100%{opacity:0;transform:scale(1.65)}}\n@media(prefers-reduced-motion:reduce){#mpaSpiral .magic-arc,#mpaSpiral .magic-dust{animation:none}}\n</style>\n<section id=\"mpaSpiral\" aria-labelledby=\"mpaSpiralHeading\">\n <h2 id=\"mpaSpiralHeading\"></h2>\n <p id=\"mpaSpiralGuide\"></p>\n <div class=\"spiral-toolbar\" aria-label=\"Cámara\">\n  <button type=\"button\" id=\"mpaSpiralFull\" aria-pressed=\"true\"></button>\n  <button type=\"button\" id=\"mpaSpiralOwn\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralLeft\"></button>\n  <button type=\"button\" id=\"mpaSpiralRight\"></button>\n  <button type=\"button\" id=\"mpaSpiralMove\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralCommit\" hidden></button>\n  <button type=\"button\" id=\"mpaSpiralHelp\"></button>\n </div>\n <div class=\"spiral-canvas\"><div id=\"mpaSpiralScenery\" aria-hidden=\"true\"></div><svg id=\"mpaSpiralSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg><img id=\"mpaSpiralGhost\" class=\"spiral-ghost\" alt=\"\" hidden></div>\n <p class=\"spiral-move-note\" id=\"mpaSpiralMoveNote\" role=\"status\"></p>\n <p class=\"spiral-status\" id=\"mpaSpiralStatus\" role=\"status\"></p>\n</section>\n<button id=\"mpaLegacySwitch\" type=\"button\" aria-expanded=\"false\"></button>";
+const spiralMarkup = "\n<style>\n#practiceBoard.spiral-active .mpa-only-classic-art{display:none!important}\n#mpaSpiral[hidden]{display:none!important}\n#mpaSpiral{width:100%;box-sizing:border-box;padding:clamp(.45rem,2.5vw,1rem);min-width:0;color:#efe7ed}\n#mpaSpiral .spiral-toolbar{display:flex;gap:.35rem .55rem;flex-wrap:wrap;align-items:center;margin:.25rem 0 .55rem}\n#mpaSpiral .spiral-toolbar button,#mpaSpiralCommit,#mpaLegacySwitch{min-height:44px;padding:.4rem .62rem;border:1px solid #8d7156;border-radius:.6rem;background:#392742;color:#ead2df;font:650 .84rem/1.2 system-ui,sans-serif;cursor:pointer}\n#mpaSpiral .spiral-toolbar button[aria-pressed=true]{background:#563550;border-color:#c19991;color:#fff1ee}\n#mpaSpiral button:focus-visible,#mpaLegacySwitch:focus-visible,#mpaSpiral svg [tabindex]:focus-visible{outline:2px solid #e7c5eb;outline-offset:3px}\n#mpaSpiral h2{margin:.1rem .2rem .35rem;font:650 clamp(1.2rem,5vw,1.8rem)/1.15 Georgia,serif;color:#ebd2df}\n#mpaSpiral p{margin:.28rem .2rem .4rem;font:.84rem/1.4 system-ui,sans-serif;color:#e8d5ec}\n#mpaSpiral .spiral-canvas{position:relative;min-width:0;border-radius:.75rem;overflow:hidden;border:1px solid #927098;background:#20162e;isolation:isolate;}\n#mpaSpiral .spiral-canvas svg{display:block;width:100%;height:auto;aspect-ratio:1.2;touch-action:pan-y;overflow:hidden;user-select:none;cursor:grab;-webkit-user-select:none}\n#mpaSpiralScenery{position:absolute;inset:0;z-index:-1;pointer-events:none}#mpaSpiralScenery svg{height:100%;width:100%;aspect-ratio:auto}#mpaSpiral .spiral-canvas>svg{z-index:1}#mpaSpiral svg:active{cursor:grabbing}\n#mpaSpiral svg [data-spiral-day]{cursor:pointer}\n#mpaSpiral svg text{pointer-events:none;font-family:system-ui,sans-serif;paint-order:stroke;stroke-width:2px;stroke:#201628;stroke-linejoin:round}\n#mpaSpiral svg .spiral-day-number{stroke:none;letter-spacing:.015em}\n#mpaSpiral svg .spiral-player{pointer-events:none}\n#mpaSpiral svg .spiral-tile:hover .spiral-top,#mpaSpiral svg .spiral-tile:focus .spiral-top{stroke:#efd5ef;stroke-width:2.4}\n#mpaSpiral .spiral-status{min-height:1.6em;margin-top:.45rem}\n#mpaSpiral .spiral-status strong{color:#efc9ea}\n#mpaLegacySwitch{margin:.15rem .85rem .65rem}\n@media(max-width:430px){#mpaSpiral .spiral-toolbar button{font-size:.79rem;padding:.35rem .49rem}#mpaSpiral svg{aspect-ratio:1.05}}\n\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]{pointer-events:all;cursor:grab;touch-action:none}\n#mpaSpiral svg .spiral-player[data-spiral-player=\"self\"]:active,#mpaSpiral .spiral-canvas.is-moving{cursor:grabbing}\n#mpaSpiral .spiral-move-destination .spiral-top{stroke:#efd1ef;stroke-width:2.8}\n#mpaSpiral .spiral-ghost{width:46px;height:46px;position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-80%);filter:drop-shadow(0 0 8px #d3a3e3);object-fit:contain}\n#mpaSpiral .spiral-ghost[hidden],#mpaSpiralCommit[hidden]{display:none!important}\n#mpaSpiralMove{min-inline-size:10rem}#mpaSpiral .spiral-actions{margin:.3rem 0}#mpaSpiralCommit:not([hidden]){background:linear-gradient(115deg,#583552,#784668,#5f3b58);border-color:#dcafd2;color:#fff2fc}\n#mpaSpiral .spiral-move-note{color:#f1cce7;font-weight:650;min-height:1.5em;margin:.25rem .2rem}\n#mpaSpiral .spiral-milestone{transform-box:fill-box;transform-origin:center;animation:mpaSpiralPulse .93s ease-out both} @keyframes mpaSpiralPulse{0%{opacity:.98;transform:scale(.66)}100%{opacity:0;transform:scale(1.65)}}\n@media(prefers-reduced-motion:reduce){#mpaSpiral .magic-arc,#mpaSpiral .magic-dust{animation:none}}\n</style>\n<section id=\"mpaSpiral\" aria-labelledby=\"mpaSpiralHeading\">\n <h2 id=\"mpaSpiralHeading\"></h2>\n <p id=\"mpaSpiralGuide\"></p>\n <div class=\"spiral-toolbar\" aria-label=\"Cámara\">\n  <button type=\"button\" id=\"mpaSpiralFull\" aria-pressed=\"true\"></button>\n  <button type=\"button\" id=\"mpaSpiralOwn\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralLeft\"></button>\n  <button type=\"button\" id=\"mpaSpiralRight\"></button>\n  <button type=\"button\" id=\"mpaSpiralMove\" aria-pressed=\"false\"></button>\n  <button type=\"button\" id=\"mpaSpiralHelp\"></button>\n </div>\n <div class=\"spiral-canvas\"><div id=\"mpaSpiralScenery\" aria-hidden=\"true\"></div><svg id=\"mpaSpiralSvg\" xmlns=\"http://www.w3.org/2000/svg\"></svg><img id=\"mpaSpiralGhost\" class=\"spiral-ghost\" alt=\"\" hidden></div>\n <div class=\"spiral-actions\"><button type=\"button\" id=\"mpaSpiralCommit\" hidden></button></div>\n <p class=\"spiral-move-note\" id=\"mpaSpiralMoveNote\" role=\"status\"></p>\n <p class=\"spiral-status\" id=\"mpaSpiralStatus\" role=\"status\"></p>\n</section>\n<button id=\"mpaLegacySwitch\" type=\"button\" aria-expanded=\"false\"></button>";
 
 const spiralProgram = String.raw`
 (function mountMpaSpiral(){
@@ -21,9 +21,9 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), width=83, scaleY=54, tilt=.91;
 const xy=[[-3.308,3.246],[-3.673,2.036],[-4.021,0.884],[-4.02,-0.315],[-3.668,-1.455],[-2.989,-2.439],[-2.04,-3.167],[-0.912,-3.56],[0.287,-3.568],[1.416,-3.182],[2.347,-2.436],[2.961,-1.407],[3.164,-0.233],[2.915,0.937],[2.239,1.917],[1.228,2.548],[0.042,2.704],[-1.09,2.332],[-1.928,1.492],[-2.265,0.353],[-1.983,-0.8],[-1.126,-1.618],[0.041,-1.789],[1.052,-1.19],[1.357,-0.062],[0.661,0.857],[-0.46699999999999997,0.778],[0,0]];
 let angle=-.26, mode='full', lastPick=null, legacy=false, gesture=null, didDrag=false, frame=0, previousMarkup='';
 const palettes={
- regular:{faces:['#7044a0','#a64278','url(#mpaSpiralMetal)'],sides:['#503273','#713053','#786646'],edges:['#976bb7','#cf77a4','#e0cdb3'],start:'#3b835f',deck:'#341c45',trail:'#ccac91'},
- christmas:{faces:['#6b4098','#a74376','url(#mpaSpiralMetal)'],sides:['#3c2d61','#672342','#796c54'],edges:['#aa8ccc','#d389b0','#eddfcb'],start:'#347e5f',deck:'#283044',trail:'#d4b4ac'},
- beach:{faces:['#6254a3','#af527c','url(#mpaSpiralMetal)'],sides:['#3f3a73','#6c2f55','#826c56'],edges:['#a996d7','#d990b2','#e6ccaa'],start:'#328572',deck:'#394864',trail:'#dec2a7'}
+ regular:{faces:['#6d4098','#9d3e70','url(#mpaSpiralMetal)'],sides:['#503273','#713053','#705b3d'],edges:['#976bb7','#cf77a4','#e0cdb3'],start:'#3b835f',deck:'#341c45',trail:'#ccac91'},
+ christmas:{faces:['#6d4098','#a13f72','url(#mpaSpiralMetal)'],sides:['#3c2d61','#672342','#6f583c'],edges:['#aa8ccc','#d389b0','#eddfcb'],start:'#347e5f',deck:'#283044',trail:'#d4b4ac'},
+ beach:{faces:['#655098','#9e406e','url(#mpaSpiralMetal)'],sides:['#3f3a73','#6c2f55','#725b40'],edges:['#a996d7','#d990b2','#e6ccaa'],start:'#328572',deck:'#394864',trail:'#dec2a7'}
 };
 let landscapeKey='';
 function themeFrom(value, custom=false){
@@ -120,6 +120,21 @@ const project=(x,y)=>{
  return [p.x,p.y];
 };
 const dot=pair=>pair.map(x=>x.toFixed(1)).join(',');
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+// A gentle elevation profile; rotate/drag keep their existing planar coordinates.
+const wave=d=>[0,3,11,21,14,7,7,8,13,25,12,4,4,13,19,12,12,24,30,13,5,8,8,16,31,15,7,19][d];
+const raised=(point,d)=>{
+ const lift=mode==='own'?(wave(d)-wave(clamp(Number(s.day)||0,0,27))*.55)*cameraScale(...xy[d])*.70:wave(d)*.57;
+ return [point[0],point[1]-lift];
+};
+function rounded(corners,t=.13){
+ let path='';
+ for(let i=0;i<corners.length;i++){
+  const c=corners[i],a=mix(c,corners[(i+3)%4],t),b=mix(c,corners[(i+1)%4],t);
+  path+=(i?'L':'M')+dot(a)+' Q'+dot(c)+' '+dot(b);
+ }
+ return path+'Z';
+}
 const formatDay=d=>d===0?tx('Largada','Start'):tx('Día ','Day ')+d;
 function players(){
  const my=remoteGroup.me;
@@ -138,21 +153,23 @@ function tile(d,centers,groups,current,colors){
  const [u,v]=xy[d],[x,y]=centers[d];
  const phase=Math.max(0,Math.min(2,Math.floor(((Math.max(1,d)-1)%9)/3)));
  const target=moveMode&&d===destination(), selected=d===lastPick, me=d===current, open=d<=current, palette=d===0?colors.start:colors.faces[phase], accent=d===0?'#85bba3':colors.edges[phase];
- const corners=[[-tilt/2,-tilt/2],[tilt/2,-tilt/2],[tilt/2,tilt/2],[-tilt/2,tilt/2]].map(([a,b])=>project(u+a,v+b));
- const upper=corners.map(dot).join(' '), bottom=corners.map(([a,b])=>dot([a,b+6])).join(' ');
+ const corners=[[-tilt/2,-tilt/2],[tilt/2,-tilt/2],[tilt/2,tilt/2],[-tilt/2,tilt/2]].map(([a,b])=>raised(project(u+a,v+b),d));
+ const upper=rounded(corners);
  const title=formatDay(d)+(d===27?tx(' · centro',' · center'):'')+(me?tx(' · tu posición',' · your position'):'');
  let html='<g class="spiral-tile'+(target?' spiral-move-destination':'')+'" data-spiral-day="'+d+'" role="button" tabindex="0" aria-label="'+attr(title+(target?tx(' · próxima casilla',' · next tile'):''))+'"><title>'+attr(title)+'</title>';
  const drop=(a,z)=>[a[0],a[1]+z], face=(a,b,z)=>[a,b,drop(b,z),drop(a,z)].map(dot).join(' ');
- const depth=mode==='own'?clamp(8+cameraScale(u,v)*4,9,17):12;
- html+='<polygon points="'+corners.map(p=>drop(p,depth+4)).map(dot).join(' ')+'" fill="#150d20" opacity=".66"/>';
- for(let i=0;i<corners.length;i++) {
+ const depth=mode==='own'?clamp(10+cameraScale(u,v)*5,12,21):15;
+ html+='<polygon points="'+corners.map(p=>drop(p,depth+5.3)).map(dot).join(' ')+'" fill="#130d1c" opacity=".76"/>';
+ const base=rounded(corners.map(q=>drop(q,depth)));
+ const side=d===0?'#25533e':colors.sides[phase];
+ html+='<path d="'+base+'" fill="'+side+'" stroke="#241629" stroke-width="1.25"/>';
+ for(let i=0;i<corners.length;i++){
   const a=corners[i],b=corners[(i+1)%corners.length];
-  html+='<polygon points="'+face(a,b,depth)+'" fill="'+(d===0?'#25533e':colors.sides[phase])+'" stroke="#241629" stroke-width=".86" stroke-linejoin="round"/>';
+  if(a[0]<=b[0])continue;
+  html+='<polygon points="'+face(mix(a,b,.12),mix(b,a,.12),depth)+'" fill="'+side+'" stroke="none"/>';
  }
- html+='<polygon class="spiral-top" points="'+upper+'" fill="'+palette+'" opacity="'+(open||d===0?.98:.87)+'" stroke="'+(me?'#f2d8c1':selected?'#ebcbe6':accent)+'" stroke-linejoin="round" stroke-width="'+(selected||me?2.2:1.25)+'"/>';
- const shine=corners.map(([a,b])=>[x+(a-x)*.89,y+(b-y)*.85]);
- html+='<path d="M'+dot(shine[3])+'L'+dot(shine[0])+'L'+dot(shine[1])+'" fill="none" stroke="#fff7f5" stroke-opacity=".29" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
- if(phase===2&&d>0)html+='<polygon points="'+upper+'" fill="url(#mpaSpiralBrush)" opacity=".23" pointer-events="none"/>';
+ html+='<path class="spiral-top" d="'+upper+'" fill="'+palette+'" stroke="'+(me?'#ffead2':selected?'#f3d6ee':accent)+'" stroke-linejoin="round" stroke-width="'+(selected||me?2.7:1.25)+'"/>';
+ if(phase===2&&d>0)html+='<path d="'+upper+'" fill="url(#mpaSpiralBrush)" opacity=".10" pointer-events="none"/>';
  if(d>0&&d%3===0){
   const p=corners.reduce((a,b)=>a[0]>b[0]?a:b), bx=x+(p[0]-x)*.57, by=y+(p[1]-y)*.55-10;
   const unlocked=Boolean(s.openedChests?.[d]);
@@ -163,7 +180,8 @@ function tile(d,centers,groups,current,colors){
    const badge=groups[d].length;
    html+='<circle cx="'+(x-18)+'" cy="'+(y+5)+'" r="7" fill="#2e2037"/><text x="'+(x-18)+'" y="'+(y+8.3)+'" text-anchor="middle" font-size="8" font-weight="750" fill="#f3deeb">'+badge+'</text>';
  }
- html+='<text x="'+(x+1)+'" y="'+(y+8.2)+'" text-anchor="middle" font-weight="800" font-size="'+(d===0?10:14)+'" fill="'+(me?'#fff5f6':open?'#f1d9c7':'#dbc4df')+'">'+(d===0?tx('SALIDA','START'):d)+'</text></g>';
+ const labelSize=d===0?11.2:mode==='own'?clamp(cameraScale(u,v)*15,13.5,23):17.6;
+ html+='<text class="spiral-day-number" x="'+(x+.7)+'" y="'+(y+labelSize*.31)+'" text-anchor="middle" font-weight="850" font-size="'+labelSize+'" fill="'+(phase===2&&d>0?'#261831':'#fff0de')+'">'+(d===0?tx('SALIDA','START'):d)+'</text></g>';
  return html;
 }
 const groupCount=g=>g&&g.length>1;
@@ -194,7 +212,7 @@ function draw(){
  const current=clamp(Number(s.day)||0,0,27);
  const list=players(), groups={};
  for(const p of list)(groups[Number(p.day)]??=[]).push(p);
- const centers=xy.map(([x,y])=>project(x,y)), isOwn=mode==='own', selectedDay=lastPick??current;
+ const centers=xy.map(([x,y],d)=>raised(project(x,y),d)), isOwn=mode==='own', selectedDay=lastPick??current;
  const x=centers.map(p=>p[0]),y=centers.map(p=>p[1]);
  let minX=Math.min(...x)-53,maxX=Math.max(...x)+53,minY=Math.min(...y)-84,maxY=Math.max(...y)+35;
  if(isOwn){const cropW=svg.clientWidth<430?276:425;minX=-cropW/2;maxX=cropW/2;minY=-116;maxY=93}
@@ -213,8 +231,8 @@ function draw(){
     path+='L'+dot(before)+'Q'+dot(centers[i])+' '+dot(after);
    }else path+='L'+dot(centers[i]);
  }
- let html='<defs><linearGradient id="mpaSpiralTrail"><stop stop-color="'+colors.trail+'"/><stop offset=".54" stop-color="#e1b3d1"/><stop offset="1" stop-color="'+colors.trail+'"/></linearGradient><linearGradient id="mpaSpiralMetal" x1="0" y1="1" x2="1" y2=".12"><stop stop-color="#9e8c74"/><stop offset=".36" stop-color="#c4b89e"/><stop offset=".51" stop-color="#e1d7bd"/><stop offset=".64" stop-color="#d1c6af"/><stop offset="1" stop-color="#a99982"/></linearGradient><pattern id="mpaSpiralBrush" width="7" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 .5H7M0 2.6H7" stroke="#5d4b3e" stroke-opacity=".53" stroke-width=".35"/><path d="M0 1.3H7" stroke="#fff7e8" stroke-opacity=".57" stroke-width=".33"/></pattern></defs><path d="'+path+'" fill="none" stroke="#211629" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="url(#mpaSpiralTrail)" opacity=".87" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>';
- const order=centers.map((p,d)=>d).filter(visible).sort((a,b)=>isOwn?perspective(...xy[b]).depth-perspective(...xy[a]).depth:centers[a][1]-centers[b][1]);
+ let html='<defs><linearGradient id="mpaSpiralTrail"><stop stop-color="'+colors.trail+'"/><stop offset=".54" stop-color="#e1b3d1"/><stop offset="1" stop-color="'+colors.trail+'"/></linearGradient><linearGradient id="mpaSpiralMetal" x1="0" y1="1" x2="1" y2=".12"><stop stop-color="#af9877"/><stop offset=".32" stop-color="#cdbb99"/><stop offset=".52" stop-color="#e7d9bf"/><stop offset=".69" stop-color="#cfbd9e"/><stop offset="1" stop-color="#a89071"/></linearGradient><pattern id="mpaSpiralBrush" width="7" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M0 .5H7M0 2.6H7" stroke="#5d4b3e" stroke-opacity=".53" stroke-width=".35"/><path d="M0 1.3H7" stroke="#fff7e8" stroke-opacity=".57" stroke-width=".33"/></pattern></defs><path d="'+path+'" fill="none" stroke="#211629" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="url(#mpaSpiralTrail)" opacity=".87" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>';
+ const order=centers.map((p,d)=>d).filter(visible).sort((a,b)=>isOwn?perspective(...xy[b]).depth-perspective(...xy[a]).depth:flat(...xy[a])[1]-flat(...xy[b])[1]);
  if(isOwn){for(const d of order)html+=tile(d,centers,groups,current,colors)+peopleAt(d,groups[d],centers);}
  else{for(const d of order)html+=tile(d,centers,groups,current,colors);for(const d of order)html+=peopleAt(d,groups[d],centers);}
  if(previousMarkup!==html){previousMarkup=html;svg.innerHTML=html;
@@ -362,4 +380,5 @@ export function addMpaSpiralBoard(html: string) {
   if (!html.includes('id="practiceBoard"') || !html.includes('function sharedPlayerLabel(') || !html.includes('</script></html>')) return html;
   return html.replace('</script></html>', () => '\n' + spiralProgram + '\n</script></html>');
 }
+
 
