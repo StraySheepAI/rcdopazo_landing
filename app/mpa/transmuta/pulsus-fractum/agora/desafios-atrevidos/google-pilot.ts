@@ -66,7 +66,7 @@ export async function verifiedGoogleKey(code:string,flow:Session,config:NonNulla
   if(parts.length!==3||parts.some(p=>!/^[A-Za-z0-9_-]+$/.test(p)))return null;
   const header=JSON.parse(Buffer.from(parts[0],'base64url').toString('utf8'));
   if(header.alg!=='RS256'||typeof header.kid!=='string')return null;
-  const jwks=await fetch('https://www.googleapis.com/oauth2/v3/certs',{next:{revalidate:1800},signal:AbortSignal.timeout(6000)});
+  const jwks=await fetch('https://www.googleapis.com/oauth2/v3/certs',{cache:'no-store',signal:AbortSignal.timeout(6000)});
   if(!jwks.ok)return null;
   const {keys}=await jwks.json();
   const jwk=Array.isArray(keys)?keys.find(j=>j.kid===header.kid&&j.kty==='RSA'&&j.use==='sig'&&j.alg==='RS256'):null;
