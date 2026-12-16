@@ -1,6 +1,6 @@
 import { get, put, list, BlobPreconditionFailedError } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
-import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
 import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
 export const runtime = 'nodejs';
@@ -8,8 +8,15 @@ export const dynamic = 'force-dynamic';
 const prefix='mpa-reto-2027/v1/';
 const checkpoints=[3,6,9,12,15,18,21,24,27];
 const duoDays=[6,18];
+const dieFaces=['custos','reconfigurador','arquitecto','stray','egosum','mpa'] as const;
+const houses=['custos','reconfigurador','arquitecto'] as const;
+type DieFace=typeof dieFaces[number];
+type DieHouse=typeof houses[number];
+type DieOutcome='tried'|'skipped';
+type DieResult={day:number;face:DieFace;status:'pending'|DieOutcome;house?:DieHouse;medal:boolean};
+type DieAction='die-roll'|'die-house'|'die-resolve';
 const opts={headers:{'Cache-Control':'private, no-store'}};
-type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
+type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
 function recoveryCode(id:string,key:Buffer) {
@@ -64,6 +71,49 @@ function requireActive(p:Player|undefined){
   if(!p)throw new RegistryError('profile',403);
   if(p.inactive)throw new RegistryError('inactive',403);
   return p;
+}
+
+async function dieAction(player:Player, action:DieAction, payload:{day?:unknown;house?:unknown;outcome?:unknown}){
+  const day=payload.day;
+  if(typeof day!=='number'||!checkpoints.includes(day))throw new RegistryError('die-checkpoint',400);
+  const house=houses.find(value=>value===payload.house);
+  const outcome:DieOutcome|null=payload.outcome==='tried'||payload.outcome==='skipped'?payload.outcome:null;
+  if(action==='die-house'&&!house)throw new RegistryError('die-choice',400);
+  if(action==='die-resolve'&&!outcome)throw new RegistryError('die-outcome',400);
+  const current=player.dice?.[day];
+  const response=(p:Player,die:DieResult)=>({die,me:showPlayer(p)});
+  // Read-only answer for repeated requests from a reloaded page or another device.
+  if(current&&(action==='die-roll'||(action==='die-house'&&current.house===house)||(action==='die-resolve'&&current.status===outcome)))return response(player,current);
+  let face:DieFace|undefined;
+  return transact(r=>{
+    const p=requireActive(r.players.find(record=>record.id===player.id));
+    const prior=p.dice?.[day];
+    let next:DieResult;
+    if(action==='die-roll'){
+      if(prior)return response(p,prior);
+      if(p.day!==day||p.done)throw new RegistryError('die-not-ready',409);
+      // Retain the random result on retries of this request after a compare-and-swap conflict.
+      face??=dieFaces[randomInt(dieFaces.length)];
+      next={day,face,status:'pending',medal:false};
+    }else{
+      if(!prior)throw new RegistryError('die-missing',409);
+      if(action==='die-house'){
+        if(prior.face!=='mpa'||!house)throw new RegistryError('die-choice',400);
+        if(prior.house===house)return response(p,prior);
+        if(prior.status!=='pending'||prior.house)throw new RegistryError('die-closed',409);
+        next={...prior,house};
+      }else{
+        if(!outcome)throw new RegistryError('die-outcome',400);
+        if(prior.status===outcome)return response(p,prior);
+        if(prior.status!=='pending')throw new RegistryError('die-closed',409);
+        if(outcome==='tried'&&prior.face==='mpa'&&!prior.house)throw new RegistryError('die-house-required',409);
+        next={...prior,status:outcome,medal:outcome==='tried'};
+      }
+    }
+    p.dice={...p.dice,[day]:next};
+    p.editedAt=Date.now();
+    return response(p,next);
+  });
 }
 
 const avatars=['Atrevia','Stray','Parche','Dima','Olas','Tufito'];
@@ -218,7 +268,7 @@ export async function POST(request:NextRequest) {
       const prior=prev?.priorIdentity;
         const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
         const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
-        const out:Player={id:playerId,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(keepPrior&&prior?{priorIdentity:prior}:{})};
+        const out:Player={id:playerId,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
 
         if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);
         if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));
@@ -238,6 +288,9 @@ export async function POST(request:NextRequest) {
     }
     if(!id)return json({error:'profile'},403);
     const player=requireActive(prev);
+    if(payload.kind==='die-roll'||payload.kind==='die-house'||payload.kind==='die-resolve'){
+      return json(await dieAction(player,payload.kind,payload));
+    }
     if(payload.kind==='community'){
       const url=process.env.MPA_RETO_WHATSAPP_INVITE?.trim()??'';
       if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{15,40}$/.test(url))return json({error:'not-configured'},404);
