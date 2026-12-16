@@ -6,6 +6,7 @@ const assets = {
   'audio/mpa-theme.mp3': ['mpa-theme-v1.enc', 'audio/mpeg'],
   'escena/orbe-dorado.webp': ['orbe-dorado-v1.enc', 'image/webp'],
   'escena/orbe-rosa.webp': ['orbe-rosa-v1.enc', 'image/webp'],
+  'escena/ajedrecista-motion.mp4': ['ajedrecista-motion-v1.enc', 'video/mp4'],
   'escena/mundo-evigila-motion.mp4': ['mundo-evigila-motion-v1.enc', 'video/mp4'],
   'escena/mundo-evigila.webp': ['mundo-evigila-v1.enc', 'image/webp'],
   'escena/medallon-stray.webp': ['medallon-stray-v1.enc', 'image/webp'],
@@ -19,7 +20,9 @@ const cache: Partial<Record<MpaMedia, Promise<Buffer>>> = {};
 async function readMpaMedia(media: MpaMedia) {
   const key = media === 'escena/mundo-evigila-motion.mp4'
     ? process.env.MPA_GAME_COSMOS_KEY_V1
-    : process.env.MPA_GAME_TRACK_KEY_V1;
+    : media === 'escena/ajedrecista-motion.mp4'
+      ? process.env.MPA_GAME_CHESS_KEY_V1
+      : process.env.MPA_GAME_TRACK_KEY_V1;
   if (!key || !/^[0-9a-f]{64}$/i.test(key)) throw new Error('MPA music not configured');
   // The source repo is public; the packaged audio is encrypted at rest.
   const source = await readFile(join(process.cwd(), 'private/mpa-reto', assets[media][0]));
