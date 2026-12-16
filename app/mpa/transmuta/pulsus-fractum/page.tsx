@@ -285,6 +285,7 @@ export default function PulsusFractumPage() {
                     <div className="school-agora-reto-copy"><strong>Dale la espalda a tu realidad</strong><span>Reto gratuito · 27 días · Con clave</span>{challengeActive !== null && <span aria-label="Fichas activas en el reto">{challengeActive} {challengeActive === 1 ? "ficha activa" : "fichas activas"}</span>}<b>Entrar al reto →</b></div>
                     <Image className="school-agora-reto-thumb" src="/pulsus-dale-la-espalda-miniatura.webp" alt="Atrevia escribe en su cuaderno junto a los nueve días de práctica." width={480} height={680} unoptimized />
                   </Link>
+                  <Link className="school-agora-reto-link" href={RETO_HREF + "/registro?lang=es"}><div className="school-agora-reto-copy"><strong>Registrarme o seguir jugando →</strong><span>Por primera vez: elegí personaje y apodo.</span></div></Link>
                 </section>
                 <section id="pulsus-board-abierto" className="pulsus-board-section" aria-labelledby="pulsus-board-abierto-titulo" tabIndex={-1} style={{ scrollMarginBlockStart: "16px" }}>
                   <h3 id="pulsus-board-abierto-titulo">Experiencias sin clave</h3>

@@ -63,7 +63,7 @@ export async function GET(req:NextRequest){
   const en=req.nextUrl.searchParams.get('lang')==='en';
   const lang=en?'en':'es', query='?lang='+lang;
   if(!hasRetoAccess(req.cookies.get(retoCookie)?.value)){
-    return NextResponse.redirect(new URL(retoPath+query,req.nextUrl),{headers:baseHeaders});
+    return NextResponse.redirect(new URL(retoPath+query+'&destino=registro',req.nextUrl),{headers:baseHeaders});
   }
   const config=getRetoSecret();
   if(config&&readPlayerId(req.cookies.get(playerCookie)?.value,config.key)){

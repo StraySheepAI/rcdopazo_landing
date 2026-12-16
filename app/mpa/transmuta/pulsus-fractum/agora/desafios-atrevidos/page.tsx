@@ -22,7 +22,7 @@ const gradosEn = [
   { name: 'Lude', days: 'Days 10–18', horizon: 'One to five years', action: 'Look further ahead. Try different versions of that scene and notice which decisions come into view.' },
   { name: 'Transmuta', days: 'Days 19–27', horizon: 'Five to ten years', action: 'Choose a direction rather than a fixed plan. Return to the present with one action you can take. On day 27, bring together what you noticed across all three stages.' },
 ];
-type Props = { searchParams: Promise<{ clave?: string; lang?: string }> };
+type Props = { searchParams: Promise<{ clave?: string; lang?: string; destino?: string }> };
 
 export async function generateMetadata({ searchParams }: Props) {
   if ((await searchParams).lang !== 'en') return metadataEs;
@@ -39,6 +39,7 @@ export default async function Reto({ searchParams }: Props) {
   const en = params.lang === 'en';
   const lang = en ? 'en' : 'es';
   const grados = en ? gradosEn : gradosEs;
+  const register = params.destino === "registro";
   return (
     <main className={styles.shell} lang={lang}>
       <nav className={styles.nav} aria-label={en ? 'Challenge navigation' : 'Navegación del reto'}>
@@ -59,10 +60,11 @@ export default async function Reto({ searchParams }: Props) {
           <p>{en ? "Use the passcode we shared with the community to watch the video, follow the practice, and download the guide." : "Usá la clave que compartimos en la comunidad para ver el video, seguir la práctica y descargar la guía."}</p>
           <form action={retoPath + '/entrar'} method="post" className={styles.form}>
             <input type="hidden" name="lang" value={lang} />
+            {register && <input type="hidden" name="destino" value="registro" />}
             <label htmlFor="reto-clave">{en ? "Community passcode" : "Clave de la comunidad"}</label>
             <input id="reto-clave" name="clave" type="password" required maxLength={100} autoComplete="current-password" aria-invalid={failed || undefined} aria-describedby={failed ? 'reto-error' : undefined} />
             {failed && <p id="reto-error" role="alert">{en ? "That passcode doesn’t match. Check it and try again." : "Esa clave no coincide. Revisala y volvé a intentar."}</p>}
-            <button className={styles.action} type="submit">{en ? "Join the challenge →" : "Entrar al reto →"}</button>
+            <button className={styles.action} type="submit">{register ? (en ? "Continue to registration →" : "Seguir al registro →") : (en ? "Join the challenge →" : "Entrar al reto →")}</button>
           </form>
         </section>
       ) : (

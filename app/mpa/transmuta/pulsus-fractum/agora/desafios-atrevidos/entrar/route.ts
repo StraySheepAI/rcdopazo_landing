@@ -6,14 +6,19 @@ export async function POST(request: NextRequest) {
   const data = await request.formData().catch(() => null);
   const code = data?.get('clave');
   const lang = data?.get('lang');
+  const register = data?.get('destino') === 'registro';
   const token = typeof code === 'string' ? issueRetoToken(code) : null;
   const query = new URLSearchParams();
   if (lang === 'en' || lang === 'es') query.set('lang', lang);
-  if (!token) query.set('clave', 'incorrecta');
+  if (!token) {
+    query.set('clave', 'incorrecta');
+    if (register) query.set('destino','registro');
+  }
+  const path = register && token ? retoPath + '/registro' : retoPath;
   const params = query.toString();
   const response = new NextResponse(null, {
     status: 303,
-    headers: { Location: retoPath + (params ? '?' + params : ''), 'Cache-Control': 'no-store' },
+    headers: { Location: path + (params ? '?' + params : ''), 'Cache-Control': 'no-store' },
   });
   if (token) response.cookies.set(retoCookie, token, {
     httpOnly: true, secure: process.env.NODE_ENV !== 'development', sameSite: 'lax', path: retoPath, maxAge,
