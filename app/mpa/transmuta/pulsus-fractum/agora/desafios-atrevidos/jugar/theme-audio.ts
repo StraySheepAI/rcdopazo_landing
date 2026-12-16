@@ -37,7 +37,7 @@ export const themeAudioScript = String.raw`
   const themes = {
     normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
     xmas: { bpm: 126, bass: [48,48,48,48,41,48,43,43,48,48,48,48,41,48,43,48], chords: [[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[55,59,62],[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[60,64,67]] },
-    beach: { bpm: 112, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
+    beach: { bpm: 108, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
   };
   // Jingle Bells chorus (James Pierpont, 1857): original Web Audio arrangement, no sampled recording.
   const jingleLead=[
@@ -99,14 +99,15 @@ export const themeAudioScript = String.raw`
     voices.add(oscillator); oscillator.start(at); oscillator.stop(at+len+.02);
     if(overtone) tone(n+19,at,len*.53,volume*.21,'sine');
   }
-  function drum(at, bass) {
-    const osc = ac.createOscillator(), amp = ac.createGain();
-    osc.type='sine'; osc.frequency.setValueAtTime(bass?150:850,at);
-    osc.frequency.exponentialRampToValueAtTime(bass?51:230,at+.09);
-    amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(bass?.12:.027, at+.008);
-    amp.gain.exponentialRampToValueAtTime(.0001,at+.145);
+  function coastPercussion(at, high, strength = 1) {
+    const osc=ac.createOscillator(), amp=ac.createGain(), pitch=high?435:218;
+    osc.type='sine';osc.frequency.setValueAtTime(pitch,at);
+    osc.frequency.exponentialRampToValueAtTime(pitch*.73,at+.069);
+    amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime((high?.086:.12)*strength,at+.004);
+    amp.gain.exponentialRampToValueAtTime(.0001,at+.13);
     osc.connect(amp);amp.connect(bus);voices.add(osc);
-    osc.onended=()=>{voices.delete(osc);osc.disconnect();amp.disconnect();};osc.start(at);osc.stop(at+.16);
+    osc.onended=()=>{voices.delete(osc);osc.disconnect();amp.disconnect()};osc.start(at);osc.stop(at+.142);
+    tone(high?92:79,at,.036,(high?.014:.009)*strength,'triangle');
   }
   let holidayNoise;
   function holidayDrum(kind, at, strength=1) {
@@ -165,10 +166,18 @@ export const themeAudioScript = String.raw`
           for(let i=0;i<trins;i++)tone([100,105,108][i],swung+i*sub*.26,q*.31,[.018,.014,.010][i],'triangle');
         }
       }else{
-        if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?12:0),next,q*.64,.096,'sine');
-        if([1,3,5,7].includes(beat))chord.forEach((n,i)=>tone(n+12,next+i*.012,q*.33,.031,'triangle'));
-        if([0,2,5,7].includes(beat))tone(motif[bar*4+[0,2,5,7].indexOf(beat)],next,q*.52,.065,'triangle',true);
-        if([0,2,4,6].includes(beat))drum(next,beat===0||beat===4);
+        // Beach: syncopated hand drums, shaker, offbeat chords and a steel-pan-like lead.
+        const upbeat=next+(beat%2?sub*.08:0), second=step>=32;
+        if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?7:0),upbeat,q*(beat===0?.93:.56),.093,'sine');
+        if([1,3,5,7].includes(beat))chord.forEach((n,i)=>tone(n+12,upbeat+i*.013,q*.28,.019,'triangle'));
+        const hits=second?[0,3,4,7]:[0,2,5,7], index=hits.indexOf(beat);
+        if(index>=0){
+          const n=motif[bar*4+index]+(second&&index===2?12:0);
+          tone(n,upbeat,q*(index===0?.84:.56),.072,'sine');
+          tone(n+12,upbeat+.005,q*.37,.033,'triangle',true);
+        }
+        if([0,3,4,6,7].includes(beat))coastPercussion(upbeat,beat!==0&&beat!==4,beat===7?.55:.84);
+        holidayDrum('hat',upbeat+.008,beat%2?.74:.40);
       }
       step=(step+1)%(current==='xmas'?xmasSteps:64);next+=sub;
     }
@@ -204,7 +213,7 @@ export const themeAudioScript = String.raw`
     stop(); current=target; step=0;
     bus=ac.createGain();bus.gain.value=0;
     bus.connect(ac.destination);
-    bus.gain.setTargetAtTime(target === 'xmas' ? .23 : .32,ac.currentTime,.09);
+    bus.gain.setTargetAtTime(target === 'xmas' ? .23 : target === 'beach' ? .25 : .32,ac.currentTime,.09);
     next=ac.currentTime+.045;
     schedule();timer=setInterval(schedule,70);label();
   }
