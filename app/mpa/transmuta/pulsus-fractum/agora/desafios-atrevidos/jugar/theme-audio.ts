@@ -15,15 +15,15 @@ export const themeAudioScript = String.raw`
     if (typeof render === 'function') render();
   }
   const key = 'mpa.theme-music.v1';
-  let enabled = false;
-  try { enabled = localStorage.getItem(key) === 'on'; } catch (_) {}
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== 'off'; } catch (_) {}
   const button = document.createElement('button');
   button.id = 'mpa-theme-music';
   button.type = 'button';
   button.className = master.className;
-  button.style.marginInlineStart = '.4rem';
+  button.style.cssText = 'margin-inline-start:.4rem;min-height:40px;padding:.46rem .8rem;border-radius:999px;border:1px solid #b79a86;background:linear-gradient(150deg,#53364f,#272134);color:#f4e7da;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer;';
   master.after(button);
-  let ac, bus, timer, current, step = 0, next = 0, activated = false;
+  let ac, bus, timer, current, step = 0, next = 0, unsupported = false;
   const voices = new Set();
   const themes = {
     normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
@@ -33,8 +33,15 @@ export const themeAudioScript = String.raw`
   const theme = () => themes[season.value] ? season.value : 'normal';
   function label() {
     const en = (document.documentElement.lang || '').startsWith('en');
-    button.textContent = (en ? 'Music: ' : 'Música: ') + (enabled ? (en ? 'on' : 'sí') : (en ? 'off' : 'no'));
-    button.setAttribute('aria-pressed', String(enabled));
+    const playing = !!bus && ac?.state === 'running' && audible();
+    const masterOff = master.getAttribute('aria-pressed') === 'false';
+    button.textContent = unsupported ? (en ? 'Music unavailable' : 'Música no disponible')
+      : masterOff ? (en ? 'Enable sound and music' : 'Activar sonido y música')
+      : playing ? (en ? 'Mute music' : 'Silenciar música')
+      : (en ? 'Enable music' : 'Activar música');
+    button.setAttribute('aria-pressed', String(playing));
+    button.disabled = unsupported;
+    button.dataset.playing = String(playing);
   }
   function tone(n, at, len, volume, wave, overtone = false) {
     const oscillator = ac.createOscillator(), envelope = ac.createGain(), hz = 440 * Math.pow(2,(n-69)/12);
@@ -92,40 +99,54 @@ export const themeAudioScript = String.raw`
   }
   const audible = () => enabled && !document.hidden && master.getAttribute('aria-pressed') !== 'false';
   function sync() {
-    label();
-    if (!audible() || !ac || ac.state !== 'running') { stop(); return; }
+    if (!audible() || !ac || ac.state !== 'running') { stop(); label(); return; }
     const target=theme();
-    if (bus && current===target) return;
+    if (bus && current===target) { label(); return; }
     stop(); current=target; step=0;
     bus=ac.createGain();bus.gain.value=0;
     bus.connect(ac.destination);
     bus.gain.setTargetAtTime(.32,ac.currentTime,.09);
     next=ac.currentTime+.045;
-    schedule();timer=setInterval(schedule,70);
+    schedule();timer=setInterval(schedule,70);label();
   }
   function unlock() {
     if (!audible()) return;
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
-    if (!AC) { button.disabled=true; return; }
+    if (!AC) { unsupported=true; label(); return; }
     try {
       if (!ac) {
         ac=new AC();
         ac.onstatechange=sync;
       }
-      activated=true;
-      if (ac.state==='running') sync();
-      else ac.resume().then(sync,()=>{});
+      if (ac.state==='running') { sync(); return; }
+      // Run in the trusted handler, not after an async load. The one-frame
+      // zero-amplitude source covers WebKit's touch unlock path.
+      if (typeof ac.createBufferSource === 'function') {
+        const kick=ac.createBufferSource();
+        kick.buffer=ac.createBuffer(1,1,ac.sampleRate || 44100);
+        kick.connect(ac.destination); kick.onended=()=>kick.disconnect(); kick.start(0);
+      }
+      ac.resume().then(sync, label);
     } catch (_) {}
   }
   button.addEventListener('click', event=>{
-    enabled=!enabled;
+    if (!event.isTrusted) return;
+    enabled=!(bus && ac?.state==='running' && audible());
     try {localStorage.setItem(key,enabled?'on':'off');}catch(_){}
-    if (event.isTrusted && enabled) unlock();
+    if (enabled && master.getAttribute('aria-pressed')==='false') master.click();
+    if (enabled) unlock();
     sync();
   });
-  document.addEventListener('click', event=>{
-    if (event.isTrusted && audible() && (!activated || ac?.state!=='running')) unlock();
-  });
+  const userGesture = event => {
+    if (!event.isTrusted || event.target?.closest?.('#mpa-theme-music, #sound')) return;
+    if (event.type==='keydown' && (event.repeat || !['Enter',' '].includes(event.key))) return;
+    if (audible() && (!ac || ac.state!=='running')) unlock();
+  };
+  // pointerup covers touch browsers; click and keyboard provide reliable fallbacks.
+  for(const evt of ['pointerup','touchend','click','keydown']) {
+    document.addEventListener(evt,userGesture,{capture:true,passive:true});
+  }
+  master.addEventListener('click', event=>{ if (event.isTrusted && audible()) unlock(); });
   season.addEventListener('change',sync);
   new MutationObserver(sync).observe(master,{attributes:true,attributeFilter:['aria-pressed']});
   new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
