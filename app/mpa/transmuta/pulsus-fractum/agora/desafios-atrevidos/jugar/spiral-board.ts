@@ -214,7 +214,7 @@ function syncMoveControl(){
  moveButton.setAttribute('aria-pressed',String(moveMode));
  moveButton.textContent=moveMode?tx('Cancelar movimiento','Cancel move'):Number(s.day)===27&&!s.done?tx('Completar día 27','Complete day 27'):tx('Mover mi ficha','Move my token');
  moveButton.disabled=Boolean(s.done||remoteGroup.inactive);
- commitButton.hidden=!moveMode;
+ commitButton.hidden=gesture?.dragging?!gesture.keepCommit:!moveMode;
  commitButton.textContent=Number(s.day)===27?tx('Completar día 27','Complete day 27'):tx('Ir a la casilla ','Move to tile ')+destination();
 }
 function setMoving(on,focusView=false){
@@ -284,7 +284,7 @@ svg.addEventListener('pointerdown',event=>{
  if(!event.isPrimary||event.button!==0||event.target.closest?.('[data-chest],[data-black]'))return;
  didDrag=false;
  const token=Boolean(event.target.closest?.('[data-spiral-player="self"]')&&!s.done&&!remoteGroup.inactive);
- gesture={id:event.pointerId,x:event.clientX,y:event.clientY,angle,rotating:false,token,dragging:false};
+ gesture={id:event.pointerId,x:event.clientX,y:event.clientY,angle,rotating:false,token,dragging:false,keepCommit:moveMode};
  if(token){
   svg.setPointerCapture(event.pointerId);
   event.preventDefault();
@@ -310,7 +310,7 @@ function endGesture(event){
   hadPointer=performance.now()+180;
   if(!done.dragging)setMoving(!moveMode,true);
   else if(dropHitsNext(event))attemptAdvance(destination());
-  else announceMove('Soltá tu ficha sobre la casilla '+destination()+' para avanzar.','Drop your token on tile '+destination()+' to move.');
+  else {syncMoveControl();announceMove('Soltá tu ficha sobre la casilla '+destination()+' para avanzar.','Drop your token on tile '+destination()+' to move.');}
  }
  if(didDrag)setTimeout(()=>{didDrag=false},80);
 }
