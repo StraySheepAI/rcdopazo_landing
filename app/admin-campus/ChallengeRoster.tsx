@@ -50,7 +50,7 @@ export default function ChallengeRoster(){
         <button disabled={busy||data.capacity>=data.maxCapacity}>Agregar cupos</button>
       </form>}
     </div>
-    {data&&<details>
+    {data&&<details open>
       <summary>Fichas ({data.players.length})</summary>
       {data.players.length===0&&<p>Todavía no hay fichas.</p>}
       {data.players.map(p=><form key={p.id+":"+p.name+":"+p.avatar} onSubmit={event=>{

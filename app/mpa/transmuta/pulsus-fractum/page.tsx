@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Miniatura } from "./Miniatura";
+import CampusArchitectTools from "@/app/components/CampusArchitectTools";
 
 const RETO_HREF = "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos";
 
@@ -259,6 +260,7 @@ export default function PulsusFractumPage() {
               {place === "orientation" && <>
                 <p>Cartelera viva · Ágora Pulsus</p><h2>Retos, prácticas y talleres</h2>
                 <span className="school-place-lead">Elegí qué querés explorar. Cada ficha indica si podés entrar, si hace falta una clave o si el aula todavía está en preparación.</span>
+                <CampusArchitectTools where="board" />
                 <div className="school-student-entry" role="group" aria-label="Accesos rápidos" style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-start", gap: "10px", paddingBlock: "12px", borderTop: 0 }}>
                   <button type="button" style={{ minHeight: 44, color: "var(--pulsus-gold-text)", fontSize: ".7rem" }} onClick={() => { const section = document.getElementById("pulsus-board-abierto"); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: "start" }); }}>Empezar sin clave ↓</button>
                   <button type="button" style={{ minHeight: 44, color: "var(--pulsus-gold-text)", fontSize: ".7rem" }} onClick={requestCampusAccess}>Ya tengo clave →</button>

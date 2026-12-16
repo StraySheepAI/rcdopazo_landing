@@ -1,3 +1,4 @@
+import CampusArchitectTools from "@/app/components/CampusArchitectTools";
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -45,6 +46,7 @@ export default async function Reto({ searchParams }: Props) {
         <span>Magia para Atrevidos</span>
         <RetoLanguage lang={lang} explicit={params.lang === 'en' || params.lang === 'es'} />
       </nav>
+      <CampusArchitectTools where="challenge" english={en} />
       <section className={styles.hero}>
         <p className={styles.kicker}>{en ? "Ágora Pulsus · Daring Challenges · Club MPA" : "Ágora Pulsus · Desafíos atrevidos · Club MPA"}</p>
         <h1>{en ? titleEn : 'Dale la espalda a tu realidad'}</h1>
