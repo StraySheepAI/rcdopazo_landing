@@ -6,6 +6,8 @@ const assets = {
   'audio/mpa-theme.mp3': ['mpa-theme-v1.enc', 'audio/mpeg'],
   'escena/orbe-dorado.webp': ['orbe-dorado-v1.enc', 'image/webp'],
   'escena/orbe-rosa.webp': ['orbe-rosa-v1.enc', 'image/webp'],
+  'escena/mundo-evigila.webp': ['mundo-evigila-v1.enc', 'image/webp'],
+  'escena/medallon-stray.webp': ['medallon-stray-v1.enc', 'image/webp'],
 } as const;
 export type MpaMedia = keyof typeof assets;
 export function isMpaMedia(value: string): value is MpaMedia {

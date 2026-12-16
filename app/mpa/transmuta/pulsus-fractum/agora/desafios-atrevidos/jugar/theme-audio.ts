@@ -109,7 +109,7 @@ export const themeAudioScript = String.raw`
   const audible = () => enabled && !document.hidden && master.getAttribute('aria-pressed') !== 'false';
   function playOriginal() {
     if(!audible() || !originalSelected() || pendingTrack || !ownerTrack.paused) return;
-    if(!ownerTrack.getAttribute('src'))ownerTrack.src='audio/mpa-theme.mp3?v=1';
+    if(!ownerTrack.getAttribute('src'))ownerTrack.src='audio/mpa-theme.mp3?v=2';
     pendingTrack=true;
     ownerTrack.play().catch(error=>{
       if(error?.name==='NotSupportedError'){trackFailed=true;unlock();}
