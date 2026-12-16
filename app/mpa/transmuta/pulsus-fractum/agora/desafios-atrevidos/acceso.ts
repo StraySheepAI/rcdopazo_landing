@@ -8,7 +8,8 @@ export function getRetoSecret() {
   try {
     const { key, pass } = JSON.parse(process.env.MPA_RETO_ACCESS ?? '');
     if (typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key) || typeof pass !== 'string' || !pass) return null;
-    return { key: Buffer.from(key, 'hex'), pass };
+    const secret=Buffer.from(key,'hex');
+    return { key:process.env.VERCEL_ENV==='preview'?createHmac('sha256',secret).update('mpa-reto-google-piloto-v1').digest():secret, pass };
   } catch { return null; }
 }
 const mac = (key: Buffer, value: string) => createHmac('sha256', key).update(value).digest('hex');

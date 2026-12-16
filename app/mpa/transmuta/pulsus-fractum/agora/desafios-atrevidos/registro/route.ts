@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getRetoSecret, hasRetoAccess, playerCookie, readPlayerId, retoCookie, retoPath } from '../acceso';
 
+import { googleConfig, googleIdentity, isGooglePreview } from '../google-pilot';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const avatars = [["Atrevia","atrevia","¿Y si abrimos la puerta que nadie se anima a tocar?","What if we open the door nobody dares to touch?","#b864a0"],["Stray","stray","De frente ya lo viste. Vení, miremos desde otro ángulo.","You have seen it head-on. Come look at it from another angle.","#b8858f"],["Parche","bola","Siempre digo «no pasa nada». ¿Y si hoy miro qué sí pasa?","I always say nothing is happening. What if I look at what actually is?","#a18ace"],["Dima","dima","Traeme una palabra. Te muestro lo que guarda adentro.","Bring me a word. I will show you what it holds inside.","#967B45"],["Olas","olas","Me acuerdo de todo. ¿Cuál de esos recuerdos te querés llevar al otro lado?","I remember everything. Which memory do you want to take to the other side?","#bb77a4"],["Tufito","tufito","Huelo que algo cambió. ¿Miramos qué pasó antes de inventarnos el resto?","I can smell a change. Shall we see what happened before we make up the rest?","#77a0cb"]];
@@ -18,6 +19,9 @@ const styles = `
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#4b2d54 0%,#25162e 55%,#15101d 100%);color:var(--ivory);font:16px/1.42 system-ui,sans-serif}
 main{max-width:37rem;margin:auto;padding:1.1rem clamp(.85rem,3vw,2rem) 2.4rem}
 nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+.google-pilot{margin:1rem 0;padding:.85rem 1rem;border:1px solid #9c678b;border-radius:.8rem;background:#322139}
+.google-pilot a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:#f9dce9;text-underline-offset:.22em}
+.google-pilot p{margin:.3rem 0}
 nav a{display:inline-flex;min-height:44px;align-items:center;color:#e2cdb0;text-underline-offset:.22em}
 header{border-bottom:1px solid #a37c9b70;margin:0 0 .85rem;padding:0 0 .82rem}
 .eyebrow{font-size:.76rem;letter-spacing:.14em;font-weight:800;color:#dbc1a1}
@@ -69,6 +73,11 @@ export async function GET(req:NextRequest){
   if(config&&readPlayerId(req.cookies.get(playerCookie)?.value,config.key)){
     return NextResponse.redirect(new URL(retoPath+'/jugar/'+query,req.nextUrl),{headers:baseHeaders});
   }
+  const trial=isGooglePreview();
+  const google=Boolean(googleConfig(req));
+  const connected=Boolean(config&&googleIdentity(req,config.key));
+  const googleError=req.nextUrl.searchParams.get('google');
+  const googleStatus=googleError==='inactive'?(en?'Your token is paused. Ask the organizer.':'Tu ficha está pausada. Consultá con la administradora.'):googleError==='error'?(en?'Google sign-in did not finish. Try again or continue without Google.':'No se completó el acceso con Google. Probá de nuevo o seguí sin Google.'):'';
   const nonce=randomBytes(18).toString('base64');
   const game= retoPath+'/jugar/';
   const txt=en?{
@@ -167,7 +176,10 @@ seatRequest.onclick=async()=>{
   finally{busy=false;seatRequest.disabled=false;}
 };
 `;
-  return new NextResponse(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${txt.page} · Magia para Atrevidos</title><style nonce="${nonce}">${styles}</style></head><body><main><nav aria-label="Magia para Atrevidos"><a href="${retoPath+query}">‹ ${txt.back}</a><a href="${retoPath}/registro?lang=${en?'es':'en'}" lang="${en?'es':'en'}">${txt.other}</a></nav><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>${txt.heading}</h1><p>${txt.lead}</p></header><form method="post" data-action="register"><fieldset><legend>${txt.choose}</legend>${picker}</fieldset><label for="alias" class="field">${txt.alias}</label><input id="alias" name="alias" type="text" required maxlength="20" autocomplete="off" placeholder="${txt.placeholder}" aria-describedby="privacy"><p id="privacy" class="hint">${txt.privacy}</p><button class="primary">${txt.start}</button></form><details><summary>${txt.returning}</summary><p>${txt.recover}</p><form method="post" data-action="restore"><label for="code" class="field">${txt.code}</label><input id="code" name="code" type="text" required maxlength="48" autocapitalize="none" autoCorrect="off" autocomplete="off" spellcheck="false"><button>${txt.resume}</button></form></details><p id="message" role="status" aria-live="polite"></p><button id="request-seat" type="button" hidden>${txt.request}</button></main><script nonce="${nonce}">${client}</script></body></html>`,{headers:{
+  return new NextResponse(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${txt.page} · Magia para Atrevidos</title><style nonce="${nonce}">${styles}</style></head><body><main><nav aria-label="Magia para Atrevidos"><a href="${retoPath+query}">‹ ${txt.back}</a><a href="${retoPath}/registro?lang=${en?'es':'en'}" lang="${en?'es':'en'}">${txt.other}</a></nav><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>${txt.heading}</h1><p>${txt.lead}</p></header>${trial?`<aside class="google-pilot" aria-label="Google"><strong>${en?'Google sign-in preview':'Prueba de ingreso con Google'}</strong>
+<p>${en?'This test does not use the live players or their progress.':'Esta prueba no usa las fichas ni el progreso del juego en vivo.'}</p>
+${googleStatus?`<p role="alert">${googleStatus}</p>`:''}
+${connected?`<p role="status">${en?'Google account confirmed. Now pick your character and nickname.':'Cuenta de Google confirmada. Ahora elegí tu personaje y apodo.'}</p>`:google?`<a href="${retoPath}/registro/google?lang=${lang}">${en?'Continue with Google →':'Continuar con Google →'}</a><p>${en?'Return with the same Google account to keep playing, or continue without Google below.':'Volvé con la misma cuenta para seguir jugando, o continuá sin Google abajo.'}</p>`:`<p>${en?'Google sign-in is not connected to this preview yet.':'Todavía falta conectar Google a esta versión de prueba.'}</p>`}</aside>`:''}<form method="post" data-action="register"><fieldset><legend>${txt.choose}</legend>${picker}</fieldset><label for="alias" class="field">${txt.alias}</label><input id="alias" name="alias" type="text" required maxlength="20" autocomplete="off" placeholder="${txt.placeholder}" aria-describedby="privacy"><p id="privacy" class="hint">${txt.privacy}</p><button class="primary">${txt.start}</button></form><details><summary>${txt.returning}</summary><p>${txt.recover}</p><form method="post" data-action="restore"><label for="code" class="field">${txt.code}</label><input id="code" name="code" type="text" required maxlength="48" autocapitalize="none" autoCorrect="off" autocomplete="off" spellcheck="false"><button>${txt.resume}</button></form></details><p id="message" role="status" aria-live="polite"></p><button id="request-seat" type="button" hidden>${txt.request}</button></main><script nonce="${nonce}">${client}</script></body></html>`,{headers:{
     ...baseHeaders,
     'Content-Type':'text/html; charset=utf-8',
     'Content-Security-Policy':`default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`,

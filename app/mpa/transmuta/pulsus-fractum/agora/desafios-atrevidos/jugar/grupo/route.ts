@@ -3,9 +3,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
 import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
+import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, pilotPrefix } from '../../google-pilot';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-const prefix='mpa-reto-2027/v1/';
+const prefix=isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/';
 const checkpoints=[3,6,9,12,15,18,21,24,27];
 const duoDays=[6,18];
 const dieFaces=['custos','reconfigurador','arquitecto','stray','egosum','mpa'] as const;
@@ -16,7 +17,7 @@ type DieOutcome='tried'|'skipped';
 type DieResult={day:number;face:DieFace;status:'pending'|DieOutcome;house?:DieHouse;medal:boolean};
 type DieAction='die-roll'|'die-house'|'die-resolve';
 const opts={headers:{'Cache-Control':'private, no-store'}};
-type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
+type Player={id:string; googleKey?:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
 function recoveryCode(id:string,key:Buffer) {
@@ -42,7 +43,7 @@ class RegistryError extends Error{
   constructor(readonly code:string,readonly status:number,readonly details:object={}){super(code)}
 }
 const failure=(e:unknown)=>e instanceof RegistryError?json({error:e.code,...e.details},e.status):json({error:'storage'},503);
-const showPlayer=(p:Player)=>{const {inactive,priorIdentity,...data}=p;void inactive;void priorIdentity;return data};
+const showPlayer=(p:Player)=>{const {inactive,priorIdentity,googleKey,...data}=p;void inactive;void priorIdentity;void googleKey;return data};
 const adminView=(r:Registry)=>({capacity:r.capacity,active:occupied(r),maxCapacity,requests:r.requests,players:r.players.map(({id,name,avatar,day,inactive,done})=>({id,name,avatar,day,inactive:Boolean(inactive),done}))});
 async function registry():Promise<Versioned>{
   const existing=await get(prefix+ledgerKey,{access:'private',useCache:false});
@@ -253,8 +254,13 @@ export async function POST(request:NextRequest) {
     if(payload.kind==='player'){
       const name=cleanName(payload.name),avatar=readAvatar(payload.avatar);
       if(!name||avatar===null)return json({error:'profile'},400);
+      const verified=id?null:googleIdentity(request,config.key);
       const playerId=id??randomUUID();
       const next=await transact(r=>{
+        if(verified){
+          const linked=r.players.find(p=>p.googleKey===verified);
+          if(linked)return showPlayer(requireActive(linked));
+        }
         const prev=r.players.find(p=>p.id===playerId);
         if(prev?.inactive)throw new RegistryError('inactive',403);
         if(!prev&&occupied(r)>=r.capacity)throw new RegistryError('capacity',409,{capacity:r.capacity});
@@ -268,13 +274,15 @@ export async function POST(request:NextRequest) {
       const prior=prev?.priorIdentity;
         const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
         const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
-        const out:Player={id:playerId,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
+        const out:Player={id:playerId,...(prev?.googleKey||verified?{googleKey:prev?.googleKey??verified??undefined}:{}),name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
 
         if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);
         if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));
         return showPlayer(out);
       });
-      return cookie(json({me:next}),playerId,config.key);
+      const response=cookie(json({me:next}),next.id,config.key);
+      if(verified)response.cookies.set(identityCookie,'',{...googleCookieOptions,maxAge:0});
+      return response;
     }
     const {value}=await registry(),prev=value.players.find(p=>p.id===id);
     if(payload.kind==='restore'){
