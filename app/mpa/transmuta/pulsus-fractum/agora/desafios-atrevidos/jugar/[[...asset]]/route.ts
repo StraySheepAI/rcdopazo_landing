@@ -222,9 +222,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   const origin = process.env.MPA_RETO_NETLIFY_ORIGIN;
   const secret = process.env.MPA_GAME_ORIGIN_SECRET;
   if (!origin || !/^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin) || !secret) return NextResponse.redirect(new URL(retoPath + '?juego=preparando' +(en?'&lang=en':''), req.nextUrl), {headers:noStore});
+  // The original art files for Olas and Tufito were named the other way around.
+  // Keep the public avatar IDs stable so saved tokens and each character's dialogue stay intact.
+  const originKey = key === 'avatars/olas.png' ? 'avatars/tufito.png'
+    : key === 'avatars/tufito.png' ? 'avatars/olas.png'
+    : key;
   let upstream: Response;
   try {
-    upstream = await fetch(origin + '/' + key, {
+    upstream = await fetch(origin + '/' + originKey, {
       headers: { 'x-mpa-game-origin':secret },
       redirect:'error', cache:'no-store', signal: AbortSignal.timeout(12000),
     });
