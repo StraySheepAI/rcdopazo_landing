@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState, type PointerEvent } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
@@ -11,9 +12,19 @@ const copy = {
   es: {
     nav: "Explorar la tienda",
     eyebrow: "Tienda · Rocío Dopazo",
-    lead: "Obras propias y hallazgos elegidos por mí.",
-    intro: "Libros, objetos y experiencias que invitan a mirar distinto. Algunos los hice yo; otros los encontré y quiero contarte por qué los recomiendo.",
-    explore: "Explorar la tienda",
+    lead: "Tienda Rocío Dopazo",
+    intro: "Libros, cartas y cursos. Encontrá mis creaciones y una selección de productos que recomiendo.",
+    explore: "Ver catálogo",
+    jumpBook: "Ver el ebook",
+    catalog: "Catálogo",
+    featured: "Destacados",
+    viewDetails: "Ver detalles",
+    rotateBook: "Girar el libro",
+    bookFormat: "Ebook",
+    printedFormat: "Libro impreso",
+    tarotFormat: "Mazo físico",
+    ebookBadge: "Compra aún no habilitada",
+    physicalBadge: "Venta online aún no habilitada",
     digital: "Digitales",
     physical: "Ediciones físicas",
     curated: "Recomendados",
@@ -47,9 +58,19 @@ const copy = {
   en: {
     nav: "Browse the shop",
     eyebrow: "Shop · Rocío Dopazo",
-    lead: "Works I’ve made and finds I’ve chosen.",
-    intro: "Books, objects and experiences that invite a different way of looking. Some I made myself; others I discovered and want to tell you why I recommend them.",
-    explore: "Explore the shop",
+    lead: "Rocío Dopazo Shop",
+    intro: "Books, cards and courses. Find my own work and a selection of products I recommend.",
+    explore: "Browse the catalog",
+    jumpBook: "Explore the ebook",
+    catalog: "Catalog",
+    featured: "Highlights",
+    viewDetails: "View details",
+    rotateBook: "Rotate the book",
+    bookFormat: "Ebook",
+    printedFormat: "Print book",
+    tarotFormat: "Physical deck",
+    ebookBadge: "Checkout not open yet",
+    physicalBadge: "Online orders not open yet",
     digital: "Digital",
     physical: "Physical editions",
     curated: "Recommendations",
@@ -82,14 +103,45 @@ const copy = {
   },
 };
 
+function setBookTilt(event: PointerEvent<HTMLButtonElement>) {
+  if (event.pointerType === "touch" || !window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - left) / width - .5;
+  const y = (event.clientY - top) / height - .5;
+  event.currentTarget.style.setProperty("--book-rx", (-y * 16) + "deg");
+  event.currentTarget.style.setProperty("--book-ry", (x * 32) + "deg");
+}
+
+function clearBookTilt(event: { currentTarget: HTMLButtonElement }) {
+  event.currentTarget.style.removeProperty("--book-rx");
+  event.currentTarget.style.removeProperty("--book-ry");
+}
+
+function CatalogCard({ title, format, image, href, view, status }: { title: string; format: string; image: string; href: string; view: string; status?: string }) {
+  return (
+    <article className={styles.catalogCard}>
+      <div className={styles.catalogArt}>
+        <span className={styles.format}>{format}</span>
+        <Image src={image} fill sizes="(max-width: 510px) 120px, (max-width: 740px) 36vw, 240px" alt="" />
+      </div>
+      <div className={styles.catalogInfo}>
+        <h3>{title}</h3>
+        {status && <p className={styles.catalogStatus}>{status}</p>}
+        <a className={styles.secondary} href={href} aria-label={view+": "+title+" · "+format}>{view}<span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  );
+}
+
 export default function Storefront({ links, catalog }: { links: StorefrontLinks; catalog: StorefrontCatalog }) {
   const { locale } = useLanguage();
   const t = copy[locale];
+  const [rotated, setRotated] = useState(false);
 
   return (
     <>
       <SiteHeader />
-      <main className={styles.store} id="top">
+      <main className={styles.store} id="top" data-store-revision="2">
         <section className={styles.hero} aria-labelledby="store-title">
           <div className={styles.wrap}>
             <div className={styles.heroGrid}>
@@ -97,24 +149,34 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                 <p className={styles.eyebrow}><span aria-hidden="true" />{t.eyebrow}</p>
                 <h1 id="store-title">{t.lead}</h1>
                 <p className={styles.intro}>{t.intro}</p>
-                <a className={styles.primary} href="#digitales">{t.explore}<span aria-hidden="true">↓</span></a>
+                <div className={styles.heroActions}>
+                  <a className={styles.primary} href="#catalogo">{t.explore}<span aria-hidden="true">↓</span></a>
+                  <a className={styles.textLink} href="#digitales">{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
+                </div>
               </div>
-              <div className={styles.art} aria-hidden="true">
-                <svg className={styles.orbits} viewBox="0 0 540 470" fill="none">
+              <div className={styles.art}>
+                <svg className={styles.orbits} viewBox="0 0 540 470" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="rd-store-orbit" x1="50" y1="15" x2="490" y2="460" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#8c6b4b" stopOpacity=".25"/><stop offset=".48" stopColor="#d7b18a"/><stop offset="1" stopColor="#b36c9b" stopOpacity=".28"/>
+                      <stop stopColor="var(--gold)" stopOpacity=".25"/><stop offset=".48" stopColor="var(--gold)"/><stop offset="1" stopColor="var(--fuchsia)" stopOpacity=".28"/>
                     </linearGradient>
                   </defs>
                   <ellipse cx="270" cy="235" rx="232" ry="114" transform="rotate(-34 270 235)" stroke="url(#rd-store-orbit)" />
                   <ellipse cx="270" cy="235" rx="247" ry="145" transform="rotate(30 270 235)" stroke="url(#rd-store-orbit)" strokeDasharray="2 7" />
-                  <circle cx="412" cy="97" r="5" fill="#d4b08c"/><circle cx="113" cy="350" r="3" fill="#e895c2"/>
-                  <path d="M444 262h26m-13-13v26M111 131h16m-8-8v16M379 368h20m-10-10v20" stroke="#deb98d" strokeOpacity=".82" />
+                  <circle cx="412" cy="97" r="5" fill="var(--gold)"/><circle cx="113" cy="350" r="3" fill="#e895c2"/>
+                  <path d="M444 262h26m-13-13v26M111 131h16m-8-8v16M379 368h20m-10-10v20" stroke="var(--gold)" strokeOpacity=".82" />
                 </svg>
-                <div className={styles.heroBook}>
-                  <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 43vw, 215px" alt="" priority />
-                </div>
-                <span className={styles.plate}>R. D. <b>✦</b> 01</span>
+                <button type="button" className={styles.bookScene} aria-label={t.rotateBook} aria-pressed={rotated}
+                  onClick={() => setRotated((value) => !value)} onPointerMove={setBookTilt} onPointerLeave={clearBookTilt} onBlur={clearBookTilt}>
+                  <span className={styles.heroBook} aria-hidden="true">
+                    <span className={styles.bookPages} />
+                    <span className={styles.bookSpine} />
+                    <span className={styles.bookFace}>
+                      <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 43vw, 215px" alt="" priority />
+                    </span>
+                  </span>
+                  <span className={styles.rotateHint}><span aria-hidden="true">↻</span> {t.rotateBook}</span>
+                </button>
               </div>
             </div>
             <nav className={styles.index} aria-label={t.nav}>
@@ -126,6 +188,17 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
         </section>
 
         <div className={styles.wrap}>
+          <section className={styles.catalog} id="catalogo" aria-labelledby="catalog-title">
+            <div className={styles.catalogHeader}>
+              <div><p className={styles.eyebrow}><span aria-hidden="true"/>{t.catalog}</p><h2 id="catalog-title">{t.featured}</h2></div>
+            </div>
+            <div className={styles.catalogGrid}>
+              <CatalogCard title="¡Qué Embole!" format={t.bookFormat} image="/book-cover.jpg" href="#digitales" view={t.viewDetails} status={links.ebook ? undefined : t.ebookBadge} />
+              <CatalogCard title="¡Qué Embole!" format={t.printedFormat} image="/book-cover.jpg" href="#edicion-impresa" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
+              <CatalogCard title={t.tarot} format={t.tarotFormat} image="/portfolio-creativo/tarot-product-deck.png" href="#tarot-evigila" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
+            </div>
+          </section>
+
           <section className={styles.feature} id="digitales" aria-labelledby="feature-title">
             <div className={styles.bookImage}>
               <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 54vw, 235px" alt={t.bookLabel} />
@@ -162,13 +235,13 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
             <h2 id="physical-title">{t.physical}</h2>
             <p className={styles.bodyCopy}>{t.physicalLead}</p>
             <div className={styles.physicalGrid}>
-              <article className={styles.product}>
+              <article className={styles.product} id="edicion-impresa">
                 <div className={styles.productImage}>
                   <Image src="/book-cover.jpg" fill sizes="136px" alt="" />
                 </div>
                 <div><p className={styles.byline}>{t.paperback}</p><h3 lang="es">¡Qué Embole!</h3><p>{t.paperbackDetail}</p></div>
               </article>
-              <article className={styles.product}>
+              <article className={styles.product} id="tarot-evigila">
                 <div className={styles.productImage}>
                   <Image src="/portfolio-creativo/tarot-product-deck.png" fill sizes="160px" alt="" />
                 </div>
