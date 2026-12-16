@@ -1,3 +1,4 @@
+import { get } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
 import { hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
 export const runtime = 'nodejs';
@@ -197,11 +198,14 @@ function gameForGroup(html: string) {
     .replace(start, partyBoard + '\n' + start)
     .replace(tower, "  drawn+=partyMarkers(f,d=>positions[d-off]?iso(positions[d-off][0]+.43,positions[d-off][1]+.43,0):null,true);")
     .replace(board, "out+=partyMarkers(level,d=>route[d-offset],false);")
-    .replace(status, ` state.textContent=remoteGroup.issue?word('Sin conexión con el grupo. Tu ficha se guarda en este navegador y vuelve a intentar conectar.','Group connection unavailable. Your token stays in this browser while we retry.'):!s.name?word('Elegí tu ficha y apodo para unirte al grupo.','Choose your token and nickname to join.'):!remoteGroup.me?word('Conectando tu ficha al tablero compartido…','Connecting your token to the shared board…'):word('Tablero compartido · ','Shared board · ')+(remoteGroup.others.length+1)+word(' jugadores',' players');`)
+    .replace(status, ` state.textContent=remoteGroup.inactive?word('Tu ficha está pausada. Pedile a la administradora que la reactive.','Your token is paused. Ask the organizer to reactivate it.'):remoteGroup.issue?word('Sin conexión con el grupo. Tu ficha se guarda en este navegador y vuelve a intentar conectar.','Group connection unavailable. Your token stays in this browser while we retry.'):!s.name?word('Elegí tu ficha y apodo para unirte al grupo.','Choose your token and nickname to join.'):!remoteGroup.me?word('Conectando tu ficha al tablero compartido…','Connecting your token to the shared board…'):word('Tablero compartido · ','Shared board · ')+(remoteGroup.others.length+1)+word(' jugadores',' players');`)
     .replace(roster, "for(const p of [...(remoteGroup.me?[remoteGroup.me]:[]),...remoteGroup.others].sort((a,b)=>(a.id===remoteGroup.me?.id?-1:b.id===remoteGroup.me?.id?1:a.day-b.day||a.name.localeCompare(b.name)))){const li=document.createElement")
     .replace("b.textContent=p.name+' · '+(p.day?", "b.textContent=sharedPlayerLabel(p)+(p.id===remoteGroup.me?.id?word(' (vos)',' (you)'):'')+' · '+(p.day?")
     .replace('option.textContent=o.name;','option.textContent=sharedPlayerLabel(o);')
     .replace("word('Ayudar a ','Help ')+p.name", "word('Ayudar a ','Help ')+sharedPlayerLabel({id:p.peer,name:p.name})")
+    .replace("Object.assign(remoteGroup,r,{ready:true,issue:false});", "Object.assign(remoteGroup,r,{ready:true,issue:false,inactive:false});if($('advance').dataset.rosterPaused){$('advance').disabled=false;delete $('advance').dataset.rosterPaused;}")
+    .replace("}catch{remoteGroup.issue=true;drawGroup();}}","}catch(error){if(String(error).includes('group 403')){remoteGroup.inactive=true;$('advance').disabled=true;$('advance').dataset.rosterPaused='1';}remoteGroup.issue=true;drawGroup();}}")
+    .replace("function advanceGame(skip=false){","function advanceGame(skip=false){if(remoteGroup.inactive)return;")
     .replace(timer, "setInterval(()=>void pollSharedGroup(),5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void pollSharedGroup(true)});")
     .replace('</head>', '<style>#groupRoster{max-height:15rem;overflow:auto;overscroll-behavior:contain}#groupRoster button{text-align:left}#groupState{line-height:1.35}</style></head>');
 }
@@ -287,8 +291,21 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   if (!assets.test(key)) return new NextResponse(null,{status:404,headers:noStore});
   if (key.endsWith('.html')) {
     const config=getRetoSecret();
-    if(!config||!readPlayerId(req.cookies.get(playerCookie)?.value,config.key)) {
+    const id=config?readPlayerId(req.cookies.get(playerCookie)?.value,config.key):null;
+    if(!id) {
       return NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
+    }
+    if(process.env.BLOB_READ_WRITE_TOKEN){
+      try {
+        const roster=await get('mpa-reto-2027/v1/registry.json',{access:'private',useCache:false});
+        if(roster?.statusCode===200&&roster.stream){
+          const data=await new Response(roster.stream).json() as {players:Array<{id:string;inactive?:boolean}>};
+          const player=data.players.find(p=>p.id===id);
+          if(!player||player.inactive) return new NextResponse(en?'This token is on pause. Ask the organizer to reactivate it.':'Esta ficha está pausada. Pedile a la administradora que la reactive.',{status:403,headers:noStore});
+        }
+      } catch {
+        return new NextResponse(en?'Could not check your token. Please try again.':'No se pudo verificar tu ficha. Probá de nuevo.',{status:503,headers:noStore});
+      }
     }
   }
   const origin = process.env.MPA_RETO_NETLIFY_ORIGIN;

@@ -1,4 +1,4 @@
-import { get, put, list } from '@vercel/blob';
+import { get, put, list, BlobPreconditionFailedError } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
@@ -9,7 +9,7 @@ const prefix='mpa-reto-2027/v1/';
 const checkpoints=[3,6,9,12,15,18,21,24,27];
 const duoDays=[6,18];
 const opts={headers:{'Cache-Control':'private, no-store'}};
-type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number};
+type Player={id:string; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
 function recoveryCode(id:string,key:Buffer) {
@@ -23,6 +23,49 @@ function recoverId(value:unknown,key:Buffer) {
   if(!uuid.test(id))return null;
   return timingSafeEqual(Buffer.from(supplied),Buffer.from(recoveryCode(id,key)))?id:null;
 }
+const ledgerKey='registry.json', initialCapacity=11, maxCapacity=100;
+type SeatRequest={id:string;name:string;requestedAt:number};
+type Registry={capacity:number;players:Player[];requests:SeatRequest[]};
+type Versioned={value:Registry;etag:string|null};
+const cleanName=(v:unknown)=>typeof v==='string'?v.replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g,'').trim().slice(0,20):'';
+const readAvatar=(v:unknown)=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=5?v:null;
+const occupied=(r:Registry)=>r.players.filter(p=>!p.inactive).length;
+const folded=(v:string)=>v.toLocaleLowerCase('es');
+class RegistryError extends Error{
+  constructor(readonly code:string,readonly status:number,readonly details:object={}){super(code)}
+}
+const failure=(e:unknown)=>e instanceof RegistryError?json({error:e.code,...e.details},e.status):json({error:'storage'},503);
+const showPlayer=(p:Player)=>{const {inactive,priorIdentity,...data}=p;void inactive;void priorIdentity;return data};
+const adminView=(r:Registry)=>({capacity:r.capacity,active:occupied(r),maxCapacity,requests:r.requests,players:r.players.map(({id,name,avatar,day,inactive,done})=>({id,name,avatar,day,inactive:Boolean(inactive),done}))});
+async function registry():Promise<Versioned>{
+  const existing=await get(prefix+ledgerKey,{access:'private',useCache:false});
+  if(existing?.statusCode===200&&existing.stream){
+    if(!existing.blob.etag)throw new Error('Missing registry version');
+    return {value:await new Response(existing.stream).json() as Registry,etag:existing.blob.etag};
+  }
+  // Copy the original saves only when first creating the ledger.
+  return {value:{capacity:initialCapacity,players:await scan<Player>('players/',1000),requests:[]},etag:null};
+}
+async function transact<T>(change:(r:Registry)=>T):Promise<T>{
+  for(let attempt=0;attempt<22;attempt++){
+    const {value,etag}=await registry(), output=change(value);
+    try{
+      await put(prefix+ledgerKey,JSON.stringify(value),{access:'private',addRandomSuffix:false,allowOverwrite:etag!==null,contentType:'application/json',cacheControlMaxAge:60,...(etag?{ifMatch:etag}:{})});
+      return output;
+    }catch(e){
+      // Concurrent initialization may throw a generic pathname conflict.
+      if(!(e instanceof BlobPreconditionFailedError)&&(etag!==null||!(await registry()).etag))throw e;
+      await new Promise(resolve=>setTimeout(resolve,8+Math.random()*25+attempt*3));
+    }
+  }
+  throw new RegistryError('busy',503);
+}
+function requireActive(p:Player|undefined){
+  if(!p)throw new RegistryError('profile',403);
+  if(p.inactive)throw new RegistryError('inactive',403);
+  return p;
+}
+
 const avatars=['Atrevia','Stray','Parche','Dima','Olas','Tufito'];
 function csvField(input:unknown) {
   const raw=String(input);
@@ -33,10 +76,10 @@ async function rosterExport(request:NextRequest) {
   if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
   if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
   try {
-    const all=await scan<Player>('players/');
-    const rows=[['Apodo','Ficha','Casilla actual','Cofres abiertos','Cofres en equipo','Terminó','Última actividad UTC','ID de ficha']];
+    const {value:{players:all}}=await registry();
+    const rows=[['Apodo','Ficha','Casilla actual','Cofres abiertos','Cofres en equipo','Terminó','Última actividad UTC','ID de ficha','Estado']];
     for(const p of all.sort((a,b)=>b.day-a.day||a.name.localeCompare(b.name,'es'))) {
-      rows.push([p.name,avatars[p.avatar]??'',String(p.day),String(p.opened.length),String(p.black.length),p.done?'Sí':'No',new Date(p.editedAt).toISOString(),p.id.slice(0,8)]);
+      rows.push([p.name,avatars[p.avatar]??'',String(p.day),String(p.opened.length),String(p.black.length),p.done?'Sí':'No',new Date(p.editedAt).toISOString(),p.id.slice(0,8),p.inactive?'Pausada':'Activa']);
     }
     return new Response('\uFEFF'+rows.map(row=>row.map(csvField).join(',')).join('\r\n')+'\r\n',{headers:{...opts.headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="MPA-registro-jugadores.csv"','X-Content-Type-Options':'nosniff'}});
   }catch {return json({error:'storage'},503)}
@@ -53,7 +96,6 @@ async function scan<T>(path:string,max=100) {
   const result = await Promise.all(blobs.map(b=>read<T>(b.pathname.slice(prefix.length))));
   return result.filter(b=>b!==null) as T[];
 }
-const rosterPath=(id:string)=>'players/'+id+'.json';
 const recordPath=(to:string,day:number,from:string)=>'in/'+to+'/'+day+'-'+from+'.json';
 const outboundPath=(from:string,day:number,to:string)=>'out/'+from+'/'+day+'-'+to+'.json';
 function gate(request:NextRequest) {
@@ -65,14 +107,22 @@ function cookie(response:NextResponse,id:string,key:Buffer) {
   return response;
 }
 export async function GET(request:NextRequest) {
-  if(request.nextUrl.searchParams.get('export')==='csv')return rosterExport(request);
+  const query=request.nextUrl.searchParams;
+  if(query.get('export')==='csv')return rosterExport(request);
+  if(query.get('admin')==='1'){
+    if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
+    if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+    try{return json(adminView((await registry()).value));}catch(e){return failure(e)}
+  }
   const config=gate(request);if(!config)return json({error:'access'},401);
   if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
   const id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
   if(!id)return json({me:null,others:[],pairs:[]});
   try{
-    const [me,all,incoming,outgoing]=await Promise.all([read<Player>(rosterPath(id)),scan<Player>('players/'),scan<Pair>('in/'+id+'/'),scan<Pair>('out/'+id+'/')]);
-    const others=all.filter(p=>p.id!==id).map(({id,name,avatar,day})=>({id,name,avatar,day}));
+    const [{value},incoming,outgoing]=await Promise.all([registry(),scan<Pair>('in/'+id+'/'),scan<Pair>('out/'+id+'/')]);
+    const me=value.players.find(p=>p.id===id);
+    if(me?.inactive)return json({error:'inactive'},403);
+    const others=value.players.filter(p=>!p.inactive&&p.id!==id).map(({id,name,avatar,day})=>({id,name,avatar,day}));
     const combine=new Map<string,{day:number;name:string;peer:string;mine:boolean;theirs:boolean}>();
     for(const row of [...incoming,...outgoing]){
       if(!row||!duoDays.includes(row.day)||(row.to!==id&&row.from!==id))continue;
@@ -83,43 +133,73 @@ export async function GET(request:NextRequest) {
       current.theirs ||= row.to===id;
       combine.set(k,current);
     }
-    return json({me,others,pairs:[...combine.values()]});
+    return json({me:me?showPlayer(me):null,others,pairs:[...combine.values()]});
   }catch{return json({error:'storage'},503)}
 }
 export async function POST(request:NextRequest) {
-  const config=gate(request);if(!config)return json({error:'access'},401);
+  const isAdmin=request.nextUrl.searchParams.get('admin')==='1';
+  if(isAdmin&&readCampusRole(request)!=='architect')return json({error:'admin'},403);
+  const config=isAdmin?null:gate(request);
+  if(!isAdmin&&!config)return json({error:'access'},401);
   if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
   const origin=request.headers.get('origin');
   if(origin&&origin!==request.nextUrl.origin&&origin!=='https://www.rociodopazo.com'&&origin!=='https://rociodopazo.com')return json({error:'origin'},403);
   if(Number(request.headers.get('content-length')??0)>4096)return json({error:'size'},413);
   let payload;try{const raw=await request.text(); if(raw.length>4096)return json({error:'size'},413);payload=JSON.parse(raw)}catch{return json({error:'json'},400)}
   if(!payload||typeof payload!=='object')return json({error:'json'},400);
-  let id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
-  try {
-    const prev=id?await read<Player>(rosterPath(id)):null;
-    if(payload.kind==='community') {
-      if(!id||!prev)return json({error:'profile'},403);
-      const url=process.env.MPA_RETO_WHATSAPP_INVITE?.trim()??'';
-      if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{15,40}$/.test(url))return json({error:'not-configured'},404);
-      return json({url});
+  try{
+    if(isAdmin){
+      const action=payload.kind;
+      if(!['add-seats','edit-player','set-active','dismiss-request'].includes(action))return json({error:'action'},400);
+      return json(await transact(r=>{
+        if(action==='add-seats'){
+          const add=payload.count;
+          if(typeof add!=='number'||!Number.isInteger(add)||add<1||r.capacity+add>maxCapacity)throw new RegistryError('invalid-seats',400);
+          r.capacity+=add;
+        }else if(action==='dismiss-request'){
+          if(typeof payload.id!=='string'||!uuid.test(payload.id))throw new RegistryError('request',400);
+          r.requests=r.requests.filter(x=>x.id!==payload.id);
+        }else{
+          const p=r.players.find(p=>p.id===payload.id);
+          if(!p)throw new RegistryError('profile',404);
+          if(action==='edit-player'){
+            const name=cleanName(payload.name),avatar=readAvatar(payload.avatar);
+            if(!name||avatar===null)throw new RegistryError('profile',400);
+            if(p.name!==name||p.avatar!==avatar){
+              p.priorIdentity={name:p.name,avatar:p.avatar};
+              p.name=name;p.avatar=avatar;p.editedAt=Date.now();
+            }
+          }else{
+            if(typeof payload.active!=='boolean')throw new RegistryError('profile',400);
+            if(payload.active&&p.inactive&&occupied(r)>=r.capacity)throw new RegistryError('capacity',409,{capacity:r.capacity});
+            p.inactive=!payload.active;
+          }
+        }
+        return adminView(r);
+      }));
     }
-    if(payload.kind==='recovery-code') {
-      if(!id||!prev)return json({error:'profile'},403);
-      return json({code:recoveryCode(id,config.key)});
+    if(!config)return json({error:'access'},401);
+    const id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
+    if(payload.kind==='request-seat'){
+      const name=cleanName(payload.name);
+      if(!name)return json({error:'profile'},400);
+      await transact(r=>{
+        if(r.players.some(p=>p.id===id&&!p.inactive))return;
+        if(occupied(r)<r.capacity)throw new RegistryError('seat-available',409);
+        if(r.requests.some(x=>folded(x.name)===folded(name)))return;
+        if(r.requests.length>=100)throw new RegistryError('request-limit',429);
+        r.requests.push({id:randomUUID(),name,requestedAt:Date.now()});
+      });
+      return json({requested:true});
     }
-    if(payload.kind==='restore') {
-      const recovered=recoverId(payload.code,config.key);
-      if(!recovered)return json({error:'code'},400);
-      if(prev&&id!==recovered)return json({error:'occupied'},409);
-      const saved=await read<Player>(rosterPath(recovered));
-      if(!saved)return json({error:'code'},400);
-      return cookie(json({me:saved}),recovered,config.key);
-    }
-    if(payload.kind==='player') {
-      const name=typeof payload.name==='string'?payload.name.trim().replace(/[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/g,'').slice(0,20):'';
-      const avatar=Number(payload.avatar);
-      if(!name||!Number.isInteger(avatar)||avatar<0||avatar>5)return json({error:'profile'},400);
-      if(!id)id=randomUUID();
+    if(payload.kind==='player'){
+      const name=cleanName(payload.name),avatar=readAvatar(payload.avatar);
+      if(!name||avatar===null)return json({error:'profile'},400);
+      const playerId=id??randomUUID();
+      const next=await transact(r=>{
+        const prev=r.players.find(p=>p.id===playerId);
+        if(prev?.inactive)throw new RegistryError('inactive',403);
+        if(!prev&&occupied(r)>=r.capacity)throw new RegistryError('capacity',409,{capacity:r.capacity});
       const claim=Number(payload.day);
       const day=prev?Math.max(prev.day,Math.min(prev.day+1,(Number.isInteger(claim)&&claim>=0&&claim<=27)?claim:prev.day)):0;
       const opened=Array.isArray(payload.opened)?payload.opened.filter((d:unknown)=>typeof d==='number'&&checkpoints.includes(d)&&d<=day):[];
@@ -127,29 +207,55 @@ export async function POST(request:NextRequest) {
       const eligible=(value:unknown,allowed:number[])=>Array.isArray(value)?value.filter((n:unknown):n is number=>typeof n==='number'&&allowed.includes(n)):[];
       const reviewed=[...new Set([...(prev?.reviewed??[]),...eligible(payload.reviewed,[0,1,2].filter(i=>i*9+3<=day))])];
       const integrated=[...new Set([...(prev?.integrated??[]),...eligible(payload.integrated,checkpoints.filter(d=>d<=day))])];
-      const out:Player={id,name,avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now()};
-      await write(rosterPath(id),out);
-      return cookie(json({me:out}),id,config.key);
+      const prior=prev?.priorIdentity;
+        const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
+        const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
+        const out:Player={id:playerId,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(keepPrior&&prior?{priorIdentity:prior}:{})};
+
+        if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);
+        if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));
+        return showPlayer(out);
+      });
+      return cookie(json({me:next}),playerId,config.key);
     }
-    if(!id||!prev)return json({error:'profile'},403);
-    if(payload.kind==='key'||payload.kind==='black') {
-      const d=Number(payload.day), peer=typeof payload.peer==='string'?payload.peer:'';
+    const {value}=await registry(),prev=value.players.find(p=>p.id===id);
+    if(payload.kind==='restore'){
+      const recovered=recoverId(payload.code,config.key);
+      if(!recovered)return json({error:'code'},400);
+      if(prev&&id!==recovered)return json({error:'occupied'},409);
+      const saved=value.players.find(p=>p.id===recovered);
+      if(!saved)return json({error:'code'},400);
+      if(saved.inactive)return json({error:'inactive'},403);
+      return cookie(json({me:showPlayer(saved)}),recovered,config.key);
+    }
+    if(!id)return json({error:'profile'},403);
+    const player=requireActive(prev);
+    if(payload.kind==='community'){
+      const url=process.env.MPA_RETO_WHATSAPP_INVITE?.trim()??'';
+      if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{15,40}$/.test(url))return json({error:'not-configured'},404);
+      return json({url});
+    }
+    if(payload.kind==='recovery-code')return json({code:recoveryCode(id,config.key)});
+    if(payload.kind==='key'||payload.kind==='black'){
+      const d=Number(payload.day),peer=typeof payload.peer==='string'?payload.peer:'';
       if(!duoDays.includes(d)||!uuid.test(peer)||peer===id)return json({error:'pair'},400);
-      const other=await read<Player>(rosterPath(peer));
-      if(!other)return json({error:'pair'},404);
+      if(!value.players.some(p=>p.id===peer&&!p.inactive))return json({error:'pair'},404);
       const otherKey=await read<Pair>(recordPath(id,d,peer));
       if(payload.kind==='key'){
-        if(prev.day<d&&!otherKey)return json({error:'not-ready'},409);
+        if(player.day<d&&!otherKey)return json({error:'not-ready'},409);
         const mark={from:id,to:peer,day:d};
         await Promise.all([write(recordPath(peer,d,id),mark),write(outboundPath(id,d,peer),mark)]);
         return json({mine:true,theirs:Boolean(otherKey)});
       }
       const mine=await read<Pair>(recordPath(peer,d,id));
-      if(!mine||!otherKey||prev.day<d)return json({error:'missing-key'},409);
-      const out={...prev,black:[...new Set([...prev.black,d])],editedAt:Date.now()};
-      await write(rosterPath(id),out);
-      return json({me:out});
+      if(!mine||!otherKey||player.day<d)return json({error:'missing-key'},409);
+      const updated=await transact(r=>{
+        const p=requireActive(r.players.find(x=>x.id===id));
+        if(!r.players.some(x=>x.id===peer&&!x.inactive))throw new RegistryError('pair',404);
+        p.black=[...new Set([...p.black,d])];p.editedAt=Date.now();return showPlayer(p);
+      });
+      return json({me:updated});
     }
     return json({error:'action'},400);
-  }catch{return json({error:'storage'},503)}
+  }catch(e){return failure(e)}
 }
