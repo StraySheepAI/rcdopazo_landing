@@ -114,6 +114,7 @@ tokenCopy.textContent=word('Copiar código','Copy code');
 tokenLoad.textContent=word('Recuperar ficha','Restore token');
 function tokenPanel(){
  const registered=Boolean(remoteGroup.me);
+ document.body.classList.toggle('mpa-play-shell',registered&&!editingToken);
  $('myTokenTitle').textContent=registered?word('Guardar mi ficha','Save my token'):word('Ya tengo una ficha','I already have a token');
  $('myTokenIntro').textContent=registered
   ?word('Guardá tu código en privado. Te sirve para recuperar tu avance si cambiás de celu o navegador.','Keep this code private. Use it to recover your progress on a different phone or browser.')
@@ -341,6 +342,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
     let html=gameWithPractice(gameWithToken(gameForGroup(await upstream.text()))).replace(/avatars\/(olas|tufito)\.png/g,'avatars/$1.png?v=personajes-2').replace(/(<head[^>]*>)/i, '$1<base href="'+retoPath+'/jugar/">');
     html = addMpaSpiralBoard(html);
     html = addMpaCheckpointDice(html);
+    html = html.replace('</head>', `<style id="mpa-play-shell-art">
+body.mpa-play-shell{isolation:isolate}
+body.mpa-play-shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,3,13,.61),rgba(8,3,13,.88)),url('/pulsus-agora-interior-v1.png') center 46%/cover no-repeat}
+@media(max-width:600px){body.mpa-play-shell::before{background-position:center,53% center}}
+</style></head>`);
+
     html = html.replace('</script></html>', () => '</script><script>' + themeAudioScript + '</script></html>');
     if(readCampusRole(req)==='architect'){
       const label=en?'Manage tokens and spots':'Administrar fichas y cupos';
