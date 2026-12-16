@@ -40,7 +40,7 @@ export default function ChallengeRoster(){
   const add=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();void mutate({kind:"add-seats",count:Number(count)});};
   return <section id="registro-reto" aria-label="Registro del reto" className="campus-admin-toolbar" style={{display:"grid",gap:12}}>
     <div><span>Magia para Atrevidos</span><b>Registro del reto · Un día del otro lado</b>
-      <small>{data ? data.active+" de "+data.capacity+" cupos ocupados" : "Consultando cupos…"}</small>
+      <small>{data ? data.active+" de "+data.capacity+" cupos ocupados" : note ? "Registro no disponible" : "Consultando cupos…"}</small>
       {note&&<small role="status">{note}</small>}
     </div>
     <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
@@ -65,10 +65,10 @@ export default function ChallengeRoster(){
         <button type="button" disabled={busy} onClick={()=>void mutate({kind:"set-active",id:p.id,active:p.inactive})}>{p.inactive?"Reactivar":"Pausar"}</button>
       </form>)}
     </details>}
-    {data&&<details open={data.requests.length>0}>
+    {data&&<details open className="campus-roster-requests">
       <summary>Solicitudes de acceso ({data.requests.length})</summary>
       {data.requests.length===0&&<p>No hay solicitudes pendientes.</p>}
-      {data.requests.length>0&&<p>Agregá cupos y avisales que ya pueden registrarse. El juego no envía mensajes.</p>}
+      <p>Cuando se llenan los cupos y alguien toca <strong>Pedir un lugar</strong>, su apodo y la fecha aparecen acá. No hay aviso automático. Si agregás un cupo, avisale para que vuelva a registrarse.</p>
       <ul>{data.requests.map(request=><li key={request.id} style={{padding:"6px 0"}}>
         {request.name} · {new Date(request.requestedAt).toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires"})}{" "}
         <button type="button" disabled={busy} onClick={()=>void mutate({kind:"dismiss-request",id:request.id})}>Quitar solicitud</button>
