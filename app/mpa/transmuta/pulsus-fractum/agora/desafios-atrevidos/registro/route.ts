@@ -51,7 +51,7 @@ button{display:inline-flex;align-items:center;justify-content:center;position:re
 button:not(.arrow)::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--grain);mix-blend-mode:overlay;opacity:.28}
 button.arrow::before{content:none}
 button:disabled{opacity:.65;cursor:not-allowed}
-.primary{width:100%}
+.primary{width:100%}#request-seat[hidden]{display:none}
 details{border-top:1px solid #a37c9b70;margin-top:.9rem;padding:.28rem 0}
 summary{color:#ddc7a9;font-weight:700;padding:.6rem 0;min-height:44px;cursor:pointer}
 details p{font-size:.9rem;margin:0 0 .5rem}
@@ -77,20 +77,21 @@ export async function GET(req:NextRequest){
     choose:'1. Choose your character', prev:'Previous character', next:'Next character', select:'Choose', selected:'Your character: ', required:'Choose a character to continue.', alias:'2. Name your token', placeholder:'Your nickname',
     privacy:'Other players can see your nickname, character and position. We don’t ask for your phone or email, and your writing stays with you.',
     start:'Register and enter the board', returning:'I already have a token', recover:'Recover your progress with the private code you saved on your other device.', code:'Recovery code', resume:'Restore and enter',
-    busy:'Connecting…', invalid:'Check your nickname or recovery code and try again.', failed:'Your token could not be saved. Check your connection and try again.',
+    full:'All player spots are taken. You can ask the organizer for a spot.', request:'Request a spot', requested:'Your request was saved. Try registering again once the organizer adds a spot.', seat:'A spot is available now. Try registering again.', inactive:'This token is inactive. Ask the organizer before trying again.', busy:'Connecting…', invalid:'Check your nickname or recovery code and try again.', failed:'Your token could not be saved. Check your connection and try again.',
   }:{
     back:'Volver al desafío', other:'English', heading:'Creá tu ficha', page:'Entrá al juego',
     lead:'Elegí una ficha y un apodo una sola vez. Después entrás al tablero compartido.',
     choose:'1. Elegí tu personaje', prev:'Personaje anterior', next:'Personaje siguiente', select:'Elegir', selected:'Tu personaje: ', required:'Elegí un personaje para seguir.', alias:'2. Poné un apodo', placeholder:'Tu apodo',
     privacy:'El grupo ve tu apodo, personaje y casilla. No te pedimos teléfono ni mail, y lo que escribís queda con vos.',
     start:'Registrarme y entrar al tablero', returning:'Ya tengo una ficha', recover:'Recuperá tu avance con el código privado que guardaste en tu otro dispositivo.', code:'Código de recuperación', resume:'Recuperar y entrar',
-    busy:'Conectando…', invalid:'Revisá el apodo o el código e intentá de nuevo.', failed:'No pude guardar la ficha. Revisá la conexión y probá de nuevo.',
+    full:'Se llenaron los lugares del reto. Podés pedirle un lugar a la administradora.', request:'Pedir un lugar', requested:'Tu pedido quedó anotado. Cuando la administradora habilite un lugar, volvé a intentar el registro.', seat:'Ya hay un lugar disponible. Volvé a intentar el registro.', inactive:'Esta ficha está inactiva. Consultá con la administradora.', busy:'Conectando…', invalid:'Revisá el apodo o el código e intentá de nuevo.', failed:'No pude guardar la ficha. Revisá la conexión y probá de nuevo.',
   };
   const roster=avatars.map(([name,asset,es,eng,accent])=>[name,game+'avatars/'+asset+'.png'+(asset==='olas'||asset==='tufito'?'?v=personajes-2':''),en?eng:es,accent]);
   const picker=`<div class="picker" id="picker"><div class="stage" id="stage"><button class="arrow" id="previous" type="button" aria-label="${txt.prev}">‹</button><div class="scene"><div class="avatar"><img id="portrait" src="${roster[0][1]}" alt="" width="142" height="128" draggable="false"></div><p class="speech" id="speech" aria-live="polite">${roster[0][2]}</p></div><button class="arrow" id="next" type="button" aria-label="${txt.next}">›</button></div><div class="pickrow"><span class="identity"><strong id="character-name">${roster[0][0]}</strong><small id="character-index">1 / ${roster.length}</small></span><button id="choose" type="button" aria-describedby="character-name">${txt.select}</button></div><input id="avatar" name="avatar" type="hidden" value=""><p id="chosen-status" role="status"></p></div>`;
   const client = `
-const game=${JSON.stringify(game)}, lang=${JSON.stringify(query)}, msg=${JSON.stringify({busy:txt.busy,invalid:txt.invalid,failed:txt.failed,required:txt.required,selected:txt.selected})};
+const game=${JSON.stringify(game)}, lang=${JSON.stringify(query)}, msg=${JSON.stringify({busy:txt.busy,invalid:txt.invalid,failed:txt.failed,required:txt.required,selected:txt.selected,full:txt.full,requested:txt.requested,seat:txt.seat,inactive:txt.inactive})};
 const alertBox=document.getElementById('message');
+const seatRequest=document.getElementById('request-seat');
 let busy=false, active=0, touchX=null, touchY=null;
 const roster=${JSON.stringify(roster)};
 const pick=document.getElementById('picker'), stage=document.getElementById('stage');
@@ -136,18 +137,37 @@ for (const form of document.querySelectorAll('form[data-action]')) form.addEvent
   busy=true;
   for(const button of document.querySelectorAll('button'))button.disabled=true;
   alertBox.textContent=msg.busy;
+  seatRequest.hidden=true;
   try{
     const res=await fetch(game+'grupo',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
-    if(!res.ok){alertBox.textContent=res.status===400?msg.invalid:msg.failed;return;}
-    const out=await res.json();
+    const out=await res.json().catch(()=>({}));
+    if(!res.ok){
+      if(!restore&&res.status===409&&out.error==='capacity'){seatRequest.hidden=false;alertBox.textContent=msg.full;seatRequest.scrollIntoView({block:'nearest',behavior:'instant'});return;}
+      if(out.error==='inactive'){alertBox.textContent=msg.inactive;return;}
+      alertBox.textContent=res.status===400?msg.invalid:msg.failed;return;
+    }
     if(!out.me){alertBox.textContent=msg.failed;return;}
     try{localStorage.removeItem('mpa-reto-2027-partida-v1');}catch{}
     location.replace(game+lang);
   }catch{alertBox.textContent=msg.failed;}
   finally{busy=false;for(const button of document.querySelectorAll('button'))button.disabled=false;}
 });
+seatRequest.onclick=async()=>{
+  if(busy)return;
+  const name=get('alias').value.trim();
+  if(!name){alertBox.textContent=msg.invalid;get('alias').focus();return;}
+  busy=true;seatRequest.disabled=true;alertBox.textContent=msg.busy;
+  try{
+    const res=await fetch(game+'grupo',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({kind:'request-seat',name}),signal:AbortSignal.timeout(16000)});
+    const out=await res.json().catch(()=>({}));
+    if(res.ok&&out.requested){seatRequest.hidden=true;alertBox.textContent=msg.requested;}
+    else if(out.error==='seat-available'){seatRequest.hidden=true;alertBox.textContent=msg.seat;}
+    else{alertBox.textContent=msg.failed;}
+  }catch{alertBox.textContent=msg.failed;}
+  finally{busy=false;seatRequest.disabled=false;}
+};
 `;
-  return new NextResponse(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${txt.page} · Magia para Atrevidos</title><style nonce="${nonce}">${styles}</style></head><body><main><nav aria-label="Magia para Atrevidos"><a href="${retoPath+query}">‹ ${txt.back}</a><a href="${retoPath}/registro?lang=${en?'es':'en'}" lang="${en?'es':'en'}">${txt.other}</a></nav><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>${txt.heading}</h1><p>${txt.lead}</p></header><form method="post" data-action="register"><fieldset><legend>${txt.choose}</legend>${picker}</fieldset><label for="alias" class="field">${txt.alias}</label><input id="alias" name="alias" type="text" required maxlength="20" autocomplete="off" placeholder="${txt.placeholder}" aria-describedby="privacy"><p id="privacy" class="hint">${txt.privacy}</p><button class="primary">${txt.start}</button></form><details><summary>${txt.returning}</summary><p>${txt.recover}</p><form method="post" data-action="restore"><label for="code" class="field">${txt.code}</label><input id="code" name="code" type="text" required maxlength="48" autocapitalize="none" autoCorrect="off" autocomplete="off" spellcheck="false"><button>${txt.resume}</button></form></details><p id="message" role="status" aria-live="polite"></p></main><script nonce="${nonce}">${client}</script></body></html>`,{headers:{
+  return new NextResponse(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${txt.page} · Magia para Atrevidos</title><style nonce="${nonce}">${styles}</style></head><body><main><nav aria-label="Magia para Atrevidos"><a href="${retoPath+query}">‹ ${txt.back}</a><a href="${retoPath}/registro?lang=${en?'es':'en'}" lang="${en?'es':'en'}">${txt.other}</a></nav><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>${txt.heading}</h1><p>${txt.lead}</p></header><form method="post" data-action="register"><fieldset><legend>${txt.choose}</legend>${picker}</fieldset><label for="alias" class="field">${txt.alias}</label><input id="alias" name="alias" type="text" required maxlength="20" autocomplete="off" placeholder="${txt.placeholder}" aria-describedby="privacy"><p id="privacy" class="hint">${txt.privacy}</p><button class="primary">${txt.start}</button></form><details><summary>${txt.returning}</summary><p>${txt.recover}</p><form method="post" data-action="restore"><label for="code" class="field">${txt.code}</label><input id="code" name="code" type="text" required maxlength="48" autocapitalize="none" autoCorrect="off" autocomplete="off" spellcheck="false"><button>${txt.resume}</button></form></details><p id="message" role="status" aria-live="polite"></p><button id="request-seat" type="button" hidden>${txt.request}</button></main><script nonce="${nonce}">${client}</script></body></html>`,{headers:{
     ...baseHeaders,
     'Content-Type':'text/html; charset=utf-8',
     'Content-Security-Policy':`default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`,

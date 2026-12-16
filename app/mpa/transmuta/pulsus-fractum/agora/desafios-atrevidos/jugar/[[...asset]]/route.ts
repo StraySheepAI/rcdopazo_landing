@@ -206,6 +206,78 @@ function gameForGroup(html: string) {
     .replace('</head>', '<style>#groupRoster{max-height:15rem;overflow:auto;overscroll-behavior:contain}#groupRoster button{text-align:left}#groupState{line-height:1.35}</style></head>');
 }
 
+const practiceBar = String.raw`<style>
+.practiceJumps{display:flex;gap:.45rem;flex-wrap:wrap;margin:.3rem 0 .75rem}
+.practiceJumps button{min-height:44px;line-height:1.25;padding:.42rem .66rem}
+.practiceJumps .practicePrimary{border-color:#ab8c54;background:linear-gradient(106deg,#967b45,#c1a66b 49%,#967b45);color:#190f1d;font-weight:780}
+#practiceVoice{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:.55rem;margin:.7rem 0 .85rem}
+#practiceVoice[hidden]{display:none}
+#practiceAvatar{width:62px;height:64px;object-fit:contain;filter:drop-shadow(0 5px 4px #0b0518a8)}
+.side #practiceBubble{position:relative;margin:0;padding:.6rem .7rem;border-radius:.65rem;background:#eddfca;color:#392745;font:700 .98rem/1.27 Georgia,serif}
+#practiceBubble::before{content:'';position:absolute;left:-8px;top:49%;border-right:9px solid #eddfca;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.side #practiceNext{margin:.22rem 0 .75rem;font-size:.9rem;color:#e2cab0}
+#practicePanel,#practiceBoard{scroll-margin-top:1rem}
+@media(min-width:801px){.layout>#practicePanel{grid-column:2;grid-row:1}.layout>#practiceBoard{grid-column:1;grid-row:1}}
+@media(max-width:800px){#practicePanel{min-width:0}.side #advance{width:100%;min-height:46px}}
+</style>
+<div class="practiceJumps"><button id="jumpPractice" class="practicePrimary" type="button"></button><button id="jumpBoard" type="button"></button></div>`;
+const practicePanel = String.raw`<div id="practiceVoice" hidden><img id="practiceAvatar" alt="" width="62" height="64"><p id="practiceBubble" aria-live="polite"></p></div><p id="practiceNext" hidden></p>`;
+const practiceScript = String.raw`const practicePanel=$('practicePanel'),practiceBoard=$('practiceBoard');
+practicePanel.parentElement.insertBefore(practicePanel,practiceBoard);
+$('jumpPractice').textContent=word('Ir a mi práctica','Go to my practice');
+$('jumpBoard').textContent=word('Ver el tablero','See the board');
+function takeMeTo(target){
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'start',behavior:'instant'});
+}
+$('jumpBoard').onclick=()=>takeMeTo(practiceBoard);
+$('jumpPractice').onclick=()=>{view=s.day;render();takeMeTo(practicePanel)};
+const welcomeTokens={
+ 0:['Tu ficha ya está. ¿Abrimos la primera escena?','Your token is ready. Shall we open the first scene?'],
+ 1:['¡Ya empezaste! Elegí un detalle que puedas ver: una puerta, una mesa, una ventana. Empezá por ahí.','You’ve started! Choose one thing you can see: a door, a table, a window. Start there.'],
+ 2:['Qué bueno que volviste. Si pasó un día, no pasa nada: seguí desde donde quedaste.','Good to see you again. If you missed a day, that’s OK. Pick up where you left off.'],
+ 3:['Una vuelta más. No tiene que salir como ayer: un detalle nuevo alcanza.','One more pass. It doesn’t have to be like yesterday. One new detail is enough.'],
+};
+function refreshPractice(){
+ const here=view===s.day&&!s.done;
+ const lines=welcomeTokens[view]||['Podés retomar desde esta casilla cuando quieras. No tenés que empezar de nuevo.','You can return to this tile whenever you want. You don’t have to start over.'];
+ const voice=$('practiceVoice'), line=$('practiceBubble'), next=$('practiceNext');
+ voice.hidden=!here;next.hidden=!here;
+ if(!here)return;
+ const art=sprites[s.avatar];
+ if(art&&$('practiceAvatar').getAttribute('src')!==art)$('practiceAvatar').src=art;
+ const words=word(lines[0],lines[1]);
+ const label=(names[s.avatar]||'')+': '+words;
+ if(line.textContent!==label)line.textContent=label;
+ const advance=$('advance'),prompt=$('prompt');
+ if(view===0){
+  prompt.textContent=word('Empezás con una escena escrita en tu cuaderno, no en el juego. Abrí el día 1 para ver cómo.','You start with a scene in your notebook, not in the game. Open day 1 to see how.');
+  next.textContent=word('Primero escribís. Después marcás el día como hecho.','Write first, then mark the day complete.');
+  advance.textContent=word('Abrir la práctica del día 1','Open the day 1 practice');
+ } else if(view===1||view===2){
+  next.textContent=word('Tomate 12–15 minutos en tu cuaderno. Cuando termines, marcá este día como hecho.','Take 12–15 minutes in your notebook. When you finish, mark this day complete.');
+  advance.textContent=word('Marcar día '+view+' como hecho','Mark day '+view+' complete');
+ } else {
+  next.textContent=word('Seguí la consigna de esta casilla. Lo que escribas queda con vos.','Follow the prompt for this tile. What you write stays with you.');
+ }
+}
+const renderBeforePractice=render;
+render=function(){renderBeforePractice();refreshPractice();};
+refreshPractice();`;
+function gameWithPractice(html: string) {
+  if (!html.includes('<div class="quick"') ||
+      !html.includes('<section class="world" ') ||
+      !html.includes('<section class="side" ') ||
+      !html.includes('<p id="prompt"></p>') ||
+      !html.includes('</script></html>')) return html;
+  return html
+    .replace('<div class="quick"', practiceBar + '<div class="quick"')
+    .replace('<section class="world" ', '<section id="practiceBoard" tabindex="-1" class="world" ')
+    .replace('<section class="side" ', '<section id="practicePanel" tabindex="-1" class="side" ')
+    .replace('<p id="prompt"></p>', practicePanel+'<p id="prompt"></p>')
+    .replace('</script></html>', '\n'+practiceScript+'\n</script></html>');
+}
+
 export async function GET(req: NextRequest, { params }: { params: Promise<{ asset?: string[] }> }) {
   const parts = (await params).asset ?? [];
   const en = req.nextUrl.searchParams.get('lang') === 'en' || parts[0] === 'en.html';
@@ -241,8 +313,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
   if (key.endsWith('.html')) {
     headers.set('Content-Type','text/html; charset=utf-8');
     headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'");
-    return new NextResponse(gameWithToken(gameForGroup(await upstream.text())).replace(/avatars\/(olas|tufito)\.png/g,'avatars/$1.png?v=personajes-2').replace(/(<head[^>]*>)/i, '$1<base href="'+retoPath+'/jugar/">'), {headers});
+    return new NextResponse(gameWithPractice(gameWithToken(gameForGroup(await upstream.text()))).replace(/avatars\/(olas|tufito)\.png/g,'avatars/$1.png?v=personajes-2').replace(/(<head[^>]*>)/i, '$1<base href="'+retoPath+'/jugar/">'), {headers});
   }
   headers.set('Content-Type', key.endsWith('.wav')?'audio/wav':'image/png');
   return new NextResponse(upstream.body,{headers});
 }
+

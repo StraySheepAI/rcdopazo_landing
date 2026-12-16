@@ -15,6 +15,12 @@ const NEXT_AGORA_EVENT = {
   href: "/mpa/transmuta/pulsus-fractum/agora/no-entendi",
 };
 
+function dismissBoardHash() {
+  if (window.location.hash !== "#cartelera") return false;
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  return true;
+}
+
 export default function PulsusFractumPage() {
   const [hash, setHash] = useState("");
   const [view, setView] = useState<"arrival" | "agora" | "access" | "atlas">("arrival");
@@ -39,7 +45,7 @@ export default function PulsusFractumPage() {
     document.body.style.overflow = "hidden";
     const frame = requestAnimationFrame(() => overlay.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }));
     const keyboard = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); setPlace(null); }
+      if (e.key === "Escape") { e.preventDefault(); if (dismissBoardHash()) setHash(""); setPlace(null); }
       if (e.key !== "Tab") return;
       const nodes = [...(overlay.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary,input:not([disabled]),[tabindex="0"]') ?? [])].filter(n => n.getClientRects().length);
       const first = nodes[0], last = nodes[nodes.length - 1];
@@ -86,7 +92,13 @@ export default function PulsusFractumPage() {
     return () => window.cancelAnimationFrame(frame);
   }, [ludusOpen, view]);
 
+  const closePlace = () => {
+    if (dismissBoardHash()) setHash("");
+    setPlace(null);
+  };
+
   const requestCampusAccess = () => {
+    closePlace();
     if (window.sessionStorage.getItem("pulsus-campus-access") === "open") setView("atlas");
     else setView("access");
   };
@@ -206,10 +218,10 @@ export default function PulsusFractumPage() {
           <div className="school-light-beam beam-left" aria-hidden="true" />
           <div className="school-light-beam beam-right" aria-hidden="true" />
           <section className="school-agora-agenda" aria-label="Cartelera viva">
-            <div className="school-agora-agenda-heading"><p>Cartelera viva</p><h2>Lo próximo</h2></div>
+            <div className="school-agora-agenda-heading"><p>Cartelera viva</p><h2>{NEXT_AGORA_EVENT.startsAt ? "Lo próximo" : "Aviso de la Escuela"}</h2></div>
             <article className="school-agora-agenda-event">
-              <div><small>Próximo encuentro</small><h3>{NEXT_AGORA_EVENT.title}</h3><p>{NEXT_AGORA_EVENT.detail}</p><span>{NEXT_AGORA_EVENT.note}</span></div>
-              <AgoraCountdown startsAt={NEXT_AGORA_EVENT.startsAt} />
+              <div><small>{NEXT_AGORA_EVENT.startsAt ? "Próximo encuentro" : "Fecha a confirmar"}</small><h3>{NEXT_AGORA_EVENT.title}</h3><p>{NEXT_AGORA_EVENT.detail}</p><span>{NEXT_AGORA_EVENT.note}</span></div>
+              {NEXT_AGORA_EVENT.startsAt && <AgoraCountdown startsAt={NEXT_AGORA_EVENT.startsAt} />}
               <Link href={NEXT_AGORA_EVENT.href}>Ver aula →</Link>
             </article>
           </section>
@@ -243,10 +255,14 @@ export default function PulsusFractumPage() {
         {place && (
           <div ref={overlay} className="school-place-overlay" role="dialog" aria-modal="true" aria-label="Información del espacio">
             <article>
-              <button className="school-place-close" type="button" onClick={() => setPlace(null)} aria-label="Cerrar">×</button>
+              <button className="school-place-close" type="button" onClick={closePlace} aria-label="Cerrar">×</button>
               {place === "orientation" && <>
                 <p>Cartelera viva · Ágora Pulsus</p><h2>Retos, prácticas y talleres</h2>
                 <span className="school-place-lead">Elegí qué querés explorar. Cada ficha indica si podés entrar, si hace falta una clave o si el aula todavía está en preparación.</span>
+                <div className="school-student-entry" role="group" aria-label="Accesos rápidos" style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-start", gap: "10px", paddingBlock: "12px", borderTop: 0 }}>
+                  <button type="button" style={{ minHeight: 44, color: "var(--pulsus-gold-text)", fontSize: ".7rem" }} onClick={() => { const section = document.getElementById("pulsus-board-abierto"); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: "start" }); }}>Empezar sin clave ↓</button>
+                  <button type="button" style={{ minHeight: 44, color: "var(--pulsus-gold-text)", fontSize: ".7rem" }} onClick={requestCampusAccess}>Ya tengo clave →</button>
+                </div>
                 <section className="school-agora-challenges" aria-labelledby="school-reto-heading">
                   <p>Retos del Club MPA</p><h3 id="school-reto-heading">Desafíos atrevidos</h3>
                   <Link href={RETO_HREF} className="school-agora-reto-link">
@@ -254,15 +270,20 @@ export default function PulsusFractumPage() {
                     <Image className="school-agora-reto-thumb" src="/pulsus-dale-la-espalda-miniatura.webp" alt="Atrevia escribe en su cuaderno junto a los nueve días de práctica." width={480} height={680} unoptimized />
                   </Link>
                 </section>
+                <section id="pulsus-board-abierto" className="pulsus-board-section" aria-labelledby="pulsus-board-abierto-titulo" tabIndex={-1} style={{ scrollMarginBlockStart: "16px" }}>
+                  <h3 id="pulsus-board-abierto-titulo">Experiencias sin clave</h3>
+                  <div className="school-course-grid pulsus-board-grid">
+                    <button type="button" onClick={() => { closePlace(); openVigilia(); }}><Miniatura kind="platos" /><small>Práctica abierta · 5 min</small><b>Vigilia I</b><em>Una experiencia de discernimiento.</em><span>Comenzar ahora →</span></button>
+                    <a href="https://radar-agencia-presencia-ludusmpa.netlify.app/" target="_blank" rel="noopener noreferrer"><Miniatura kind="radar" /><small>Juego interactivo · Abierto</small><b>Radar de Agencia</b><em>Ubicá tus fichas y observá dónde está tu atención.</em><span>Probar el juego ↗</span></a>
+                  </div>
+                </section>
                 <section className="pulsus-board-section" aria-labelledby="pulsus-board-practicas">
                   <h3 id="pulsus-board-practicas">Prácticas y talleres</h3>
                   <div className="school-course-grid pulsus-board-grid">
                     <Link href="/mpa/transmuta/pulsus-fractum/agora/el-tercero"><Miniatura kind="escena" /><small>Práctica breve · 7 min · Con clave</small><b>Introducción a los principios universales</b><em>Correspondencia y Generación, a partir de una escena.</em><span>Ver acceso al taller →</span></Link>
                     <Link href="/mpa/transmuta/pulsus-fractum/agora/no-entendi"><Miniatura kind="dialogo" /><small>Comunicación · Con clave</small><b>No entendí</b><em>Taller presencial + recorrido de campus.</em><span>Abrir la práctica →</span></Link>
                     <Link href="/mpa/transmuta/pulsus-fractum/agora/redireccion-metacognitiva"><Miniatura kind="radar" /><small>Herramientas de Metalkimia · Grado 1</small><b>Redirección metacognitiva</b><em>Introducción al Radar de Agencia.</em><span>Ver acceso · En preparación →</span></Link>
-                    <a href="https://radar-agencia-presencia-ludusmpa.netlify.app/" target="_blank" rel="noopener noreferrer"><Miniatura kind="radar" /><small>Juego interactivo · Abierto</small><b>Radar de Agencia</b><em>Ubicá tus fichas y observá dónde está tu atención.</em><span>Probar el juego ↗</span></a>
                     <Link href="/mpa/transmuta/pulsus-fractum/agora/principios-universales"><Miniatura kind="lentes" /><small>Taller guiado · 60 min · Con clave</small><b>Principios universales</b><em>Un recorrido de práctica por las siete lentes.</em><span>Entrar al aula →</span></Link>
-                    <button type="button" onClick={() => { setPlace(null); openVigilia(); }}><Miniatura kind="platos" /><small>Práctica abierta · 5 min</small><b>Vigilia I</b><em>Una experiencia de discernimiento.</em><span>Comenzar ahora →</span></button>
                   </div>
                 </section>
                 <section className="pulsus-board-section" aria-labelledby="pulsus-board-cursantes">
@@ -273,7 +294,6 @@ export default function PulsusFractumPage() {
                     <button type="button" onClick={() => setPlace("reconfigura")}><Miniatura kind="reconfigura" /><small>Pasaje · Con inscripción</small><b>Reconfiguración</b><em>Intervenir y transformar.</em><span>Conocer su propósito →</span></button>
                   </div>
                 </section>
-                <div className="school-student-entry"><div><b>¿Tenés una clave activa?</b><span>La clave abre únicamente el contenido correspondiente a tu inscripción.</span></div><button onClick={requestCampusAccess}>Ingresar clave →</button></div>
               </>}
               {place === "fundamentos" && <><p>Grado I · recorrido común</p><h2>Materias troncales</h2><span>El primer Grado se construye entre Fundamentos de Metalkimia, Fundamentos de Lógica y ATRS. Cada línea entrena una capacidad distinta: comprender, discernir y operar.</span><div className="school-degree-route school-degree-route-three"><div><small>Fundamento · comprender</small><b>Metalkimia I</b><span><i>F1</i> Vigilia y semiverdad</span><span>Aprender qué estamos mirando.</span></div><div><small>Lógica · discernir</small><b>Fundamentos de Lógica I</b><span><i>L1</i> Distinción y proposición</span><span>Probar cómo pensamos lo observado.</span><button type="button" onClick={() => setPlace("logica")}>Conocer la materia →</button></div><div><small>ATRS · operar</small><b>ATRS I</b><span><i>A1</i> Triangulación inicial</span><span>Trabajar con lo que pudimos distinguir.</span></div></div><div className="school-depth"><b>Visitante</b><i>Puede conocer el recorrido y su primera experiencia</i><b>Con clave</b><i>Clases, laboratorios, encuentros, bitácora y materiales</i></div><p className="school-route-note">Recorrido estimado: entre tres y seis meses. El avance no se mide sólo por teoría, sino por una nueva capacidad operativa.</p><Link className="school-place-primary" href="/mpa/transmuta/pulsus-fractum/fundamentos/clase-1">Abrir Metalkimia I · Vigilia →</Link></>}
               {place === "logica" && <><p>Grado I · Materia troncal</p><h2>Fundamentos de Lógica I</h2><span>Una experiencia para separar lo ocurrido, lo dicho y la relación que introdujiste entre ambos. Los símbolos no se memorizan: vuelven visible la arquitectura que el lenguaje cotidiano suele esconder.</span><div className="school-logic-preview"><div><small>Lo observado</small><b>p</b><span>No respondió mi mensaje.</span></div><i>→</i><div><small>Lo concluido</small><b>q</b><span>No le importo.</span></div></div><blockquote className="school-logic-question">¿La relación estaba en los datos o apareció en tu lectura?</blockquote><div className="school-depth"><b>Capacidad</b><i>Distinguir</i><b>Recorrido</b><i>Concepto · símbolo · lenguaje · fractura · prueba · integración</i></div><button className="school-place-secondary" type="button" onClick={() => setPlace("fundamentos")}>← Volver a las materias</button><Link className="school-place-primary" href="/mpa/transmuta/pulsus-fractum/logica/clase-1">Entrar a Lógica I →</Link></>}
