@@ -20,9 +20,11 @@ render=function(){
   if(!button)return;
   if(mpaBlocked()){
     button.disabled=true;button.dataset.mpaDaily='1';
+    button.style.opacity='.5';button.style.filter='grayscale(.7)';button.style.cursor='default';
     button.textContent=word('Por hoy ya está · mañana seguimos','Done for today · see you tomorrow');
   }else if(button.dataset.mpaDaily){
     delete button.dataset.mpaDaily;
+    button.style.opacity='';button.style.filter='';button.style.cursor='';
     if(!remoteGroup.inactive)button.disabled=false;
   }
 };
