@@ -241,7 +241,7 @@ const practiceBar = String.raw`<style>
 details#practiceArchitect a{display:inline-block;padding:.65rem;color:#edd6b3}
 #practiceGuide{font-size:.87rem;border-inline-start:2px solid #c1a66b;padding:.45rem .7rem;margin:.5rem 0;color:#eadbe9}
 #practiceGuide button{min-height:44px}
-@media(min-width:801px){.mpa-play-shell .layout>#practicePanel{grid-column:1}.mpa-play-shell .layout>#practiceBoard{grid-column:2}}
+@media(min-width:801px){.mpa-play-shell .layout{grid-template-columns:minmax(270px,.85fr) minmax(0,1.35fr)}.mpa-play-shell .layout>#practicePanel{grid-column:1;min-width:0}.mpa-play-shell .layout>#practiceBoard{grid-column:2}}
 </style>
 <div class="practiceJumps"><button id="jumpPractice" class="practicePrimary" type="button"></button><button id="jumpBoard" type="button"></button><details id="practiceSettings" hidden><summary id="practiceSettingsTitle"></summary></details></div>`;
 const practicePanel = String.raw`<div id="practiceVoice" hidden><img id="practiceAvatar" alt="" width="62" height="64"><p id="practiceBubble" aria-live="polite"></p></div><p id="practiceNext" hidden></p><p id="practiceDay" hidden></p><div id="practiceGuide" hidden><p id="practiceGuideText"></p><button id="practiceGuideClose" type="button"></button></div>`;
