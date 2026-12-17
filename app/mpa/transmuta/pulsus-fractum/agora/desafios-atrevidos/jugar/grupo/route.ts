@@ -18,9 +18,10 @@ type DieOutcome='tried'|'skipped';
 type DieResult={day:number;face:DieFace;status:'pending'|DieOutcome;house?:DieHouse;medal:boolean};
 type DieAction='die-roll'|'die-house'|'die-resolve';
 const opts={headers:{'Cache-Control':'private, no-store'}};
-type Player={id:string; googleKey?:string; googleRow?:number; registeredAt?:number; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
+type Player={id:string; advancedOn?:string; googleKey?:string; googleRow?:number; registeredAt?:number; name:string; avatar:number; day:number; opened:number[]; black:number[]; reviewed?:number[]; integrated?:number[]; done:boolean; editedAt:number; dice?:Record<number,DieResult>; inactive?:boolean; priorIdentity?:{name:string;avatar:number}};
 type Pair={from:string; to:string; day:number};
 const json=(payload:unknown,status=200)=>NextResponse.json(payload,{...opts,status});
+const argentinaDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}).format(new Date());
 function recoveryCode(id:string,key:Buffer) {
   const proof=createHmac('sha256',key).update('lado-recuperar-v1.'+id).digest().subarray(0,16);
   return Buffer.concat([Buffer.from(id.replace(/-/g,''),'hex'),proof]).toString('base64url');
@@ -241,6 +242,12 @@ export async function POST(request:NextRequest) {
               p.priorIdentity={name:p.name,avatar:p.avatar};
               p.name=name;p.avatar=avatar;p.editedAt=Date.now();
             }
+            // Solo la Arquitecta: mover la casilla (por ejemplo, para quien ya venía haciendo el reto).
+            const moveTo=payload.day;
+            if(moveTo!==undefined){
+              if(typeof moveTo!=='number'||!Number.isInteger(moveTo)||moveTo<0||moveTo>27)throw new RegistryError('day',400);
+              if(p.day!==moveTo){p.day=moveTo;if(moveTo<27)p.done=false;p.editedAt=Date.now();}
+            }
           }else{
             if(typeof payload.active!=='boolean')throw new RegistryError('profile',400);
             if(payload.active&&p.inactive&&occupied(r)>=r.capacity)throw new RegistryError('capacity',409,{capacity:r.capacity});
@@ -283,7 +290,12 @@ export async function POST(request:NextRequest) {
         if(prev?.inactive)throw new RegistryError('inactive',403);
         if(!prev&&occupied(r)>=r.capacity)throw new RegistryError('capacity',409,{capacity:r.capacity});
       const claim=Number(payload.day);
-      const day=prev?Math.max(prev.day,Math.min(prev.day+1,(Number.isInteger(claim)&&claim>=0&&claim<=27)?claim:prev.day)):0;
+      // Una casilla por día (día de Argentina). Salir de la largada no cuenta. Quien ya avanzó hoy, queda donde está.
+      const today=argentinaDay();
+      const asked=prev?Math.max(prev.day,Math.min(prev.day+1,(Number.isInteger(claim)&&claim>=0&&claim<=27)?claim:prev.day)):0;
+      const blockedToday=Boolean(prev&&asked>prev.day&&prev.day>0&&prev.advancedOn===today);
+      const day=blockedToday&&prev?prev.day:asked;
+      const advancedOn=prev&&day>prev.day&&prev.day>0?today:prev?.advancedOn;
       const opened=Array.isArray(payload.opened)?payload.opened.filter((d:unknown)=>typeof d==='number'&&checkpoints.includes(d)&&d<=day):[];
       const done=day===27&&Boolean(prev?.done||payload.done===true);
       const eligible=(value:unknown,allowed:number[])=>Array.isArray(value)?value.filter((n:unknown):n is number=>typeof n==='number'&&allowed.includes(n)):[];
@@ -293,7 +305,7 @@ export async function POST(request:NextRequest) {
         const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
         const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
         const savedIdentity=prev&&(prev.googleKey||prev.googleRow)?{...(prev.googleKey?{googleKey:prev.googleKey}:{}),...(prev.googleRow?{googleRow:prev.googleRow,registeredAt:prev.registeredAt}:{})}:verified?{googleKey:verified.googleKey,googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:typed&&!prev?{googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:{};
-        const out:Player={id:playerId,...savedIdentity,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
+        const out:Player={id:playerId,...(advancedOn?{advancedOn}:{}),...savedIdentity,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
 
         if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);
         if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));

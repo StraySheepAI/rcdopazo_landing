@@ -82,8 +82,10 @@ export async function listKeys(prefix: string, max = 100): Promise<string[]> {
   const store = netlify();
   const keys = new Set<string>();
   if (store) {
-    const { blobs } = await store.list({ prefix });
-    for (const b of blobs) keys.add(b.key);
+    // Se filtra acá en vez de pedirle el prefijo a Netlify: es poca información y así no depende de cómo
+    // interpreta las barras cada versión del servicio.
+    const { blobs } = await store.list();
+    for (const b of blobs) if (b.key.startsWith(prefix)) keys.add(b.key);
     if (process.env.BLOB_READ_WRITE_TOKEN) {
       try { for (const b of (await list({ prefix, limit: max })).blobs) keys.add(b.pathname); }
       catch { /* Vercel sin operaciones disponibles: alcanza con lo de Netlify */ }

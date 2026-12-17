@@ -5,7 +5,7 @@ const endpoint = "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/jugar/g
 const avatars = ["Atrevia", "Stray", "Parche", "Dima", "Olas", "Tufito"];
 type Player = {id:string;name:string;avatar:number;day:number;inactive:boolean;done:boolean};
 type Data = {capacity:number;active:number;maxCapacity:number;players:Player[];requests:{id:string;name:string;requestedAt:number}[]};
-type Action = {kind:"add-seats";count:number}|{kind:"edit-player";id:string;name:string;avatar:number}|{kind:"set-active";id:string;active:boolean}|{kind:"dismiss-request";id:string};
+type Action = {kind:"add-seats";count:number}|{kind:"edit-player";id:string;name:string;avatar:number;day:number}|{kind:"set-active";id:string;active:boolean}|{kind:"dismiss-request";id:string};
 
 export default function ChallengeRoster(){
   const [data,setData]=useState<Data|null>(null);
@@ -53,13 +53,14 @@ export default function ChallengeRoster(){
     {data&&<details open>
       <summary>Fichas ({data.players.length})</summary>
       {data.players.length===0&&<p>Todavía no hay fichas.</p>}
-      {data.players.map(p=><form key={p.id+":"+p.name+":"+p.avatar} onSubmit={event=>{
+      {data.players.map(p=><form key={p.id+":"+p.name+":"+p.avatar+":"+p.day} onSubmit={event=>{
         event.preventDefault();
         const values=new FormData(event.currentTarget);
-        void mutate({kind:"edit-player",id:p.id,name:String(values.get("alias")||""),avatar:Number(values.get("avatar"))});
+        void mutate({kind:"edit-player",id:p.id,name:String(values.get("alias")||""),avatar:Number(values.get("avatar")),day:Number(values.get("day"))});
       }} style={{display:"flex",alignItems:"end",flexWrap:"wrap",gap:8,padding:"8px 0"}}>
         <label>Apodo <input name="alias" defaultValue={p.name} maxLength={20} required disabled={busy}/></label>
         <label>Personaje <select name="avatar" defaultValue={p.avatar} disabled={busy}>{avatars.map((name,i)=><option value={i} key={name}>{name}</option>)}</select></label>
+        <label>Casilla <input name="day" type="number" min={0} max={27} step={1} defaultValue={p.day} required disabled={busy} style={{width:"4.5em"}}/></label>
         <small>{p.inactive?"Pausada":p.done?"Terminó":"Día "+p.day}</small>
         <button disabled={busy}>Guardar ficha</button>
         <button type="button" disabled={busy} onClick={()=>void mutate({kind:"set-active",id:p.id,active:p.inactive})}>{p.inactive?"Reactivar":"Pausar"}</button>
