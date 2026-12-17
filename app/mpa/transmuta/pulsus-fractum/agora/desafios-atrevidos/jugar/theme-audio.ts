@@ -37,7 +37,7 @@ export const themeAudioScript = String.raw`
   const themes = {
     normal: { bpm: 78, bass: [45,41,48,43], chords: [[57,60,64,71],[53,57,60,64],[55,60,64,67],[55,59,62,69]], melody: [76,74,72,71, 69,72,76,74, 79,76,74,72, 71,74,69,67], wave: 'sine' },
     xmas: { bpm: 126, bass: [48,48,48,48,41,48,43,43,48,48,48,48,41,48,43,48], chords: [[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[55,59,62],[60,64,67],[60,64,67],[60,64,67],[60,64,67],[53,57,60],[60,64,67],[55,59,62,65],[60,64,67]] },
-    beach: { bpm: 108, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
+    beach: { bpm: 116, bass: [50,43,48,45], chords: [[57,62,65],[55,59,62],[55,60,64],[57,61,64]], melody: [77,74,72,74, 71,74,79,77, 76,72,67,72, 73,76,81,76], wave: 'triangle' },
   };
   // Jingle Bells chorus (James Pierpont, 1857): original Web Audio arrangement, no sampled recording.
   const jingleLead=[
@@ -109,6 +109,17 @@ export const themeAudioScript = String.raw`
     osc.onended=()=>{voices.delete(osc);osc.disconnect();amp.disconnect()};osc.start(at);osc.stop(at+.142);
     tone(high?92:79,at,.036,(high?.014:.009)*strength,'triangle');
   }
+  function beachPan(note, at, len, strength) {
+    const panLength=Math.min(.43,len);
+    tone(note,at,panLength,.085*strength,'sine');
+    tone(note+12,at+.002,panLength*.70,.038*strength,'sine');
+    tone(note+19,at+.004,panLength*.49,.012*strength,'triangle');
+    tone(note+27,at+.006,panLength*.25,.009*strength,'sine');
+  }
+  function beachClave(at) {
+    tone(88,at,.041,.029,'triangle');
+    tone(100,at+.002,.024,.011,'sine');
+  }
   let holidayNoise;
   function holidayDrum(kind, at, strength=1) {
     if(kind==='kick'){
@@ -166,18 +177,18 @@ export const themeAudioScript = String.raw`
           for(let i=0;i<trins;i++)tone([100,105,108][i],swung+i*sub*.26,q*.31,[.018,.014,.010][i],'triangle');
         }
       }else{
-        // Beach: syncopated hand drums, shaker, offbeat chords and a steel-pan-like lead.
+        // Beach: steel pan, hand drums, shaker and a two-bar 3–2 clave.
         const upbeat=next+(beat%2?sub*.08:0), second=step>=32;
         if([0,3,6].includes(beat))tone(song.bass[bar]+(beat===6?7:0),upbeat,q*(beat===0?.93:.56),.093,'sine');
         if([1,3,5,7].includes(beat))chord.forEach((n,i)=>tone(n+12,upbeat+i*.013,q*.28,.019,'triangle'));
         const hits=second?[0,3,4,7]:[0,2,5,7], index=hits.indexOf(beat);
         if(index>=0){
           const n=motif[bar*4+index]+(second&&index===2?12:0);
-          tone(n,upbeat,q*(index===0?.84:.56),.072,'sine');
-          tone(n+12,upbeat+.005,q*.37,.033,'triangle',true);
+          beachPan(n,upbeat,q*(index===0?.84:.56),index===0?1:.79);
         }
         if([0,3,4,6,7].includes(beat))coastPercussion(upbeat,beat!==0&&beat!==4,beat===7?.55:.84);
-        holidayDrum('hat',upbeat+.008,beat%2?.74:.40);
+        if((bar%2===0?[0,3,6]:[2,4]).includes(beat))beachClave(upbeat+.017);
+        holidayDrum('hat',upbeat+.008,beat%2?.87:.46);
       }
       step=(step+1)%(current==='xmas'?xmasSteps:64);next+=sub;
     }

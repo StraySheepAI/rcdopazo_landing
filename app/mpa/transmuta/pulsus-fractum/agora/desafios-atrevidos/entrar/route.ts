@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRetoSecret, issueRetoToken, maxAge, retoCookie, retoPath } from '../acceso';
+import { getRetoSecret, issueRetoToken, maxAge, playerCookie, readPlayerId, retoCookie, retoPath } from '../acceso';
 
 export async function POST(request: NextRequest) {
-  if (!getRetoSecret()) return new Response('El acceso no está disponible en este momento.', { status: 503 });
+  const config = getRetoSecret();
+  if (!config) return new Response('El acceso no está disponible en este momento.', { status: 503 });
   const data = await request.formData().catch(() => null);
   const code = data?.get('clave');
   const lang = data?.get('lang');
@@ -14,7 +15,8 @@ export async function POST(request: NextRequest) {
     query.set('clave', 'incorrecta');
     if (register) query.set('destino','registro');
   }
-  const path = register && token ? retoPath + '/registro' : retoPath;
+  const player = readPlayerId(request.cookies.get(playerCookie)?.value, config.key);
+  const path = token && (register || !player) ? retoPath + '/registro' : retoPath;
   const params = query.toString();
   const response = new NextResponse(null, {
     status: 303,
