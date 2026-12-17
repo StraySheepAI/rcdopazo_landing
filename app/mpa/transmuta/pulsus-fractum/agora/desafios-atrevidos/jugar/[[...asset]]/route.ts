@@ -1,4 +1,5 @@
 import { get } from '@vercel/blob';
+import { manualPdfBase64 } from '../manual-pdf';
 import { addMpaSpiralBoard } from '../spiral-board';
 import { addMpaCheckpointDice } from '../checkpoint-dice';
 import { themeAudioScript } from '../theme-audio';
@@ -242,14 +243,17 @@ const practiceBar = String.raw`<style>
 details#practiceArchitect a{display:inline-block;padding:.65rem;color:#edd6b3}
 #practiceGuide{font-size:.87rem;border-inline-start:2px solid #c1a66b;padding:.45rem .7rem;margin:.5rem 0;color:#eadbe9}
 #practiceGuide button{min-height:44px}
+#downloadGameManual{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .65rem;border:1px solid #c1a66b;border-radius:.65rem;color:#f2dfb9;font-size:.85rem;text-decoration:none}
+#downloadGameManual:hover,#downloadGameManual:focus-visible{background:#442a58;color:#fff}
 @media(min-width:801px){.mpa-play-shell .layout{grid-template-columns:minmax(270px,.85fr) minmax(0,1.35fr)}.mpa-play-shell .layout>#practicePanel{grid-column:1;min-width:0}.mpa-play-shell .layout>#practiceBoard{grid-column:2}}
 </style>
-<div class="practiceJumps"><button id="jumpPractice" class="practicePrimary" type="button"></button><button id="jumpBoard" type="button"></button><details id="practiceSettings" hidden><summary id="practiceSettingsTitle"></summary></details></div>`;
+<div class="practiceJumps"><button id="jumpPractice" class="practicePrimary" type="button"></button><button id="jumpBoard" type="button"></button><a id="downloadGameManual" href="/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/jugar/manual.pdf" download>Descargar manual (PDF)</a><details id="practiceSettings" hidden><summary id="practiceSettingsTitle"></summary></details></div>`;
 const practicePanel = String.raw`<div id="practiceVoice" hidden><img id="practiceAvatar" alt="" width="62" height="64"><p id="practiceBubble" aria-live="polite"></p></div><p id="practiceNext" hidden></p><p id="practiceDay" hidden></p><div id="practiceGuide" hidden><p id="practiceGuideText"></p><button id="practiceGuideClose" type="button"></button></div>`;
 const practiceScript = String.raw`const practicePanel=$('practicePanel'),practiceBoard=$('practiceBoard');
 practicePanel.parentElement.insertBefore(practicePanel,practiceBoard);
 $('jumpPractice').textContent=word('Ir a mi práctica','Go to my practice');
 $('jumpBoard').textContent=word('Ver el tablero','See the board');
+$('downloadGameManual').textContent=word('Descargar manual (PDF)','Download manual (PDF, Spanish)');
 function takeMeTo(target){
  target.focus({preventScroll:true});
  target.scrollIntoView({block:'start',behavior:'instant'});
@@ -338,6 +342,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
     return NextResponse.redirect(target,{headers:noStore});
   }
   const key = parts.join('/') || (en ? 'en.html' : 'index.html');
+  if (key === 'manual.pdf') {
+    return new NextResponse(Uint8Array.from(Buffer.from(manualPdfBase64, 'base64')), {headers: {
+      ...noStore, 'Content-Type': 'application/pdf',
+      'Content-Disposition': 'attachment; filename="Manual_de_juego_Un_dia_del_otro_lado_MPA.pdf"',
+    }});
+  }
   if (sheets[key]) return NextResponse.redirect(new URL(retoPath + '/material/' + sheets[key], req.nextUrl), {headers:noStore});
   const ownerTrack = isMpaMedia(key);
   if (!ownerTrack && !assets.test(key)) return new NextResponse(null,{status:404,headers:noStore});
