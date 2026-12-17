@@ -8,7 +8,8 @@ export function getRetoSecret() {
   try {
     const { key, pass } = JSON.parse(process.env.MPA_RETO_ACCESS ?? '');
     if (typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key) || typeof pass !== 'string' || !pass) return null;
-    return { key: Buffer.from(key, 'hex'), pass };
+    const secret=Buffer.from(key,'hex');
+    return { key:process.env.VERCEL_ENV==='preview'?createHmac('sha256',secret).update('mpa-reto-google-piloto-v1').digest():secret, pass };
   } catch { return null; }
 }
 const mac = (key: Buffer, value: string) => createHmac('sha256', key).update(value).digest('hex');
@@ -18,6 +19,14 @@ export function issueRetoToken(code: string) {
   const config = getRetoSecret();
   if (!config || typeof code !== 'string' || code.length > 100 ||
       !timingSafeEqual(Buffer.from(mac(config.key, normalize(code))), Buffer.from(mac(config.key, normalize(config.pass))))) return null;
+  const expiry = String(Math.floor(Date.now() / 1000) + maxAge);
+  return expiry + '.' + mac(config.key, 'reto-v1.' + expiry);
+}
+
+// Quien ya tiene ficha no vuelve a escribir la clave: se le renueva sola.
+export function renewRetoToken() {
+  const config = getRetoSecret();
+  if (!config) return null;
   const expiry = String(Math.floor(Date.now() / 1000) + maxAge);
   return expiry + '.' + mac(config.key, 'reto-v1.' + expiry);
 }
