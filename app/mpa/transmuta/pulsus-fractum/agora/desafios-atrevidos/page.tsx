@@ -123,6 +123,7 @@ export default async function Reto({ searchParams }: Props) {
           <Image src="/RD_Brillante_Web.webp" width={44} height={36} alt="" unoptimized />
           <span>RocíoDopazo.com ↗</span>
         </a>
+        <a href="/privacidad">{en ? 'Privacy' : 'Privacidad'}</a>
       </footer>
     </main>
   );
