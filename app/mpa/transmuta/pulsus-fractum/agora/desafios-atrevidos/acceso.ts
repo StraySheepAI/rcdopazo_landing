@@ -23,6 +23,14 @@ export function issueRetoToken(code: string) {
   return expiry + '.' + mac(config.key, 'reto-v1.' + expiry);
 }
 
+// Quien ya tiene ficha no vuelve a escribir la clave: se le renueva sola.
+export function renewRetoToken() {
+  const config = getRetoSecret();
+  if (!config) return null;
+  const expiry = String(Math.floor(Date.now() / 1000) + maxAge);
+  return expiry + '.' + mac(config.key, 'reto-v1.' + expiry);
+}
+
 export function hasRetoAccess(token?: string) {
   const config = getRetoSecret();
   const match = token?.match(/^(\d{10})\.([0-9a-f]{64})$/);

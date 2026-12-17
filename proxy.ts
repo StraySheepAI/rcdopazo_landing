@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getRetoSecret, hasRetoAccess, maxAge, playerCookie, readPlayerId, renewRetoToken, retoCookie } from "./app/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/acceso";
 
 const retoPath = "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos";
 
@@ -36,6 +37,17 @@ export function proxy(request: NextRequest) {
     if (canonical && hostname && hostname !== canonical.hostname) {
       const target = new URL(request.nextUrl.pathname + request.nextUrl.search, canonical.origin);
       return NextResponse.redirect(target, { status: 307, headers: { "Cache-Control": "private, no-store" } });
+    }
+    // Tener ficha alcanza para entrar: si la clave venció, se renueva sola.
+    const config = getRetoSecret();
+    if (config && !hasRetoAccess(request.cookies.get(retoCookie)?.value) && readPlayerId(request.cookies.get(playerCookie)?.value, config.key)) {
+      const token = renewRetoToken();
+      if (token) {
+        request.cookies.set(retoCookie, token);
+        const response = NextResponse.next({ request: { headers: request.headers } });
+        response.cookies.set(retoCookie, token, { httpOnly: true, secure: process.env.NODE_ENV !== "development", sameSite: "lax", path: retoPath, maxAge });
+        return response;
+      }
     }
   }
 
