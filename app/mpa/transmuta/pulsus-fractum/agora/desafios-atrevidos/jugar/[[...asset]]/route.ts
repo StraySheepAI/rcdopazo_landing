@@ -1,4 +1,4 @@
-import { get } from '@vercel/blob';
+import { readJSON, storeReady } from '../../reto-store';
 import { addMpaSpiralBoard } from '../spiral-board';
 import { addMpaCheckpointDice } from '../checkpoint-dice';
 import { themeAudioScript } from '../theme-audio';
@@ -348,11 +348,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
       if(ownerTrack) return new NextResponse(null,{status:403,headers:noStore});
       return NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
     }
-    if(process.env.BLOB_READ_WRITE_TOKEN){
+    if(storeReady()){
       try {
-        const roster=await get((isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/')+'registry.json',{access:'private',useCache:false});
-        if(roster?.statusCode===200&&roster.stream){
-          const data=await new Response(roster.stream).json() as {players:Array<{id:string;inactive?:boolean}>};
+        const roster=await readJSON<{players:Array<{id:string;inactive?:boolean}>}>((isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/')+'registry.json');
+        if(roster){
+          const data=roster.value;
           const player=data.players.find(p=>p.id===id);
           if(!player||player.inactive) return new NextResponse(en?'This token is on pause. Ask the organizer to reactivate it.':'Esta ficha está pausada. Pedile a la administradora que la reactive.',{status:403,headers:noStore});
         }
