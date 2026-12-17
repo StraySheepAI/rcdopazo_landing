@@ -1,4 +1,4 @@
-import { get, put, list, BlobPreconditionFailedError } from '@vercel/blob';
+import { listKeys, readJSON, StoreConflict, storeReady, writeJSON } from '../../reto-store';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
@@ -47,11 +47,8 @@ const failure=(e:unknown)=>e instanceof RegistryError?json({error:e.code,...e.de
 const showPlayer=(p:Player)=>{const {inactive,priorIdentity,googleKey,googleRow,registeredAt,...data}=p;void inactive;void priorIdentity;void googleKey;void googleRow;void registeredAt;return data};
 const adminView=(r:Registry)=>({capacity:r.capacity,active:occupied(r),maxCapacity,requests:r.requests,players:r.players.map(({id,name,avatar,day,inactive,done})=>({id,name,avatar,day,inactive:Boolean(inactive),done}))});
 async function registry():Promise<Versioned>{
-  const existing=await get(prefix+ledgerKey,{access:'private',useCache:false});
-  if(existing?.statusCode===200&&existing.stream){
-    if(!existing.blob.etag)throw new Error('Missing registry version');
-    return {value:await new Response(existing.stream).json() as Registry,etag:existing.blob.etag};
-  }
+  const existing=await readJSON<Registry>(prefix+ledgerKey);
+  if(existing)return existing;
   // Copy the original saves only when first creating the ledger.
   return {value:{capacity:initialCapacity,players:await scan<Player>('players/',1000),requests:[]},etag:null};
 }
@@ -59,11 +56,10 @@ async function transact<T>(change:(r:Registry)=>T):Promise<T>{
   for(let attempt=0;attempt<22;attempt++){
     const {value,etag}=await registry(), output=change(value);
     try{
-      await put(prefix+ledgerKey,JSON.stringify(value),{access:'private',addRandomSuffix:false,allowOverwrite:etag!==null,contentType:'application/json',cacheControlMaxAge:60,...(etag?{ifMatch:etag}:{})});
+      await writeJSON(prefix+ledgerKey,value,etag);
       return output;
     }catch(e){
-      // Concurrent initialization may throw a generic pathname conflict.
-      if(!(e instanceof BlobPreconditionFailedError)&&(etag!==null||!(await registry()).etag))throw e;
+      if(!(e instanceof StoreConflict))throw e;
       await new Promise(resolve=>setTimeout(resolve,8+Math.random()*25+attempt*3));
     }
   }
@@ -126,7 +122,7 @@ function csvField(input:unknown) {
 }
 async function rosterExport(request:NextRequest) {
   if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
-  if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+  if(!storeReady())return json({error:'storage'},503);
   try {
     const {value:{players:all}}=await registry();
     const rows=[['Apodo','Ficha','Casilla actual','Cofres abiertos','Cofres en equipo','Terminó','Última actividad UTC','ID de ficha','Estado']];
@@ -137,15 +133,14 @@ async function rosterExport(request:NextRequest) {
   }catch {return json({error:'storage'},503)}
 }
 async function read<T>(path:string):Promise<T|null> {
-  try{const result=await get(prefix+path,{access:'private',useCache:false});if(!result||result.statusCode!==200||!result.stream)return null;return await new Response(result.stream).json() as T;}
-  catch(e){if(e&&typeof e==='object'&&'statusCode' in e&&e.statusCode===404)return null;throw e;}
+  return (await readJSON<T>(prefix+path))?.value??null;
 }
 async function write(path:string,data:unknown) {
-  await put(prefix+path,JSON.stringify(data),{access:'private',allowOverwrite:true,addRandomSuffix:false,contentType:'application/json',cacheControlMaxAge:60});
+  await writeJSON(prefix+path,data);
 }
 async function scan<T>(path:string,max=100) {
-  const {blobs}=await list({prefix:prefix+path,limit:max});
-  const result = await Promise.all(blobs.map(b=>read<T>(b.pathname.slice(prefix.length))));
+  const keys=await listKeys(prefix+path,max);
+  const result = await Promise.all(keys.map(k=>read<T>(k.slice(prefix.length))));
   return result.filter(b=>b!==null) as T[];
 }
 const recordPath=(to:string,day:number,from:string)=>'in/'+to+'/'+day+'-'+from+'.json';
@@ -163,19 +158,19 @@ export async function GET(request:NextRequest) {
   if(query.get('export')==='csv')return rosterExport(request);
   if(query.get('admin')==='1'){
     if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
-    if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+    if(!storeReady())return json({error:'storage'},503);
     try{return json(adminView((await registry()).value));}catch(e){return failure(e)}
   }
   if(query.get('resumen')==='1'){
     // Cartelera intentionally exposes an aggregate only; all player records stay behind the existing gate.
-    if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+    if(!storeReady())return json({error:'storage'},503);
     try {
       const {value}=await registry();
       return NextResponse.json({active:occupied(value)},{headers:{'Cache-Control':'public, max-age=0, s-maxage=45, stale-while-revalidate=30','X-Content-Type-Options':'nosniff'}});
     }catch{return json({error:'storage'},503)}
   }
   const config=gate(request);if(!config)return json({error:'access'},401);
-  if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+  if(!storeReady())return json({error:'storage'},503);
   const id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
   if(!id)return json({me:null,others:[],pairs:[]});
   try{
@@ -201,7 +196,7 @@ export async function POST(request:NextRequest) {
   if(isAdmin&&readCampusRole(request)!=='architect')return json({error:'admin'},403);
   const config=isAdmin?null:gate(request);
   if(!isAdmin&&!config)return json({error:'access'},401);
-  if(!process.env.BLOB_READ_WRITE_TOKEN)return json({error:'storage'},503);
+  if(!storeReady())return json({error:'storage'},503);
   const origin=request.headers.get('origin');
   if(origin&&origin!==request.nextUrl.origin&&origin!=='https://www.rociodopazo.com'&&origin!=='https://rociodopazo.com')return json({error:'origin'},403);
   if(Number(request.headers.get('content-length')??0)>4096)return json({error:'size'},413);
@@ -280,7 +275,7 @@ export async function POST(request:NextRequest) {
       const prior=prev?.priorIdentity;
         const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
         const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
-        const savedIdentity=prev?.googleKey?{googleKey:prev.googleKey,googleRow:prev.googleRow,registeredAt:prev.registeredAt}:verified?{googleKey:verified.googleKey,googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:typed&&!prev?{googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:{};
+        const savedIdentity=prev&&(prev.googleKey||prev.googleRow)?{...(prev.googleKey?{googleKey:prev.googleKey}:{}),...(prev.googleRow?{googleRow:prev.googleRow,registeredAt:prev.registeredAt}:{})}:verified?{googleKey:verified.googleKey,googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:typed&&!prev?{googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:{};
         const out:Player={id:playerId,...savedIdentity,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
 
         if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);

@@ -1,4 +1,4 @@
-import { get } from '@vercel/blob';
+import { readJSON, storeReady } from '../../../reto-store';
 import { NextRequest, NextResponse } from 'next/server';
 import { getRetoSecret, hasRetoAccess, playerCookie, playerSignature, playerUuid, retoCookie, retoPath } from '../../../acceso';
 import { flowCookie, googleConfig, googleCookieOptions, identityCookie, isGooglePreview, requiresGoogleRegistration, pilotPrefix, readGoogleFlow, sealGoogleIdentity, verifiedGoogleKey } from '../../../google-pilot';
@@ -21,12 +21,10 @@ export async function GET(req:NextRequest){
   const code=req.nextUrl.searchParams.get('code');
   if(!flow||req.nextUrl.searchParams.get('state')!==flow.state||!code||code.length>2048||req.nextUrl.searchParams.has('error'))return go('/registro','error');
   try {
-    if(!process.env.BLOB_READ_WRITE_TOKEN)return go('/registro','error');
+    if(!storeReady())return go('/registro','error');
     const identity=await verifiedGoogleKey(code,flow,config,reto.key);
     if(!identity)return go('/registro','error');
-    const blob=await get((isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/')+'registry.json',{access:'private',useCache:false});
-    if(blob&&blob.statusCode!==200)return go('/registro','error');
-    const raw=blob?.statusCode===200&&blob.stream?await new Response(blob.stream).json():null;
+    const raw=(await readJSON((isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/')+'registry.json'))?.value??null;
     const player=(raw as {players?:{googleKey?:string;id:string;inactive?:boolean;name:string;googleRow?:number;registeredAt?:number}[]}|null)?.players?.find(p=>p.googleKey===identity.googleKey);
     if(player){
       if(player.inactive||!playerUuid.test(player.id))return go('/registro','inactive');
