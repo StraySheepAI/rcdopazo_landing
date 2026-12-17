@@ -122,6 +122,8 @@ function tokenPanel(){
  tokenCode.hidden=!registered;
  tokenRestore.hidden=registered;
  $('mpaProfileBar').hidden=!registered;
+ tokenDetails.hidden=registered&&!editingToken;
+ if(tokenDetails.hidden)tokenDetails.open=false;
  editToken.textContent=editingToken?word('Listo','Done'):word('Cambiar ficha o apodo','Change token or nickname');
  editToken.setAttribute('aria-expanded',String(editingToken));
  if(registered){
@@ -229,9 +231,20 @@ const practiceBar = String.raw`<style>
 #practicePanel,#practiceBoard{scroll-margin-top:1rem}
 @media(min-width:801px){.layout>#practicePanel{grid-column:2;grid-row:1}.layout>#practiceBoard{grid-column:1;grid-row:1}}
 @media(max-width:800px){#practicePanel{min-width:0}.side #advance{width:100%;min-height:46px}}
+
+.mpa-play-shell .layout>#practicePanel{background:#2b1935;border-color:#795687}
+.mpa-play-shell #practiceDay{color:#f5a4d3;font-weight:750;font-size:.84rem;letter-spacing:.07em;text-transform:uppercase}
+.mpa-play-shell #practicePanel #advance:not(:disabled){min-height:46px;background:linear-gradient(105deg,#a88445,#e3c792 52%,#b89658);color:#241526;border-color:#dbc08d;font-weight:750}
+.mpa-play-shell #jumpPractice:not([data-return]),.mpa-play-shell #practiceGuide[hidden],#practiceSettings[hidden]{display:none!important}
+#practiceSettings summary,#practiceArchitect summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding-inline:.65rem;color:#eed2ac}
+#practiceSettings .quick{margin:.25rem 0}#practiceSettings #mpaProfileBar{margin:.2rem .6rem}
+details#practiceArchitect a{display:inline-block;padding:.65rem;color:#edd6b3}
+#practiceGuide{font-size:.87rem;border-inline-start:2px solid #c1a66b;padding:.45rem .7rem;margin:.5rem 0;color:#eadbe9}
+#practiceGuide button{min-height:44px}
+@media(min-width:801px){.mpa-play-shell .layout>#practicePanel{grid-column:1}.mpa-play-shell .layout>#practiceBoard{grid-column:2}}
 </style>
-<div class="practiceJumps"><button id="jumpPractice" class="practicePrimary" type="button"></button><button id="jumpBoard" type="button"></button></div>`;
-const practicePanel = String.raw`<div id="practiceVoice" hidden><img id="practiceAvatar" alt="" width="62" height="64"><p id="practiceBubble" aria-live="polite"></p></div><p id="practiceNext" hidden></p>`;
+<div class="practiceJumps"><button id="jumpPractice" class="practicePrimary" type="button"></button><button id="jumpBoard" type="button"></button><details id="practiceSettings" hidden><summary id="practiceSettingsTitle"></summary></details></div>`;
+const practicePanel = String.raw`<div id="practiceVoice" hidden><img id="practiceAvatar" alt="" width="62" height="64"><p id="practiceBubble" aria-live="polite"></p></div><p id="practiceNext" hidden></p><p id="practiceDay" hidden></p><div id="practiceGuide" hidden><p id="practiceGuideText"></p><button id="practiceGuideClose" type="button"></button></div>`;
 const practiceScript = String.raw`const practicePanel=$('practicePanel'),practiceBoard=$('practiceBoard');
 practicePanel.parentElement.insertBefore(practicePanel,practiceBoard);
 $('jumpPractice').textContent=word('Ir a mi práctica','Go to my practice');
@@ -242,6 +255,22 @@ function takeMeTo(target){
 }
 $('jumpBoard').onclick=()=>takeMeTo(practiceBoard);
 $('jumpPractice').onclick=()=>{view=s.day;render();takeMeTo(practicePanel)};
+const settings=$('practiceSettings'), bar=$('jumpBoard').parentElement, profile=$('mpaProfileBar'), quick=document.querySelector('.quick');
+$('practiceSettingsTitle').textContent=word('Ajustes','Settings');
+function collapsibleQuick(){
+ if(!quick)return;
+ for(const item of [...quick.children]){
+  const key=((item.id||'')+' '+(item.getAttribute('aria-label')||'')+' '+item.textContent.trim()).toLocaleLowerCase();
+  if(item.matches('button,a')&&/help|ayuda|support/i.test(key.trim()))bar.append(item);
+ }
+ settings.append(quick);
+}
+collapsibleQuick();
+if(profile)settings.append(profile);
+$('practiceGuideText').textContent=word('1. Leé la consigna. 2. Hacé la práctica en tu cuaderno. 3. Marcala como hecha para avanzar.','1. Read the prompt. 2. Follow it in your notebook. 3. Mark it complete to move on.');
+$('practiceGuideClose').textContent=word('Entendido','Got it');
+let guideSeen=false;try{guideSeen=localStorage.getItem('mpa-practice-guide-v1')==='1'}catch{}
+$('practiceGuideClose').onclick=()=>{guideSeen=true;try{localStorage.setItem('mpa-practice-guide-v1','1')}catch{};$('practiceGuide').hidden=true;$('advance').focus()};
 const welcomeTokens={
  0:['Tu ficha ya está. ¿Abrimos la primera escena?','Your token is ready. Shall we open the first scene?'],
  1:['¡Ya empezaste! Elegí un detalle que puedas ver: una puerta, una mesa, una ventana. Empezá por ahí.','You’ve started! Choose one thing you can see: a door, a table, a window. Start there.'],
@@ -250,6 +279,11 @@ const welcomeTokens={
 };
 function refreshPractice(){
  const here=view===s.day&&!s.done;
+ const day=$('practiceDay');
+ if($('practiceVoice').previousElementSibling!==day)$('practiceVoice').before(day);day.hidden=s.done;day.textContent=view>0?word('Día '+view,'Day '+view):word('La largada','The starting line');
+ $('jumpPractice').toggleAttribute('data-return',!here&&!s.done);
+ $('practiceGuide').hidden=guideSeen||!here||view>1;
+ settings.hidden=false;
  const lines=welcomeTokens[view]||['Podés retomar desde esta casilla cuando quieras. No tenés que empezar de nuevo.','You can return to this tile whenever you want. You don’t have to start over.'];
  const voice=$('practiceVoice'), line=$('practiceBubble'), next=$('practiceNext');
  voice.hidden=!here;next.hidden=!here;
@@ -270,6 +304,7 @@ function refreshPractice(){
  } else {
   next.textContent=word('Seguí la consigna de esta casilla. Los cofres suman a tu colección: no hace falta abrirlos para avanzar.','Follow the prompt for this tile. Chests are collectibles: you can advance without opening them.');
  }
+ if(view>0&&!advance.disabled&&/^(avanzar(?:\s|$)|advance(?:\s|$)|marcar día|mark day|completar día|complete day)/i.test(advance.textContent.trim()))advance.textContent=word('Hice la práctica · avanzar','I did the practice · advance');
 }
 const renderBeforePractice=render;
 render=function(){renderBeforePractice();refreshPractice();};
@@ -359,7 +394,7 @@ body.mpa-play-shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer
     html = html.replace('</script></html>', () => '</script><script>' + themeAudioScript + '</script></html>');
     if(readCampusRole(req)==='architect'){
       const label=en?'Manage tokens and spots':'Administrar fichas y cupos';
-      html=html.replace('<div class="practiceJumps">','<div class="practiceJumps"><a href="/admin-campus#registro-reto" style="display:inline-flex;align-items:center;min-height:44px;padding:.35rem .55rem;color:#e6d4bb;text-underline-offset:.22em">'+label+' ↗</a>');
+      html=html.replace('<div class="practiceJumps">','<div class="practiceJumps"><details id="practiceArchitect"><summary>'+(en?'Organizer tools':'Herramientas de Arquitecta')+'</summary><a href="/admin-campus#registro-reto">'+label+' ↗</a></details>');
     }
     return new NextResponse(html,{headers});
   }
