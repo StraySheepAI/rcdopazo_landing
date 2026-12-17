@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getRetoSecret, hasRetoAccess, playerCookie, readPlayerId, retoCookie, retoPath } from '../acceso';
 
-import { googleConfig, googleIdentity, requiresGoogleRegistration } from '../google-pilot';
+import { googleConfig, googleIdentity, offersGoogle, requiresGoogleRegistration } from '../google-pilot';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const avatars = [["Atrevia","atrevia","¿Y si abrimos la puerta que nadie se anima a tocar?","What if we open the door nobody dares to touch?","#b864a0"],["Stray","stray","De frente ya lo viste. Vení, miremos desde otro ángulo.","You have seen it head-on. Come look at it from another angle.","#b8858f"],["Parche","bola","Siempre digo «no pasa nada». ¿Y si hoy miro qué sí pasa?","I always say nothing is happening. What if I look at what actually is?","#a18ace"],["Dima","dima","Traeme una palabra. Te muestro lo que guarda adentro.","Bring me a word. I will show you what it holds inside.","#967B45"],["Olas","olas","Me acuerdo de todo. ¿Cuál de esos recuerdos te querés llevar al otro lado?","I remember everything. Which memory do you want to take to the other side?","#bb77a4"],["Tufito","tufito","Huelo que algo cambió. ¿Miramos qué pasó antes de inventarnos el resto?","I can smell a change. Shall we see what happened before we make up the rest?","#77a0cb"]];
@@ -74,24 +74,28 @@ export async function GET(req:NextRequest){
     return NextResponse.redirect(new URL(retoPath+'/jugar/'+query,req.nextUrl),{headers:baseHeaders});
   }
   const googleRequired=requiresGoogleRegistration();
+  const googleOffered=offersGoogle();
   const google=Boolean(googleConfig(req));
   const connected=Boolean(config&&googleIdentity(req,config.key));
   const googleError=req.nextUrl.searchParams.get('google');
+  const askEmail=googleOffered&&!googleRequired&&!connected;
+  const googleFallback=!googleRequired&&googleOffered&&google&&!connected&&!googleError;
   const googleStatus=googleError==='drive'?(en?'We could not save your registration to Drive. Try signing in with Google again.':'No pudimos guardar tu registro en Drive. Volvé a entrar con Google.'):googleError==='inactive'?(en?'Your token is paused. Ask the organizer.':'Tu ficha está pausada. Consultá con la administradora.'):googleError==='error'?(en?'Google sign-in did not finish. Try signing in with Google again.':'No se completó el acceso con Google. Volvé a intentar con Google.'):'';
+  const fallbackNote=googleRequired?'':(en?' Or create your token below without Google.':' O creá tu ficha acá abajo, sin Google.');
   const nonce=randomBytes(18).toString('base64');
   const game= retoPath+'/jugar/';
   const txt=en?{
     back:'Back to the challenge', other:'Español', heading:'Create your token', page:'Join the game',
     lead:'Choose a token and a nickname once. Then you can enter the shared board.',
     choose:'1. Choose your character', prev:'Previous character', next:'Next character', select:'Choose', selected:'Your character: ', required:'Choose a character to continue.', alias:'2. Name your token', placeholder:'Your nickname',
-    privacy:googleRequired?'Your verified email is saved privately for challenge registration. Other players only see your nickname, character and position.':'Other players can see your nickname, character and position. Your writing stays with you.',
+    privacy:connected?'Your verified email is saved privately for challenge registration. Other players only see your nickname, character and position.':'Other players can see your nickname, character and position. We don’t ask for your phone or email, and your writing stays with you.',
     start:'Register and enter the board', returning:'I already have a token', recover:'Recover your progress with the private code you saved on your other device.', code:'Recovery code', resume:'Restore and enter',
     full:'All player spots are taken. You can ask the organizer for a spot.', request:'Request a spot', requested:'Your request was saved. Try registering again once the organizer adds a spot.', seat:'A spot is available now. Try registering again.', inactive:'This token is inactive. Ask the organizer before trying again.', busy:'Connecting…', invalid:'Check your nickname or recovery code and try again.', failed:'Your token could not be saved. Check your connection and try again.',
   }:{
     back:'Volver al desafío', other:'English', heading:'Creá tu ficha', page:'Entrá al juego',
     lead:'Elegí una ficha y un apodo una sola vez. Después entrás al tablero compartido.',
     choose:'1. Elegí tu personaje', prev:'Personaje anterior', next:'Personaje siguiente', select:'Elegir', selected:'Tu personaje: ', required:'Elegí un personaje para seguir.', alias:'2. Poné un apodo', placeholder:'Tu apodo',
-    privacy:googleRequired?'Tu correo verificado queda en el registro privado del reto. El grupo solo ve tu apodo, personaje y casilla.':'El grupo ve tu apodo, personaje y casilla. Lo que escribís queda con vos.',
+    privacy:connected?'Tu correo verificado queda en el registro privado del reto. El grupo solo ve tu apodo, personaje y casilla.':'El grupo ve tu apodo, personaje y casilla. No te pedimos teléfono ni mail, y lo que escribís queda con vos.',
     start:'Registrarme y entrar al tablero', returning:'Ya tengo una ficha', recover:'Recuperá tu avance con el código privado que guardaste en tu otro dispositivo.', code:'Código de recuperación', resume:'Recuperar y entrar',
     full:'Se llenaron los lugares del reto. Podés pedirle un lugar a la administradora.', request:'Pedir un lugar', requested:'Tu pedido quedó anotado. Cuando la administradora habilite un lugar, volvé a intentar el registro.', seat:'Ya hay un lugar disponible. Volvé a intentar el registro.', inactive:'Esta ficha está inactiva. Consultá con la administradora.', busy:'Conectando…', invalid:'Revisá el apodo o el código e intentá de nuevo.', failed:'No pude guardar la ficha. Revisá la conexión y probá de nuevo.',
   };
@@ -141,7 +145,7 @@ for (const form of document.querySelectorAll('form[data-action]')) form.addEvent
   const restore=form.dataset.action==='restore';
   if(!restore&&choice.value===''){get('chosen-status').textContent=msg.required;get('choose').focus();return;}
   const data=restore?{kind:'restore',code:String(fields.get('code')||'').trim()}:
-    {kind:'player',name:String(fields.get('alias')||'').trim(),avatar:Number(fields.get('avatar')),day:0};
+    {kind:'player',name:String(fields.get('alias')||'').trim(),avatar:Number(fields.get('avatar')),day:0,...(fields.has('email')?{email:String(fields.get('email')||'').trim()}:{})};
   if(!restore&&!data.name){alertBox.textContent=msg.invalid;form.elements.alias.focus();return;}
   busy=true;
   for(const button of document.querySelectorAll('button'))button.disabled=true;
@@ -154,6 +158,7 @@ for (const form of document.querySelectorAll('form[data-action]')) form.addEvent
       if(!restore&&res.status===409&&out.error==='capacity'){seatRequest.hidden=false;alertBox.textContent=msg.full;seatRequest.scrollIntoView({block:'nearest',behavior:'instant'});return;}
       if(out.error==='drive-registration'){alertBox.textContent=lang==='en'?'Could not save the email to Drive. Try again.':'No se pudo guardar el correo en Drive. Volvé a intentar.';return;}
       if(out.error==='google-required'){location.reload();return;}
+      if(out.error==='email'){alertBox.textContent=lang==='en'?'Check your email and try again.':'Revisá tu mail y volvé a intentar.';form.elements.email?.focus();return;}
       if(out.error==='inactive'){alertBox.textContent=msg.inactive;return;}
       alertBox.textContent=res.status===400?msg.invalid:msg.failed;return;
     }
@@ -178,10 +183,10 @@ seatRequest.onclick=async()=>{
   finally{busy=false;seatRequest.disabled=false;}
 };
 `;
-  return new NextResponse(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${txt.page} · Magia para Atrevidos</title><style nonce="${nonce}">${styles}</style></head><body><main><nav aria-label="Magia para Atrevidos"><a href="${retoPath+query}">‹ ${txt.back}</a><a href="${retoPath}/registro?lang=${en?'es':'en'}" lang="${en?'es':'en'}">${txt.other}</a></nav><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>${txt.heading}</h1><p>${txt.lead}</p></header>${googleRequired?`<aside class="google-pilot" aria-label="Google"><strong>${en?'Sign in with Google':'Ingresá con Google'}</strong>
+  return new NextResponse(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${txt.page} · Magia para Atrevidos</title><style nonce="${nonce}">${styles}</style></head><body><main><nav aria-label="Magia para Atrevidos"><a href="${retoPath+query}">‹ ${txt.back}</a><a href="${retoPath}/registro?lang=${en?'es':'en'}" lang="${en?'es':'en'}">${txt.other}</a></nav><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>${txt.heading}</h1><p>${txt.lead}</p></header>${googleOffered?`<aside class="google-pilot" aria-label="Google"><strong>${en?'Sign in with Google':'Ingresá con Google'}</strong>
 <p>${en?'Your verified email stays in the private challenge register. It is not visible on the board.':'Tu correo verificado queda en el registro privado del reto. No se muestra en el tablero.'}</p>
-${googleStatus?`<p role="alert">${googleStatus}</p>`:''}
-${connected?`<p role="status">${en?'Google account confirmed. Now pick your character and nickname.':'Cuenta de Google confirmada. Ahora elegí tu personaje y apodo.'}</p>`:google?`<a href="${retoPath}/registro/google?lang=${lang}">${en?'Continue with Google →':'Continuar con Google →'}</a><p>${en?'Use this same Google account when you come back.':'Cuando vuelvas, usá la misma cuenta para recuperar tu ficha.'}</p>`:`<p>${en?'Google sign-in is not connected to this preview yet.':'El registro con Google todavía no está disponible.'}</p>`}</aside>`:''}<form method="post" data-action="register"${googleRequired&&!connected?' hidden inert':''}><fieldset><legend>${txt.choose}</legend>${picker}</fieldset><label for="alias" class="field">${txt.alias}</label><input id="alias" name="alias" type="text" required maxlength="20" autocomplete="off" placeholder="${txt.placeholder}" aria-describedby="privacy"><p id="privacy" class="hint">${txt.privacy}</p><button class="primary">${txt.start}</button></form><details><summary>${txt.returning}</summary><p>${txt.recover}</p><form method="post" data-action="restore"><label for="code" class="field">${txt.code}</label><input id="code" name="code" type="text" required maxlength="48" autocapitalize="none" autoCorrect="off" autocomplete="off" spellcheck="false"><button>${txt.resume}</button></form></details><p id="message" role="status" aria-live="polite"></p><button id="request-seat" type="button" hidden>${txt.request}</button></main><script nonce="${nonce}">${client}</script></body></html>`,{headers:{
+${googleStatus?`<p role="alert">${googleStatus}${fallbackNote}</p>`:''}
+${connected?`<p role="status">${en?'Google account confirmed. Now pick your character and nickname.':'Cuenta de Google confirmada. Ahora elegí tu personaje y apodo.'}</p>`:google?`<a href="${retoPath}/registro/google?lang=${lang}">${en?'Continue with Google →':'Continuar con Google →'}</a><p>${en?'Use this same Google account when you come back.':'Cuando vuelvas, usá la misma cuenta para recuperar tu ficha.'}</p>`:`<p>${en?'Google sign-in is not available right now.':'El registro con Google todavía no está disponible.'}${fallbackNote}</p>`}</aside>`:''}${googleFallback?`<details class="google-fallback"><summary>${en?'Can’t use Google? Create your token without it':'¿No podés entrar con Google? Creá tu ficha sin Google'}</summary>`:''}<form method="post" data-action="register"${googleRequired&&!connected?' hidden inert':''}><fieldset><legend>${txt.choose}</legend>${picker}</fieldset><label for="alias" class="field">${txt.alias}</label><input id="alias" name="alias" type="text" required maxlength="20" autocomplete="off" placeholder="${txt.placeholder}" aria-describedby="privacy">${askEmail?`<label for="email" class="field">${en?'3. Your email':'3. Tu mail'}</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="${en?'you@email.com':'tu@mail.com'}" aria-describedby="email-note"><p id="email-note" class="hint">${en?'We use it once to add you to the game group. It stays private and is not shown on the board.':'Lo usamos para sumarte al grupo del juego. Queda privado y no se muestra en el tablero.'}</p>`:''}<p id="privacy" class="hint">${askEmail?(en?'Other players only see your nickname, character and position. Your writing stays with you.':'El grupo solo ve tu apodo, personaje y casilla. Lo que escribís queda con vos.'):txt.privacy}</p><button class="primary">${txt.start}</button></form>${googleFallback?'</details>':''}<details><summary>${txt.returning}</summary><p>${txt.recover}</p><form method="post" data-action="restore"><label for="code" class="field">${txt.code}</label><input id="code" name="code" type="text" required maxlength="48" autocapitalize="none" autoCorrect="off" autocomplete="off" spellcheck="false"><button>${txt.resume}</button></form></details><p id="message" role="status" aria-live="polite"></p><button id="request-seat" type="button" hidden>${txt.request}</button></main><script nonce="${nonce}">${client}</script></body></html>`,{headers:{
     ...baseHeaders,
     'Content-Type':'text/html; charset=utf-8',
     'Content-Security-Policy':`default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`,

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
 import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
-import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, pilotPrefix, requiresGoogleRegistration } from '../../google-pilot';
+import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, offersGoogle, pilotPrefix, requiresGoogleRegistration, validEmail } from '../../google-pilot';
 import { saveRegistrationToDrive } from '../../google-drive-roster';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -256,6 +256,10 @@ export async function POST(request:NextRequest) {
       const name=cleanName(payload.name),avatar=readAvatar(payload.avatar);
       if(!name||avatar===null)return json({error:'profile'},400);
       const verified=id?null:googleIdentity(request,config.key);
+      // Sin Google: quien se inscribe por primera vez deja su mail escrito.
+      const typed=!id&&!verified&&offersGoogle()&&!requiresGoogleRegistration()?String(payload.email??'').trim().toLowerCase():null;
+      if(typed!==null&&!validEmail(typed))return json({error:'email'},400);
+      const email=verified?.email??typed;
       const playerId=id??randomUUID();
       const next=await transact(r=>{
         if(verified){
@@ -276,16 +280,16 @@ export async function POST(request:NextRequest) {
       const prior=prev?.priorIdentity;
         const oldIdentity=Boolean(prior&&prior.name===name&&prior.avatar===avatar);
         const keepPrior=oldIdentity||Boolean(prior&&prev?.name===name&&prev.avatar===avatar);
-        const savedIdentity=prev?.googleKey?{googleKey:prev.googleKey,googleRow:prev.googleRow,registeredAt:prev.registeredAt}:verified?{googleKey:verified.googleKey,googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:{};
+        const savedIdentity=prev?.googleKey?{googleKey:prev.googleKey,googleRow:prev.googleRow,registeredAt:prev.registeredAt}:verified?{googleKey:verified.googleKey,googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:typed&&!prev?{googleRow:1+Math.max(1,...r.players.map(p=>p.googleRow??1)),registeredAt:Date.now()}:{};
         const out:Player={id:playerId,...savedIdentity,name:oldIdentity&&prev?prev.name:name,avatar:oldIdentity&&prev?prev.avatar:avatar,day,opened:[...new Set([...(prev?.opened??[]),...opened])] as number[],black:prev?.black??[],reviewed,integrated,done,editedAt:Date.now(),...(prev?.dice?{dice:prev.dice}:{}),...(keepPrior&&prior?{priorIdentity:prior}:{})};
 
         if(prev)r.players[r.players.indexOf(prev)]=out;else r.players.push(out);
         if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));
         return out;
       });
-      if(verified){
-        try{await saveRegistrationToDrive(next,verified.email);}
-        catch{return json({error:'drive-registration'},503);}
+      if(email&&next.googleRow){
+        try{await saveRegistrationToDrive(next,email);}
+        catch{if(requiresGoogleRegistration())return json({error:'drive-registration'},503);console.error('reto: drive row not saved');}
       }
       const response=cookie(json({me:showPlayer(next)}),next.id,config.key);
       if(verified)response.cookies.set(identityCookie,'',{...googleCookieOptions,maxAge:0});

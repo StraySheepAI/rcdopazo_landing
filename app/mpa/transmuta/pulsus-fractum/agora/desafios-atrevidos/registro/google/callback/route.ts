@@ -1,7 +1,7 @@
 import { get } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
 import { getRetoSecret, hasRetoAccess, playerCookie, playerSignature, playerUuid, retoCookie, retoPath } from '../../../acceso';
-import { flowCookie, googleConfig, googleCookieOptions, identityCookie, isGooglePreview, pilotPrefix, readGoogleFlow, sealGoogleIdentity, verifiedGoogleKey } from '../../../google-pilot';
+import { flowCookie, googleConfig, googleCookieOptions, identityCookie, isGooglePreview, requiresGoogleRegistration, pilotPrefix, readGoogleFlow, sealGoogleIdentity, verifiedGoogleKey } from '../../../google-pilot';
 import { saveRegistrationToDrive } from '../../../google-drive-roster';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -30,7 +30,7 @@ export async function GET(req:NextRequest){
     const player=(raw as {players?:{googleKey?:string;id:string;inactive?:boolean;name:string;googleRow?:number;registeredAt?:number}[]}|null)?.players?.find(p=>p.googleKey===identity.googleKey);
     if(player){
       if(player.inactive||!playerUuid.test(player.id))return go('/registro','inactive');
-      try{await saveRegistrationToDrive(player,identity.email);}catch{return go('/registro','drive');}
+      try{await saveRegistrationToDrive(player,identity.email);}catch{if(requiresGoogleRegistration())return go('/registro','drive');console.error('reto: drive row not saved');}
       const r=go('/jugar/');
       r.cookies.set(playerCookie,player.id+'.'+playerSignature(player.id,reto.key),{...googleCookieOptions,maxAge:60*60*24*60});
       return r;

@@ -8,6 +8,8 @@ export const identityCookie='mpa_reto_google_verified_trial';
 export const pilotPrefix='mpa-reto-google-piloto/v1/';
 export const isGooglePreview = () => process.env.VERCEL_ENV === 'preview';
 export const requiresGoogleRegistration = () => isGooglePreview() || process.env.MPA_GOOGLE_REQUIRED === '1';
+// Google ofrecido como entrada principal, con la ficha de siempre como camino alternativo.
+export const offersGoogle = () => requiresGoogleRegistration() || process.env.MPA_GOOGLE_ENABLED === '1';
 export const googleCookieOptions = { path: retoPath, httpOnly: true, secure: true, sameSite: 'lax' as const, maxAge: 600 };
 const nonce = () => randomBytes(32).toString('base64url');
 const hexKey = /^[a-f0-9]{64}$/;
@@ -16,7 +18,7 @@ type Session = { at:number; state:string; nonce:string; verifier:string; lang:'e
 const now = () => Math.floor(Date.now()/1000);
 
 export function googleConfig(req:NextRequest) {
-  if (!requiresGoogleRegistration() || !driveReady()) return null;
+  if (!offersGoogle() || !driveReady()) return null;
   const clientId=process.env.MPA_GOOGLE_CLIENT_ID?.trim();
   const clientSecret=process.env.MPA_GOOGLE_CLIENT_SECRET?.trim();
   const configuredOrigin=(isGooglePreview()?process.env.MPA_GOOGLE_PREVIEW_ORIGIN:process.env.MPA_GOOGLE_ORIGIN)?.trim();
@@ -52,7 +54,7 @@ export function readGoogleFlow(key:Buffer,token?:string):Session|null {
   return f&&randomToken.test(f.state)&&randomToken.test(f.nonce)&&randomToken.test(f.verifier)&&(f.lang==='es'||f.lang==='en')?f:null;
 }
 type Identity={googleKey:string; email:string};
-const validEmail=(x:unknown):x is string=>typeof x==='string'&&x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+export const validEmail=(x:unknown):x is string=>typeof x==='string'&&x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
 export const sealGoogleIdentity=(key:Buffer,value:Identity)=>seal(key,'google-player-with-email-v1',{at:now(),...value});
 export function googleIdentity(req:NextRequest,key:Buffer){
   if(!googleConfig(req))return null;

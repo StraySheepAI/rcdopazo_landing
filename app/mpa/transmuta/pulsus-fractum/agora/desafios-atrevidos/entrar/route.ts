@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRetoSecret, issueRetoToken, maxAge, playerCookie, readPlayerId, retoCookie, retoPath } from '../acceso';
+import { getRetoSecret, issueRetoToken, maxAge, retoCookie, retoPath } from '../acceso';
 
 export async function POST(request: NextRequest) {
   const config = getRetoSecret();
@@ -15,8 +15,8 @@ export async function POST(request: NextRequest) {
     query.set('clave', 'incorrecta');
     if (register) query.set('destino','registro');
   }
-  const player = readPlayerId(request.cookies.get(playerCookie)?.value, config.key);
-  const path = token && (register || !player) ? retoPath + '/registro' : retoPath;
+  // La clave abre el reto. El registro se pide solo a quien viene a jugar (destino=registro).
+  const path = token && register ? retoPath + '/registro' : retoPath;
   const params = query.toString();
   const response = new NextResponse(null, {
     status: 303,

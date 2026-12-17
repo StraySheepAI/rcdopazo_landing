@@ -11,7 +11,7 @@ function retoGoogleOrigin() {
   const value =
     process.env.VERCEL_ENV === "preview"
       ? process.env.MPA_GOOGLE_PREVIEW_ORIGIN
-      : process.env.MPA_GOOGLE_REQUIRED === "1"
+      : process.env.MPA_GOOGLE_REQUIRED === "1" || process.env.MPA_GOOGLE_ENABLED === "1"
         ? process.env.MPA_GOOGLE_ORIGIN
         : undefined;
   try {
