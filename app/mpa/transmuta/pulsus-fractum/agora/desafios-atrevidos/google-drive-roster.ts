@@ -1,13 +1,23 @@
-import { createSign } from 'node:crypto';
+import { createPrivateKey, createSign } from 'node:crypto';
 
 type Row={id:string;name:string;googleRow?:number;registeredAt?:number};
 let cache:{token:string;until:number;principal:string}|undefined;
 
 function driveConfig(){
   const id=process.env.MPA_GOOGLE_SHEET_ID?.trim();
-  const client=process.env.MPA_GOOGLE_SHEETS_CLIENT_EMAIL?.trim();
-  const key=process.env.MPA_GOOGLE_SHEETS_PRIVATE_KEY?.replace(/\\n/g,'\n').trim();
+  const json=process.env.MPA_GOOGLE_SHEETS_CREDENTIALS_JSON?.trim();
+  let client=process.env.MPA_GOOGLE_SHEETS_CLIENT_EMAIL?.trim();
+  let key=process.env.MPA_GOOGLE_SHEETS_PRIVATE_KEY?.replace(/\\n/g,'\n').trim();
+  if(json){
+    try{
+      const value=JSON.parse(json);
+      if(value?.type!=='service_account'||typeof value.client_email!=='string'||typeof value.private_key!=='string')return null;
+      client=value.client_email.trim();
+      key=value.private_key.replace(/\\n/g,'\n').trim();
+    }catch{return null;}
+  }
   if(!id||!/^[-\w]{20,100}$/.test(id)||!client?.endsWith('.gserviceaccount.com')||!key?.includes('BEGIN PRIVATE KEY'))return null;
+  try{if(createPrivateKey(key).asymmetricKeyType!=='rsa')return null;}catch{return null;}
   return {id,client,key,tab:process.env.VERCEL_ENV==='preview'?'Pruebas':'Registro'};
 }
 export const driveReady=()=>Boolean(driveConfig());
