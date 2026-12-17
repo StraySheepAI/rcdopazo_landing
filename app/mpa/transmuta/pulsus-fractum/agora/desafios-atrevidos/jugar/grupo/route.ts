@@ -2,10 +2,10 @@ import { get, put, list, BlobPreconditionFailedError } from '@vercel/blob';
 import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
-import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
+import { gameStoragePrefix, tutorialPreview, getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-const prefix='mpa-reto-2027/v1/';
+const prefix=gameStoragePrefix;
 const checkpoints=[3,6,9,12,15,18,21,24,27];
 const duoDays=[6,18];
 const dieFaces=['custos','reconfigurador','arquitecto','stray','egosum','mpa'] as const;
@@ -292,7 +292,7 @@ export async function POST(request:NextRequest) {
       return json(await dieAction(player,payload.kind,payload));
     }
     if(payload.kind==='community'){
-      const url=process.env.MPA_RETO_WHATSAPP_INVITE?.trim()??'';
+      const url=(tutorialPreview ? undefined : process.env.MPA_RETO_WHATSAPP_INVITE)?.trim()??'';
       if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{15,40}$/.test(url))return json({error:'not-configured'},404);
       return json({url});
     }

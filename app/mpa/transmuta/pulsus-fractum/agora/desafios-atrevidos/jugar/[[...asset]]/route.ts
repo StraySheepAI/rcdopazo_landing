@@ -5,7 +5,7 @@ import { themeAudioScript } from '../theme-audio';
 import { isMpaMedia, mpaSoundtrackResponse } from '../mpa-theme-media';
 import { readCampusRole } from '@/lib/campus-auth';
 import { NextRequest, NextResponse } from 'next/server';
-import { hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
+import { gameStoragePrefix, hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const noStore = { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -349,7 +349,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
     }
     if(process.env.BLOB_READ_WRITE_TOKEN){
       try {
-        const roster=await get('mpa-reto-2027/v1/registry.json',{access:'private',useCache:false});
+        const roster=await get(gameStoragePrefix+'registry.json',{access:'private',useCache:false});
         if(roster?.statusCode===200&&roster.stream){
           const data=await new Response(roster.stream).json() as {players:Array<{id:string;inactive?:boolean}>};
           const player=data.players.find(p=>p.id===id);

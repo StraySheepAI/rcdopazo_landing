@@ -1,6 +1,8 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const retoPath = '/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos';
+export const tutorialPreview = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'qa-tutorial-reto-dic16';
+export const gameStoragePrefix = tutorialPreview ? 'mpa-reto-tutorial-qa/v1/' : 'mpa-reto-2027/v1/';
 export const retoCookie = 'mpa_reto_acceso_v1';
 export const maxAge = 7 * 24 * 60 * 60;
 
@@ -8,7 +10,7 @@ export function getRetoSecret() {
   try {
     const { key, pass } = JSON.parse(process.env.MPA_RETO_ACCESS ?? '');
     if (typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key) || typeof pass !== 'string' || !pass) return null;
-    return { key: Buffer.from(key, 'hex'), pass };
+    return { key: tutorialPreview ? createHmac('sha256',Buffer.from(key,'hex')).update('tutorial-isolated-dec16').digest() : Buffer.from(key,'hex'), pass };
   } catch { return null; }
 }
 const mac = (key: Buffer, value: string) => createHmac('sha256', key).update(value).digest('hex');
