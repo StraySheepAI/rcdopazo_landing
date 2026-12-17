@@ -115,15 +115,15 @@ tokenLoad.textContent=word('Recuperar ficha','Restore token');
 function tokenPanel(){
  const registered=Boolean(remoteGroup.me);
  document.body.classList.toggle('mpa-play-shell',registered&&!editingToken);
- $('myTokenTitle').textContent=registered?word('Guardar mi ficha','Save my token'):word('Ya tengo una ficha','I already have a token');
+ $('myTokenTitle').textContent=registered?word('Código de recuperación','Recovery code'):word('Ya tengo una ficha','I already have a token');
  $('myTokenIntro').textContent=registered
   ?word('Guardá tu código en privado. Te sirve para recuperar tu avance si cambiás de celu o navegador.','Keep this code private. Use it to recover your progress on a different phone or browser.')
   :word('Si ya te anotaste desde otro dispositivo, pegá tu código privado. Si es tu primera vez, elegí tu ficha abajo.','If you joined from another device, paste your private code. If you are new, choose your token below.');
  tokenCode.hidden=!registered;
  tokenRestore.hidden=registered;
  $('mpaProfileBar').hidden=!registered;
- tokenDetails.hidden=registered&&!editingToken;
- if(tokenDetails.hidden)tokenDetails.open=false;
+ const tokenSettings=$('practiceSettings');
+ if(registered&&tokenSettings&&tokenDetails.parentElement!==tokenSettings)tokenSettings.append(tokenDetails);
  editToken.textContent=editingToken?word('Listo','Done'):word('Cambiar ficha o apodo','Change token or nickname');
  editToken.setAttribute('aria-expanded',String(editingToken));
  if(registered){
@@ -267,6 +267,7 @@ function collapsibleQuick(){
 }
 collapsibleQuick();
 if(profile)settings.append(profile);
+if(remoteGroup.me&&$('myToken'))settings.append($('myToken'));
 $('practiceGuideText').textContent=word('1. Leé la consigna. 2. Hacé la práctica en tu cuaderno. 3. Marcala como hecha para avanzar.','1. Read the prompt. 2. Follow it in your notebook. 3. Mark it complete to move on.');
 $('practiceGuideClose').textContent=word('Entendido','Got it');
 let guideSeen=false;try{guideSeen=localStorage.getItem('mpa-practice-guide-v1')==='1'}catch{}
