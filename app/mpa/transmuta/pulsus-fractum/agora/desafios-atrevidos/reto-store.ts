@@ -29,6 +29,8 @@ export const storeReady = () => Boolean(netlify() || process.env.BLOB_READ_WRITE
 
 async function readVercel<T>(key: string): Promise<Stored<T> | null> {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
+  // Con Netlify activo y MPA_RETO_SIN_VERCEL=1, lo viejo de Vercel no se lee (por ejemplo, si Vercel lo bloqueó).
+  if (netlify() && process.env.MPA_RETO_SIN_VERCEL === '1') return null;
   try {
     const result = await get(key, { access: 'private', useCache: false });
     if (!result || result.statusCode !== 200 || !result.stream) return null;

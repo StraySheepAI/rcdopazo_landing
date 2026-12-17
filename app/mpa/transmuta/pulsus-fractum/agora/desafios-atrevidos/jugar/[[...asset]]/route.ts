@@ -364,7 +364,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
         if(roster){
           const data=roster.value;
           const player=data.players.find(p=>p.id===id);
-          if(!player||player.inactive) return new NextResponse(en?'This token is on pause. Ask the organizer to reactivate it.':'Esta ficha está pausada. Pedile a la administradora que la reactive.',{status:403,headers:noStore});
+          // Ficha que ya no existe (borrada o de antes de la mudanza): vuelve a crear la suya.
+          if(!player){
+            const again=NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
+            again.cookies.set(playerCookie,'',{path:retoPath,maxAge:0});
+            return again;
+          }
+          if(player.inactive) return new NextResponse(en?'This token is on pause. Ask the organizer to reactivate it.':'Esta ficha está pausada. Pedile a la administradora que la reactive.',{status:403,headers:noStore});
         }
       } catch {
         return new NextResponse(en?'Could not check your token. Please try again.':'No se pudo verificar tu ficha. Probá de nuevo.',{status:503,headers:noStore});
