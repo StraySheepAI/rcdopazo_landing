@@ -43,7 +43,7 @@ const folded=(v:string)=>v.toLocaleLowerCase('es');
 class RegistryError extends Error{
   constructor(readonly code:string,readonly status:number,readonly details:object={}){super(code)}
 }
-const failure=(e:unknown)=>e instanceof RegistryError?json({error:e.code,...e.details},e.status):json({error:'storage'},503);
+const failure=(e:unknown)=>{if(e instanceof RegistryError)return json({error:e.code,...e.details},e.status);console.error('reto: storage failure',e instanceof Error?e.name+': '+e.message:String(e));return json({error:'storage'},503);};
 const showPlayer=(p:Player)=>{const {inactive,priorIdentity,googleKey,googleRow,registeredAt,...data}=p;void inactive;void priorIdentity;void googleKey;void googleRow;void registeredAt;return data};
 const adminView=(r:Registry)=>({capacity:r.capacity,active:occupied(r),maxCapacity,requests:r.requests,players:r.players.map(({id,name,avatar,day,inactive,done})=>({id,name,avatar,day,inactive:Boolean(inactive),done}))});
 async function registry():Promise<Versioned>{
