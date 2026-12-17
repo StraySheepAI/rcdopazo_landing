@@ -132,6 +132,22 @@ async function rosterExport(request:NextRequest) {
     return new Response('\uFEFF'+rows.map(row=>row.map(csvField).join(',')).join('\r\n')+'\r\n',{headers:{...opts.headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="MPA-registro-jugadores.csv"','X-Content-Type-Options':'nosniff'}});
   }catch {return json({error:'storage'},503)}
 }
+// Solo para la Arquitecta: los mails de quienes se registraron para jugar (para sumarlos al grupo).
+async function emailExport(request:NextRequest) {
+  if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
+  if(!storeReady())return json({error:'storage'},503);
+  try {
+    const {value:{players:all}}=await registry();
+    const keys=await listKeys(prefix+'correos/',1000);
+    const items=(await Promise.all(keys.map(k=>read<{id:string;name:string;email:string;via:string;registeredAt:number}>(k.slice(prefix.length))))).filter(x=>x!==null) as {id:string;name:string;email:string;via:string;registeredAt:number}[];
+    const rows=[['Apodo','Mail','Cómo se registró','Fecha de registro UTC','Estado','ID de ficha']];
+    for(const c of items.sort((a,b)=>a.registeredAt-b.registeredAt)){
+      const p=all.find(x=>x.id===c.id);
+      rows.push([p?.name??c.name,c.email,c.via==='google'?'Google':'Mail escrito',new Date(c.registeredAt).toISOString(),!p?'Borrada':p.inactive?'Pausada':'Activa',c.id.slice(0,8)]);
+    }
+    return new Response('\uFEFF'+rows.map(row=>row.map(csvField).join(',')).join('\r\n')+'\r\n',{headers:{...opts.headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="MPA-mails-jugadores.csv"','X-Content-Type-Options':'nosniff'}});
+  }catch(e){console.error('reto: email export failed',e instanceof Error?e.message:String(e));return json({error:'storage'},503)}
+}
 async function read<T>(path:string):Promise<T|null> {
   return (await readJSON<T>(prefix+path))?.value??null;
 }
@@ -156,6 +172,7 @@ function cookie(response:NextResponse,id:string,key:Buffer) {
 export async function GET(request:NextRequest) {
   const query=request.nextUrl.searchParams;
   if(query.get('export')==='csv')return rosterExport(request);
+  if(query.get('export')==='correos')return emailExport(request);
   if(query.get('admin')==='1'){
     if(readCampusRole(request)!=='architect')return json({error:'admin'},403);
     if(!storeReady())return json({error:'storage'},503);
@@ -285,6 +302,11 @@ export async function POST(request:NextRequest) {
       if(email&&next.googleRow){
         try{await saveRegistrationToDrive(next,email);}
         catch{if(requiresGoogleRegistration())return json({error:'drive-registration'},503);console.error('reto: drive row not saved');}
+      }
+      // Copia privada del mail en el guardado del juego, aunque la planilla falle o no esté conectada.
+      if(email){
+        try{await write('correos/'+next.id+'.json',{id:next.id,name:next.name,email,via:verified?'google':'mail',registeredAt:next.registeredAt??Date.now()});}
+        catch{console.error('reto: email copy not saved');}
       }
       const response=cookie(json({me:showPlayer(next)}),next.id,config.key);
       if(verified)response.cookies.set(identityCookie,'',{...googleCookieOptions,maxAge:0});
