@@ -65,7 +65,7 @@ export async function verifiedGoogleKey(code:string,flow:Session,config:NonNulla
   const response=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({
     client_id:config.clientId, client_secret:config.clientSecret, redirect_uri:config.redirectUri, grant_type:'authorization_code',code,code_verifier:flow.verifier
   }),cache:'no-store',signal:AbortSignal.timeout(8500)});
-  if(!response.ok)return null;
+  if(!response.ok){let reason='';try{const e=await response.json();reason=String(e?.error??'')+' '+String(e?.error_description??'');}catch{}console.error('reto google: token',response.status,reason.slice(0,160));return null;}
   const {id_token:jwt}=await response.json();
   if(typeof jwt!=='string'||jwt.length>8192)return null;
   const parts=jwt.split('.');
@@ -80,6 +80,6 @@ export async function verifiedGoogleKey(code:string,flow:Session,config:NonNulla
   const c=JSON.parse(Buffer.from(parts[1],'base64url').toString('utf8'));
   if(!['https://accounts.google.com','accounts.google.com'].includes(c.iss)||c.aud!==config.clientId||(c.azp&&c.azp!==config.clientId)||
      c.nonce!==flow.nonce||!Number.isFinite(c.exp)||c.exp<=now()||!Number.isFinite(c.iat)||c.iat>now()+60||
-     typeof c.sub!=='string'||!c.sub.length||c.sub.length>255||c.email_verified!==true||!validEmail(c.email))return null;
+     typeof c.sub!=='string'||!c.sub.length||c.sub.length>255||c.email_verified!==true||!validEmail(c.email)){console.error('reto google: id token claims rejected');return null;}
   return {googleKey:createHmac('sha256',key).update('google-account-v1.'+c.sub).digest('hex'),email:c.email};
 }

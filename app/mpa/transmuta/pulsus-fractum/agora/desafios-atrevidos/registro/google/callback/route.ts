@@ -17,9 +17,9 @@ export async function GET(req:NextRequest){
     for(const name of [flowCookie,identityCookie])r.cookies.set(name,'',{...googleCookieOptions,maxAge:0});
     return r;
   };
-  if(!hasRetoAccess(req.cookies.get(retoCookie)?.value))return go('/registro');
+  if(!hasRetoAccess(req.cookies.get(retoCookie)?.value)){console.error('reto google: no passcode cookie at return');return go('/registro');}
   const code=req.nextUrl.searchParams.get('code');
-  if(!flow||req.nextUrl.searchParams.get('state')!==flow.state||!code||code.length>2048||req.nextUrl.searchParams.has('error'))return go('/registro','error');
+  if(!flow||req.nextUrl.searchParams.get('state')!==flow.state||!code||code.length>2048||req.nextUrl.searchParams.has('error')){console.error('reto google: return rejected',!flow?'no-flow':req.nextUrl.searchParams.get('state')!==flow.state?'state':!code?'no-code':'google-error:'+(req.nextUrl.searchParams.get('error')??''));return go('/registro','error');}
   try {
     if(!storeReady())return go('/registro','error');
     const identity=await verifiedGoogleKey(code,flow,config,reto.key);
@@ -36,5 +36,5 @@ export async function GET(req:NextRequest){
     const r=go('/registro');
     r.cookies.set(identityCookie,sealGoogleIdentity(reto.key,identity),googleCookieOptions);
     return r;
-  }catch{return go('/registro','error');}
+  }catch(e){console.error('reto google: callback failed',e instanceof Error?e.message:String(e));return go('/registro','error');}
 }
