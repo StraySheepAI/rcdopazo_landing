@@ -6,10 +6,10 @@ export const supportScript = String.raw`
 (function mountMpaSupport(){
   const panel=document.getElementById('practicePanel');
   if(!panel||document.getElementById('mpaSupport'))return;
-  document.head.insertAdjacentHTML('beforeend','<style>#mpaSupport{display:block;width:fit-content;margin:14px auto 0;padding:6px 2px;border:0;background:none;color:#b49a60;font:600 .8rem/1.3 system-ui,sans-serif;letter-spacing:.02em;text-decoration:underline;text-decoration-color:rgba(150,123,69,.55);text-underline-offset:3px;cursor:pointer}#mpaSupport:hover,#mpaSupport:focus-visible{color:#d8c08a;outline:none;text-decoration-color:#d8c08a}</style>');
+  document.head.insertAdjacentHTML('beforeend','<style>#mpaSupport{display:block;max-width:100%;width:fit-content;margin:14px auto 0;text-align:center;padding:6px 2px;border:0;background:none;color:#b49a60;font:600 .8rem/1.3 system-ui,sans-serif;letter-spacing:.02em;text-decoration:underline;text-decoration-color:rgba(150,123,69,.55);text-underline-offset:3px;cursor:pointer}#mpaSupport:hover,#mpaSupport:focus-visible{color:#d8c08a;outline:none;text-decoration-color:#d8c08a}</style>');
   const link=document.createElement('a');
   link.id='mpaSupport';
-  link.textContent=word('¿Te trabaste? Escribinos','Stuck? Write to us');
+  link.textContent=word('¿Te trabaste o tuviste algún problema de acceso? Escribinos a soporte','Stuck or having trouble getting in? Write to support');
   const build=()=>{
     const name=(s&&s.name)||word('(sin apodo)','(no nickname)');
     const day=s&&Number.isInteger(s.day)?s.day:0;
