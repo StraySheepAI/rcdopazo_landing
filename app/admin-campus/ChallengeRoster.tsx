@@ -5,7 +5,7 @@ const endpoint = "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos/jugar/g
 const avatars = ["Atrevia", "Stray", "Parche", "Dima", "Olas", "Tufito"];
 type Player = {id:string;name:string;avatar:number;day:number;inactive:boolean;done:boolean};
 type Data = {capacity:number;active:number;maxCapacity:number;players:Player[];requests:{id:string;name:string;requestedAt:number}[]};
-type Action = {kind:"add-seats";count:number}|{kind:"edit-player";id:string;name:string;avatar:number;day:number}|{kind:"set-active";id:string;active:boolean}|{kind:"dismiss-request";id:string};
+type Action = {kind:"add-seats";count:number}|{kind:"edit-player";id:string;name:string;avatar:number;day:number}|{kind:"set-active";id:string;active:boolean}|{kind:"dismiss-request";id:string}|{kind:"delete-player";id:string};
 
 export default function ChallengeRoster(){
   const [data,setData]=useState<Data|null>(null);
@@ -33,7 +33,7 @@ export default function ChallengeRoster(){
         setNote(result.error==="capacity"?"No hay lugar para reactivar: primero sumá un cupo.":result.error==="invalid-seats"?"La cantidad de cupos no es válida.":"No se pudo guardar. Volvé a intentar.");
         return;
       }
-      setData(result);setNote("Registro actualizado.");
+      setData(result);setNote(action.kind==="delete-player"?"Ficha borrada.":"Registro actualizado.");
     }catch{setNote("No se pudo guardar. Volvé a intentar.");}
     finally{setBusy(false);}
   }
@@ -64,6 +64,7 @@ export default function ChallengeRoster(){
         <small>{p.inactive?"Pausada":p.done?"Terminó":"Día "+p.day}</small>
         <button disabled={busy}>Guardar ficha</button>
         <button type="button" disabled={busy} onClick={()=>void mutate({kind:"set-active",id:p.id,active:p.inactive})}>{p.inactive?"Reactivar":"Pausar"}</button>
+        <button type="button" disabled={busy} onClick={()=>{if(window.confirm("¿Borrar la ficha "+p.name+"? Deja de verse en el juego para todos. Queda una copia guardada como registro."))void mutate({kind:"delete-player",id:p.id});}}>Borrar</button>
       </form>)}
     </details>}
     {data&&<details open className="campus-roster-requests">

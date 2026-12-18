@@ -223,7 +223,21 @@ export async function POST(request:NextRequest) {
   try{
     if(isAdmin){
       const action=payload.kind;
-      if(!['add-seats','edit-player','set-active','dismiss-request'].includes(action))return json({error:'action'},400);
+      if(!['add-seats','edit-player','set-active','dismiss-request','delete-player'].includes(action))return json({error:'action'},400);
+      // Solo la Arquitecta: borrar una ficha. Sale del tablero de todos, y queda una copia en 'borradas/' como registro.
+      if(action==='delete-player'){
+        if(typeof payload.id!=='string'||!uuid.test(payload.id))return json({error:'profile'},400);
+        let removed:Player|null=null;
+        const view=await transact(r=>{
+          const p=r.players.find(x=>x.id===payload.id);
+          if(!p)throw new RegistryError('profile',404);
+          removed=p;r.players=r.players.filter(x=>x.id!==payload.id);
+          return adminView(r);
+        });
+        const gone=removed as Player|null;
+        if(gone){try{await writeJSON(prefix+'borradas/'+gone.id+'-'+Date.now()+'.json',{...gone,deletedAt:new Date().toISOString()})}catch(e){console.error('reto: deleted copy failed',e instanceof Error?e.message:String(e))}}
+        return json(view);
+      }
       return json(await transact(r=>{
         if(action==='add-seats'){
           const add=payload.count;
