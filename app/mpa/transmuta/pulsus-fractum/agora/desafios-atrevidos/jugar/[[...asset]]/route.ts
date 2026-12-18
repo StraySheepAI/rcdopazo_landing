@@ -1,6 +1,7 @@
 import { readJSON, storeReady } from '../../reto-store';
 import { manualPdfBase64 } from '../manual-pdf';
 import { dailyLimitScript } from '../daily-limit';
+import { supportScript } from '../support';
 import { addMpaSpiralBoard } from '../spiral-board';
 import { addMpaCheckpointDice } from '../checkpoint-dice';
 import { themeAudioScript } from '../theme-audio';
@@ -411,6 +412,7 @@ body.mpa-play-shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer
 </style></head>`);
 
     html = html.replace('</script></html>', () => '\n' + dailyLimitScript + '\n</script></html>');
+    html = html.replace('</script></html>', () => '\n' + supportScript + '\n</script></html>');
     html = html.replace('</script></html>', () => '</script><script>' + themeAudioScript + '</script></html>');
     if(readCampusRole(req)==='architect'){
       const label=en?'Manage tokens and spots':'Administrar fichas y cupos';
