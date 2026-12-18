@@ -2166,3 +2166,18 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   border-radius:20px;
   object-position:50% 6%;
 }
+
+/* Escuela con el mismo dorado de rociodopazo.com: metal vertical en títulos y botones con brillo y halo (pedido de Rocío, 18/12/2026). */
+.pulsus-brand{
+  --pulsus-gold-text:#967B45;
+  --pulsus-gold-shade:#967B45;
+  --pulsus-gold-metal:var(--gold-metallic);
+  --pulsus-gold-surface:linear-gradient(135deg,rgba(150,123,69,.46),#967B45);
+  --pulsus-rd-text:var(--gold-metallic);
+  --pulsus-rd-reflection:linear-gradient(135deg,rgba(150,123,69,.46),#967B45);
+}
+.pulsus-brand :is(.school-campus-copy button,.school-open-ludus button,.school-ludus-threshold>button,.elgt-briefing>button,.elgt-confirm,.elgt-result>button,.transmuta-elgt-entry a,.elgt-opening button,.elgt-actions a,.elgt-actions button){
+  border-color:transparent;
+  background:linear-gradient(135deg,rgba(150,123,69,.46),#967B45);
+  box-shadow:var(--shadow-glow-gold);
+}
