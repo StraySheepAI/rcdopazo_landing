@@ -7,7 +7,8 @@ export const flowCookie='mpa_reto_google_oauth_trial';
 export const identityCookie='mpa_reto_google_verified_trial';
 export const pilotPrefix='mpa-reto-google-piloto/v1/';
 export const isGooglePreview = () => process.env.VERCEL_ENV === 'preview';
-export const requiresGoogleRegistration = () => isGooglePreview() || process.env.MPA_GOOGLE_REQUIRED === '1';
+// En el ambiente de test, con MPA_GOOGLE_ENABLED=1 se comporta igual que el juego publicado (Google o mail escrito).
+export const requiresGoogleRegistration = () => process.env.MPA_GOOGLE_REQUIRED === '1' || (isGooglePreview() && process.env.MPA_GOOGLE_ENABLED !== '1');
 // Google ofrecido como entrada principal, con la ficha de siempre como camino alternativo.
 export const offersGoogle = () => requiresGoogleRegistration() || process.env.MPA_GOOGLE_ENABLED === '1';
 export const googleCookieOptions = { path: retoPath, httpOnly: true, secure: true, sameSite: 'lax' as const, maxAge: 600 };
