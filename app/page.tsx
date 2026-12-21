@@ -189,7 +189,7 @@ export default function Home() {
                 <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="MPA Flow · RD Consulting"><Image src="/mpa-flow-oro-suave.webp" alt="" width={90} height={90} unoptimized /></a>
                 <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
                 <h3>MPA Flow</h3>
-                <p>{locale === "es" ? "El sistema que aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones, con el método FLOW." : "The system I apply through RD Consulting to redesign how organizations work, using the FLOW method."}</p>
+                <p>{locale === "es" ? "MPA es la Arquitectura mínima posible. La aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones, con el método FLOW." : "MPA stands for Minimum Possible Architecture. I apply it through RD Consulting to redesign how organizations work, using the FLOW method."}</p>
                 <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
