@@ -2181,3 +2181,14 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   background:linear-gradient(135deg,rgba(150,123,69,.46),#967B45);
   box-shadow:var(--shadow-glow-gold);
 }
+
+/* RD Consulting: mobile navigation uses the RD monogram, not the full square artwork. */
+@media (max-width: 900px) {
+  .mobile-menu a.mobile-nav-branded-link:has(.mobile-rd-consulting) { padding-top: 13px; padding-bottom: 13px; }
+  .mobile-rd-consulting { display: inline-flex; align-items: center; gap: 14px; }
+  .mobile-rd-consulting .mobile-nav-mark-slot { flex: 0 0 52px; width: 52px; }
+  .mobile-rd-consulting .mobile-rd-symbol { display: block; width: 52px; height: 46px; object-fit: contain; }
+  .mobile-rd-wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1; }
+  .mobile-rd-wordmark strong { font-family: var(--rd-editorial-face); font-size: 1.12rem; font-weight: 600; letter-spacing: .11em; color: var(--gold); }
+  .mobile-rd-wordmark small { font-size: .61rem; letter-spacing: .21em; color: var(--gold); }
+}
