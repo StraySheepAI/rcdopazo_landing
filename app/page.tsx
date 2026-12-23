@@ -124,9 +124,16 @@ export default function Home() {
                   <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
                 </div>
                 <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
-                <figure className={styles.videoPlaceholder} aria-label={locale === "es" ? "Espacio reservado para el video de presentación" : "Reserved space for the introductory video"}>
-                  <Image src="/egosum-simbolo-oro.webp" alt="" width={112} height={112} unoptimized />
-                  <figcaption>{locale === "es" ? "Video de presentación · Próximamente" : "Introductory video · Coming soon"}</figcaption>
+                <figure className={styles.videoFrame} aria-label={locale === "es" ? "Video de presentación de Metalkimia" : "Metalkimia introductory video"}>
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/UPH-fCarrPE?rel=0&playsinline=1"
+                    title={locale === "es" ? "EgoSUM · Metalkimia" : "EgoSUM · Metalkimia introductory video"}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                  <figcaption><a href="https://www.youtube.com/watch?v=UPH-fCarrPE" target="_blank" rel="noopener noreferrer">{locale === "es" ? "Ver en YouTube" : "Watch on YouTube"} ↗</a></figcaption>
                 </figure>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>

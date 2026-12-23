@@ -35,16 +35,16 @@
 @media (max-width: 760px) { .hero:global(.hero) { padding-top: 100px; } .layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "visual" "intro" "access" "method"; gap: 34px; } .identity { gap: 12px; margin-bottom: 18px; } .identity .symbol { width: 70px; } .intro .identity :global(.eyebrow) { font-size: .65rem; letter-spacing: .105em; } .hero .intro h1 { font-size: clamp(2.15rem, 7.9vw, 3.7rem); line-height: 1.06; text-wrap: pretty; } .hero .intro :global(.rd-home-thought) { margin-top: 20px; } .hero .intro :global(.rd-home-thought) p { font-size: 1.3rem; } .hero .intro :global(.rd-home-thought) strong { font-size: 1.13rem; } .accessHeading { margin-bottom: 18px; } .cards { gap: 16px; } .otherLinks { grid-template-columns: minmax(0,1fr); gap: 7px; margin-top: 16px; } .otherLinks a { text-align: left; justify-content: flex-start; min-height: 48px; padding-inline: 6px; } .visual { width: min(100%,420px); height: clamp(300px, 91vw, 390px); justify-self: center; } .method { padding-top: 24px; } }
 @media (max-width: 360px) { .hero .intro h1 { font-size: 2rem; } .identity .symbol { width: 58px; } .choice { padding: 12px; } .choice :global(.button) { padding-inline: 10px; font-size: .75rem; } }
 
-/* Reserved 16:9 poster: actual playback will be enabled once the video is supplied. */
-.videoPlaceholder { margin: 24px 0 0; width: min(100%, 420px); aspect-ratio: 16 / 9; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 14px; overflow: hidden; border: 1px solid rgba(179,143,88,.42); border-radius: 16px; background: radial-gradient(ellipse at 50% 46%,rgba(117,55,155,.23),transparent 64%),linear-gradient(145deg,rgba(25,12,38,.93),rgba(8,5,15,.92)); box-shadow: 0 12px 36px rgba(0,0,0,.19); }
-.videoPlaceholder img { width: clamp(64px, 8vw, 94px); height: auto; object-fit: contain; }
-.videoPlaceholder figcaption { color: var(--gold-bright); font-size: .72rem; line-height: 1.4; letter-spacing: .08em; text-align: center; }
+/* Responsive video player; keep the original editorial opening. */
+.videoFrame { margin: 24px 0 0; width: min(100%, 550px); min-width: 0; }
+.videoFrame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(179,143,88,.42); border-radius: 16px; background: #08050f; box-shadow: 0 12px 36px rgba(0,0,0,.19); }
+.videoFrame figcaption { margin-top: 8px; text-align: right; font-size: .72rem; line-height: 1.4; }
+.videoFrame figcaption a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 761px) and (max-width: 1000px) { .visual { height: clamp(420px, 65vw, 570px); } }
 @media (max-width: 760px) {
   .hero .visual :global(.hero-portrait) { inset: 0 0 28% 16%; }
   .hero .visual :global(.hero-field) { left: -4%; bottom: -2%; width: min(86%,310px); height: min(78%,300px); }
-  .videoPlaceholder { margin-top: 20px; width: 100%; max-width: 420px; }
-  .videoPlaceholder img { width: 74px; }
+  .videoFrame { margin-top: 20px; width: 100%; }
 }
 
 /* The triad is the practice; reconfiguration is its separate next moment. */
