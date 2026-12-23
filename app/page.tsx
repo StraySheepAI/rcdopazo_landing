@@ -112,17 +112,18 @@ export default function Home() {
                 <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Autora · Arquitecta de sistemas" : "Rocío Dopazo · Author · Systems architect"}</p>
                 <h1>{locale === "es" ? "¿Y si pudieras elegir más allá de quien creés ser?" : "What if you could choose beyond who you think you are?"}</h1>
                 <div className="rd-home-thought">
-                  <p>{locale === "es" ? "Ampliá tu libertad de elección." : "Expand your freedom to choose."}</p>
-                  <strong>{locale === "es" ? "Observá. Decidí. Elegí entre más posibilidades." : "Observe. Decide. See more possibilities."}</strong>
+                  <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
+                  <strong>{locale === "es" ? "Observá. Discerní. Elegí. Reconfigurá." : "Observe. Discern. Choose. Reconfigure."}</strong>
                 </div>
-                <p className="hero-body rd-home-attention">{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
+                <p className="hero-body rd-home-attention">{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas, reconocer posibilidades y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
                 <p className="hero-tagline">{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</p>
-                <p className="hero-body">{locale === "es" ? "Mentoría en Metalquimia y experiencias de redirección metacognitiva para explorar otras perspectivas, reconocer posibilidades y elegir cómo actuar." : "Mentoring in Metalkimia and metacognitive redirection experiences to explore other perspectives, recognize possibilities, and choose how to act."}</p>
+                <p className="hero-body">{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
+                <p className="hero-tagline">{locale === "es" ? "¿Qué querés explorar?" : "What would you like to explore?"}</p>
                 <div className="hero-actions rd-home-doors">
-                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Para vos · Redirección metacognitiva" : "For you · Metacognitive redirection"}</Link>
-                  <a className="button secondary" href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting" : "For your organization · RD Consulting"} <span aria-hidden="true">↗</span></a>
-                  <a className="home-section-link" href="#dimensiones">{locale === "es" ? "Explorá qué querés transformar ↓" : "Explore what you want to transform ↓"}</a>
-                  <a className="home-section-link" href="#libro">{locale === "es" ? "Descubrí mis libros y creaciones →" : "Discover my books and creations →"}</a>
+                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Redirección metacognitiva 1:1 · Desidentificación" : "1:1 metacognitive redirection · Disidentification"}</Link>
+                  <Link className="button secondary" href="/mpa">{locale === "es" ? "Experiencias y comunidad MPA · Juegos, prácticas y encuentros" : "MPA experiences and community · Play, practices and gatherings"}</Link>
+                  <a className="home-section-link" href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting ↗" : "For your organization · RD Consulting ↗"}</a>
+                  <a className="home-section-link" href="#dimensiones">{locale === "es" ? "Explorá mi universo ↓" : "Explore my universe ↓"}</a>
                 </div>
               </div>
               <div className="hero-portrait" aria-label="R.C. Dopazo">
