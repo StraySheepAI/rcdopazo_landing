@@ -12,7 +12,7 @@ import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { OBRA_CATEGORIES, getFeaturedObras, getObrasByCategory, getPublishedObras } from "./lib/obras";
-import { getVisibleContactChannels } from "./lib/contact";
+import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
 
 function directPortalLight(event: PointerEvent<HTMLElement>) {
   if (event.pointerType === "touch" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
@@ -125,6 +125,7 @@ export default function Home() {
                     <span>{locale === "es" ? "Redirección metacognitiva" : "Metacognitive redirection"}</span>
                     <span>{locale === "es" ? "y reconfiguración sistémica 1:1" : "and systemic reconfiguration 1:1"}</span>
                   </Link>
+                  <a className="home-section-link" href={metalkimiaWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer">{locale === "es" ? "Consultar directamente por WhatsApp ↗" : "Ask directly on WhatsApp ↗"}</a>
                   <Link className="button primary" href="/mpa">
                     <span>Magia para Atrevidos</span>
                     <small>{locale === "es" ? "Comunidad, juegos, prácticas y encuentros" : "Community, play, practices and gatherings"}</small>
