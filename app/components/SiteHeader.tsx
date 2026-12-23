@@ -177,7 +177,14 @@ export function SiteHeader() {
             </div>
           ) : (
             <Link className={link.logo ? "mobile-nav-branded-link" : undefined} href={link.href} onClick={closeMobileMenu}>
-              {link.logo ? (
+              {link.href === "https://consulting.rociodopazo.com/" ? (
+                <span className="mobile-parent-label mobile-rd-consulting">
+                  <span className="mobile-nav-mark-slot">
+                    <Image className="mobile-rd-symbol" src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized />
+                  </span>
+                  <span className="mobile-rd-wordmark"><strong>RD</strong><small>CONSULTING</small></span>
+                </span>
+              ) : link.logo ? (
                 <span className="mobile-parent-label">
                   <span className="mobile-nav-mark-slot"><span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={72} height={72} unoptimized /></span></span>
                   <span>{link.label}</span>
