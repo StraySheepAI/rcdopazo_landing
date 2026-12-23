@@ -188,7 +188,7 @@ export function SiteHeader() {
                   <span className="mobile-nav-mark-slot">
                     <Image className="mobile-rd-symbol" src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized />
                   </span>
-                  <span>Consulting · MPA Flow</span>
+                  <span>Consulting</span>
                 </span>
               ) : link.logo ? (
                 <span className="mobile-parent-label">
