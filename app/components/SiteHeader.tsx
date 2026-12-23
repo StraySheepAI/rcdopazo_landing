@@ -54,11 +54,14 @@ export function SiteHeader() {
       logo: "/rd-consulting-violeta.png",
     },
     {
-      href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`,
-      label: locale === "es" ? "Portfolio creativo" : "Creative portfolio",
+      href: "/obras",
+      label: locale === "es" ? "Obras y creaciones" : "Works and creations",
       kind: "text",
+      children: [
+        { href: "/obras", label: locale === "es" ? "Ver obras" : "View works" },
+        { href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`, label: locale === "es" ? "Portfolio creativo" : "Creative portfolio" },
+      ],
     },
-    { href: "/obras", label: locale === "es" ? "Obras y creaciones" : "Works and creations" },
     { href: "/#sobre", label: t.nav.sobreRC },
     { href: "/#contacto", label: t.nav.contacto },
   ];
