@@ -116,11 +116,11 @@ export default function Home() {
                   <strong>{locale === "es" ? "No sos una forma fija." : "You are not a fixed form."}</strong>
                 </div>
                 <p className="hero-body rd-home-attention">{locale === "es" ? "Dónde ponés tu atención cambia lo que ves, lo que priorizás y lo que podés hacer con otros." : "Where you put your attention changes what you notice, what you prioritize, and what you can do together."}</p>
-                <p className="hero-tagline">{locale === "es" ? "Diseño y orquesto transformaciones." : "I design and orchestrate transformations."}</p>
-                <p className="hero-body">{locale === "es" ? "Trabajo con personas y organizaciones desde la Arquitectura de Triangulación Sistémica." : "I work with people and organizations through Systems Triangulation Architecture."}</p>
+                <p className="hero-tagline">{locale === "es" ? "Creo sistemas para ampliar posibilidades de elección." : "I create systems that expand possibilities for choice."}</p>
+                <p className="hero-body">{locale === "es" ? "Con personas, diseño experiencias de redirección y discernimiento. Con organizaciones, hago visibles sus sistemas para transformar cómo deciden y trabajan." : "For people, I design experiences of redirection and discernment. For organizations, I make systems visible to transform how they decide and work."}</p>
                 <div className="hero-actions rd-home-doors">
                   <a className="button primary" href="#dimensiones">{locale === "es" ? "Explorar mis sistemas" : "Explore my systems"} <span aria-hidden="true">↓</span></a>
-                  <a className="button secondary" href="#sobre">{locale === "es" ? "Sobre Rocío" : "About Rocío"}</a>
+                  <Link className="button secondary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Redirección metacognitiva 1:1" : "1:1 metacognitive redirection"}</Link>
                   <a className="home-section-link" href="#libro">{locale === "es" ? "Mis libros y obras →" : "My books and works →"}</a>
                 </div>
               </div>
@@ -156,15 +156,16 @@ export default function Home() {
           <div className="container">
             <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
             <h2 id="rd-system-heading">{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
-            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde entrar: la filosofía y la formación, el juego o el trabajo con organizaciones." : "Choose where to begin: philosophy and education, play, or working with organizations."}</p>
+            <p className="rd-system-guide">{locale === "es" ? "Explorá tres caminos distintos: EgoSUM, las experiencias de MPA y los sistemas para organizaciones de RD Consulting." : "Explore three distinct paths: EgoSUM, MPA experiences, and RD Consulting systems for organizations."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid">
               <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
-                <p>{locale === "es" ? "La filosofía y la práctica que dan fundamento a los otros sistemas. Acá están la investigación, la formación y la Escuela Pulsus Fractum." : "The philosophy and practice behind the other systems. This is home to research, education and the Pulsus Fractum School."}</p>
+                <p>{locale === "es" ? "Explorá la forma que llamás «yo» sin confundirla con todo lo que sos. Filosofía, experiencias de desidentificación y formación en Metalquimia." : "Explore the form you call “I” without confusing it with all that you are. Philosophy, experiences of disidentification, and Metalkimia education."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
+                <Link href="/mpa/ego-sum#intervencion-1a1" className="home-section-link">{locale === "es" ? "Redirección metacognitiva 1:1" : "1:1 metacognitive redirection"} →</Link>
                 <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
