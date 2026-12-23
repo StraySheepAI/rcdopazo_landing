@@ -73,6 +73,17 @@ export default function PrimerDestelloPage() {
             </figure>
           </section>
 
+          <section className="ego-sum-sequence" id="intervencion-1a1" aria-labelledby="intervencion-1a1-titulo" style={{ scrollMarginTop: 110 }}>
+            <p className="ego-sum-overline">{tx("Intervención personal · 1:1", "Personal session · 1:1")}</p>
+            <h2 id="intervencion-1a1-titulo">{tx("Ampliá tu libertad de elección más allá de quien creés ser", "Expand your freedom to choose beyond who you think you are")}</h2>
+            <p>{tx("Creo sistemas y experiencias breves de redirección metacognitiva para que puedas tomar distancia de una identificación, observar tus relaciones y distinguir dónde tenés capacidad de intervención.", "I create systems and brief metacognitive redirection experiences to help you step back from an identification, observe relationships, and distinguish where you can act.")}</p>
+            <p>{tx("No se trata de dejar de ser quien sos ni de permanecer desidentificado. Se trata de reconocer la forma que estás habitando y explorar otros grados de elección.", "It is not about abandoning who you are or remaining detached. It is about recognizing the form you are inhabiting and exploring greater degrees of choice.")}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 24 }}>
+              <Link href="/#contacto" className="button primary">{tx("Consultar por una intervención 1:1", "Ask about a 1:1 session")} →</Link>
+              <button type="button" onClick={() => setStep(1)} className="button secondary">{tx("Explorar el Primer Destello", "Explore the First Flash")} →</button>
+            </div>
+          </section>
+
           <section className="ego-sum-sequence" id="experimentos">
             <p className="ego-sum-overline">{tx("Lo que pasa en el laboratorio", "What happens in the laboratory")}</p>
             <h2>{tx("Experimentos", "Experiments")}</h2>
