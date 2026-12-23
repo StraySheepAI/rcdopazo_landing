@@ -110,7 +110,7 @@ export default function Home() {
             <div className="hero-grid">
               <div className="hero-copy rd-home-welcome">
                 <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Autora · Arquitecta de sistemas" : "Rocío Dopazo · Author · Systems architect"}</p>
-                <h1>{locale === "es" ? "¿Y si pudieras elegir más allá de quien creés ser?" : "What if you could choose beyond who you think you are?"}</h1>
+                <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
                   <strong>{locale === "es" ? "Observá. Discerní. Elegí. Reconfigurá." : "Observe. Discern. Choose. Reconfigure."}</strong>
