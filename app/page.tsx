@@ -242,6 +242,7 @@ export default function Home() {
             <Link href="/obras" className="home-section-link">
               {t.obrasDestacadas.verTodas} <span aria-hidden="true">→</span>
             </Link>
+            <Link href="/tienda" className="home-section-link">{locale === "es" ? "Explorá la tienda" : "Explore the shop"} →</Link>
             <Link href="/mpa/publishing-house" className="home-section-link">RD Publishing House →</Link>
           </div>
         </section>
@@ -344,8 +345,8 @@ export default function Home() {
             <div className="about-layout">
               <div className="about-copy">
                 <h2 id="rd-about-heading">{locale === "es" ? "Sobre Rocío" : "About Rocío"}</h2>
-                <p>{locale === "es" ? "Donde va tu atención, va tu energía. Mi trabajo empieza por observar dónde la ponés y qué relaciones sostienen lo que está pasando." : "Where your attention goes, your energy goes. My work starts by noticing where you put it and which relationships sustain what’s happening."}</p>
-                <p>{locale === "es" ? "A eso le llamo leer las correspondencias. En una conversación, me ayuda a distinguir qué te toca y qué estás sosteniendo de más. En un equipo, a ver dónde se traba el trabajo y qué hace falta coordinar para avanzar." : "I call that reading correspondences. In a conversation, it helps me distinguish what’s yours to do from what you’re carrying unnecessarily. In a team, it helps me see where work gets stuck and what needs to be coordinated so it can move forward."}</p>
+                <p>{locale === "es" ? "No me interesa decirte quién tenés que ser. Me interesa que puedas reconocer desde dónde estás eligiendo y qué otras posibilidades tenés disponibles." : "I’m not interested in telling you who to be. I want you to recognize the position you’re choosing from and what other possibilities are available to you."}</p>
+                <p>{locale === "es" ? "Creo sistemas y experiencias para que puedas observar las relaciones que sostienen tu realidad, discernir qué te corresponde y ampliar tu libertad de elección. A eso le llamo leer las correspondencias." : "I create systems and experiences to help you observe the relationships that sustain your reality, discern what is yours to do, and expand your freedom of choice. I call that reading correspondences."}</p>
                 <details className="rd-about-more" open={openPanel === "about" || undefined}>
                   <summary>{locale === "es" ? "Mi forma de mirar y crear" : "How I see and create"}</summary>
                   <p className="about-statement">{t.sobreRC.statement}</p>

@@ -59,6 +59,7 @@ export function SiteHeader() {
       kind: "text",
       children: [
         { href: "/obras", label: locale === "es" ? "Ver obras" : "View works" },
+        { href: "/tienda", label: locale === "es" ? "Tienda" : "Shop" },
         { href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`, label: locale === "es" ? "Portfolio creativo" : "Creative portfolio" },
       ],
     },

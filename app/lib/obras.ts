@@ -185,7 +185,7 @@ export const OBRAS: Obra[] = [
     },
     links: [
       { label: "Edición física (preventa)", url: "https://queembolebook.magiaparaatrevidos.com", external: true },
-      { label: "Edición digital", url: "https://store.magiaparaatrevidos.com", external: true },
+      { label: "Edición digital", url: "/tienda#digitales", external: false },
     ],
     published: true,
     featured: true,

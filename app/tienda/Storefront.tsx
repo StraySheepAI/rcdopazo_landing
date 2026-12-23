@@ -1,0 +1,304 @@
+"use client";
+
+import Image from "next/image";
+import { useState, type PointerEvent } from "react";
+import { SiteHeader } from "../components/SiteHeader";
+import { SiteFooter } from "../components/SiteFooter";
+import { useLanguage } from "../lib/i18n/LanguageContext";
+import type { StorefrontLinks, StorefrontCatalog } from "./storefront-data";
+import styles from "./storefront.module.css";
+
+const bookPage = "https://queembolebook.magiaparaatrevidos.com/";
+
+const copy = {
+  es: {
+    nav: "Explorar la tienda",
+    eyebrow: "Tienda · Rocío Dopazo",
+    lead: "Tienda Rocío Dopazo",
+    intro: "Libros, cartas y cursos. Encontrá mis creaciones y una selección de productos que recomiendo.",
+    explore: "Ver catálogo",
+    jumpBook: "Conocé el e-book",
+    bookPageLabel: "Ir a la página del libro",
+    catalog: "Catálogo",
+    featured: "Destacados",
+    viewDetails: "Ver detalles",
+    rotateBook: "Girar el libro",
+    bookFormat: "Ebook",
+    printedFormat: "Libro impreso",
+    tarotFormat: "Mazo físico",
+    ebookBadge: "Compra aún no habilitada",
+    physicalBadge: "Venta online aún no habilitada",
+    digital: "Digitales",
+    physical: "Ediciones físicas",
+    curated: "Recomendados",
+    featureLabel: "01 / Obra propia · Ebook",
+    featureDesc: "¿Qué pasa cuando la rutina que te da seguridad empieza a quedarte chica? Un libro para mirar de nuevo lo que hacés en automático.",
+    courseTitle: "Cursos en mi Campus",
+    courseDesc: "Los cursos que sumemos a la tienda se van a cursar en mi Campus. Todavía no hay inscripciones habilitadas desde acá.",
+    featureStatus: "La compra digital todavía no está habilitada.",
+    featureLink: "Comprar ebook en Hotmart",
+    bookLabel: "Portada de ¡Qué Embole!, de Rocío Dopazo",
+    physicalLead: "Para leer en papel, barajar y volver a abrir.",
+    physicalStatus: "La venta online de ediciones físicas todavía no está habilitada.",
+    physicalLink: "Ir a la tienda de físicos",
+    paperback: "Edición impresa",
+    paperbackDetail: "La edición en papel del libro.",
+    tarot: "Tarot EVIGILA",
+    tarotDetail: "Un mazo ilustrado del universo Magia para Atrevidos.",
+    curatedBrand: "Selección de Rocío",
+    curatedLead: "Por qué lo elegí",
+    curatedDesc: "Acá vas a encontrar obras de otras personas, elegidas por lo que me hicieron ver, pensar o probar. Algunas van a venir con un video en el que te cuente por qué las recomiendo.",
+    curatedSeller: "Ver en la tienda del vendedor",
+    curatedVideo: "Ver por qué lo elegí",
+    affiliateNote: "Enlace de afiliación: puedo recibir una comisión si comprás.",
+    courseInfo: "Conocer el curso",
+    curatedStatus: "Todavía no hay recomendaciones publicadas.",
+    how: "Cómo funciona la tienda",
+    howDigital: "Si comprás un digital en Hotmart, el acceso llega al correo que usaste al pagar.",
+    howPhysical: "Cuando estén habilitados, los envíos y medios de pago de los físicos se consultan en Tiendanube.",
+    howCurated: "Si una ficha lleva a otro vendedor, lo vas a ver antes de salir. Si el enlace es de afiliación y puedo cobrar una comisión, lo voy a indicar en esa ficha.",
+  },
+  en: {
+    nav: "Browse the shop",
+    eyebrow: "Shop · Rocío Dopazo",
+    lead: "Rocío Dopazo Shop",
+    intro: "Books, cards and courses. Find my own work and a selection of products I recommend.",
+    explore: "Browse the catalog",
+    jumpBook: "Explore the ebook",
+    bookPageLabel: "Visit the book’s website",
+    catalog: "Catalog",
+    featured: "Highlights",
+    viewDetails: "View details",
+    rotateBook: "Rotate the book",
+    bookFormat: "Ebook",
+    printedFormat: "Print book",
+    tarotFormat: "Physical deck",
+    ebookBadge: "Checkout not open yet",
+    physicalBadge: "Online orders not open yet",
+    digital: "Digital",
+    physical: "Physical editions",
+    curated: "Recommendations",
+    featureLabel: "01 / Original work · Ebook",
+    featureDesc: "What happens when the routine that makes you feel safe starts to feel too small? A book about taking a fresh look at the things you do on autopilot.",
+    courseTitle: "Courses in my Campus",
+    courseDesc: "Courses added to the shop will be taken in my Campus. Enrollment is not open here yet.",
+    featureStatus: "The ebook is not available to buy here yet.",
+    featureLink: "Buy the ebook on Hotmart",
+    bookLabel: "Cover of ¡Qué Embole! by Rocío Dopazo",
+    physicalLead: "To read on paper, shuffle and revisit.",
+    physicalStatus: "Online sales for physical editions are not open yet.",
+    physicalLink: "Shop physical editions",
+    paperback: "Print edition",
+    paperbackDetail: "The book in print.",
+    tarot: "EVIGILA Tarot",
+    tarotDetail: "An illustrated deck from the Magia para Atrevidos universe.",
+    curatedBrand: "Rocío’s selection",
+    curatedLead: "Why I chose it",
+    curatedDesc: "Here I’ll share work by others that made me notice, think about or try something different. Some recommendations will come with a short video on why I picked them.",
+    curatedSeller: "View on the seller’s site",
+    curatedVideo: "Watch why I chose it",
+    affiliateNote: "Affiliate link: I may earn a commission if you buy.",
+    courseInfo: "Explore the course",
+    curatedStatus: "No recommendations have been published yet.",
+    how: "How the shop works",
+    howDigital: "If you buy a digital product through Hotmart, access is sent to the email address you used at checkout.",
+    howPhysical: "Once physical sales open, you’ll find shipping and payment options on Tiendanube.",
+    howCurated: "I’ll tell you when a product takes you to another seller. If a link is an affiliate link and I may earn a commission, I’ll say so on the product page.",
+  },
+};
+
+function setBookTilt(event: PointerEvent<HTMLButtonElement>) {
+  if (event.pointerType === "touch" || !window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - left) / width - .5;
+  const y = (event.clientY - top) / height - .5;
+  event.currentTarget.style.setProperty("--book-rx", (-y * 16) + "deg");
+  event.currentTarget.style.setProperty("--book-ry", (x * 32) + "deg");
+}
+
+function clearBookTilt(event: { currentTarget: HTMLButtonElement }) {
+  event.currentTarget.style.removeProperty("--book-rx");
+  event.currentTarget.style.removeProperty("--book-ry");
+}
+
+function CatalogCard({ title, format, image, href, view, status }: { title: string; format: string; image: string; href: string; view: string; status?: string }) {
+  return (
+    <article className={styles.catalogCard}>
+      <div className={styles.catalogArt}>
+        <span className={styles.format}>{format}</span>
+        <Image src={image} fill sizes="(max-width: 510px) 120px, (max-width: 740px) 36vw, 240px" alt="" />
+      </div>
+      <div className={styles.catalogInfo}>
+        <h3>{title}</h3>
+        {status && <p className={styles.catalogStatus}>{status}</p>}
+        <a className={styles.secondary} href={href} aria-label={view+": "+title+" · "+format}>{view}<span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  );
+}
+
+export default function Storefront({ links, catalog }: { links: StorefrontLinks; catalog: StorefrontCatalog }) {
+  const { locale } = useLanguage();
+  const t = copy[locale];
+  const [rotated, setRotated] = useState(false);
+
+  return (
+    <>
+      <SiteHeader />
+      <main className={styles.store} id="top" data-store-revision="3">
+        <section className={styles.hero} aria-labelledby="store-title">
+          <div className={styles.wrap}>
+            <div className={styles.heroGrid}>
+              <div className={styles.heroCopy}>
+                <p className={styles.eyebrow}><span aria-hidden="true" />{t.eyebrow}</p>
+                <h1 id="store-title">{t.lead}</h1>
+                <p className={styles.intro}>{t.intro}</p>
+                <div className={styles.heroActions}>
+                  <a className={styles.primary} href="#catalogo">{t.explore}<span aria-hidden="true">↓</span></a>
+                  <a className={styles.textLink} href="#digitales">{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
+                </div>
+              </div>
+              <div className={styles.art}>
+                <svg className={styles.orbits} viewBox="0 0 540 470" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rd-store-orbit" x1="50" y1="15" x2="490" y2="460" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="var(--gold)" stopOpacity=".25"/><stop offset=".48" stopColor="var(--gold)"/><stop offset="1" stopColor="var(--fuchsia)" stopOpacity=".28"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="270" cy="235" rx="232" ry="114" transform="rotate(-34 270 235)" stroke="url(#rd-store-orbit)" />
+                  <ellipse cx="270" cy="235" rx="247" ry="145" transform="rotate(30 270 235)" stroke="url(#rd-store-orbit)" strokeDasharray="2 7" />
+                  <circle cx="412" cy="97" r="5" fill="var(--gold)"/><circle cx="113" cy="350" r="3" fill="var(--fuchsia)"/>
+                  <path d="M444 262h26m-13-13v26M111 131h16m-8-8v16M379 368h20m-10-10v20" stroke="var(--gold)" strokeOpacity=".82" />
+                </svg>
+                <button type="button" className={styles.bookScene} aria-label={t.rotateBook} aria-pressed={rotated}
+                  onClick={() => setRotated((value) => !value)} onPointerMove={setBookTilt} onPointerLeave={clearBookTilt} onBlur={clearBookTilt}>
+                  <span className={styles.heroBook} aria-hidden="true">
+                    <span className={styles.bookPages} />
+                    <span className={styles.bookSpine} />
+                    <span className={styles.bookFace}>
+                      <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 43vw, 215px" alt="" priority />
+                    </span>
+                  </span>
+                  <span className={styles.rotateHint}><span aria-hidden="true">↻</span> {t.rotateBook}</span>
+                </button>
+              </div>
+            </div>
+            <nav className={styles.index} aria-label={t.nav}>
+              <a href="#digitales"><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
+              <a href="#fisicos"><span aria-hidden="true">02</span><strong>{t.physical}</strong><span aria-hidden="true">↘</span></a>
+              <a href="#recomendados"><span aria-hidden="true">03</span><strong>{t.curated}</strong><span aria-hidden="true">↘</span></a>
+            </nav>
+          </div>
+        </section>
+
+        <div className={styles.wrap}>
+          <section className={styles.catalog} id="catalogo" aria-labelledby="catalog-title">
+            <div className={styles.catalogHeader}>
+              <div><p className={styles.eyebrow}><span aria-hidden="true"/>{t.catalog}</p><h2 id="catalog-title">{t.featured}</h2></div>
+            </div>
+            <div className={styles.catalogGrid}>
+              <CatalogCard title="¡Qué Embole!" format={t.bookFormat} image="/book-cover.jpg" href="#digitales" view={t.viewDetails} status={links.ebook ? undefined : t.ebookBadge} />
+              <CatalogCard title="¡Qué Embole!" format={t.printedFormat} image="/book-cover.jpg" href="#edicion-impresa" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
+              <CatalogCard title={t.tarot} format={t.tarotFormat} image="/portfolio-creativo/tarot-product-deck.png" href="#tarot-evigila" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
+            </div>
+          </section>
+
+          <section className={styles.feature} id="digitales" aria-labelledby="feature-title">
+            <div className={styles.bookImage}>
+              <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 54vw, 235px" alt={t.bookLabel} />
+            </div>
+            <div className={styles.featureContent}>
+              <p className={styles.eyebrow}><span aria-hidden="true"/>{t.featureLabel}</p>
+              <h2 id="feature-title" lang="es">¡Qué Embole!</h2>
+              <p className={styles.byline}>Vol. I · Magia para Atrevidos</p>
+              <p className={styles.bodyCopy}>{t.featureDesc}</p>
+              <div className={styles.featureActions}>
+              {links.ebook
+                ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
+                : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
+                <a className={styles.secondary} href={bookPage}>{t.bookPageLabel}<span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </section>
+
+          <aside className={styles.course} aria-labelledby="campus-title">
+            <span aria-hidden="true">✧</span>
+            <div>
+              <h3 id="campus-title">{t.courseTitle}</h3>
+              {catalog.campus.length === 0 ? <p>{t.courseDesc}</p> : (
+                <div className={styles.editorialGrid}>
+                  {catalog.campus.map((course) => <article key={course.id} className={styles.editorialCard}>
+                    <h4>{course.title[locale]}</h4>
+                    <p>{course.summary[locale]}</p>
+                    {course.informationUrl && <a className={styles.secondary} href={course.informationUrl}>{t.courseInfo}<span aria-hidden="true">↗</span></a>}
+                  </article>)}
+                </div>
+              )}
+            </div>
+          </aside>
+
+          <section className={styles.physical} id="fisicos" aria-labelledby="physical-title">
+            <p className={styles.eyebrow}><span aria-hidden="true"/>02 / {t.physical}</p>
+            <h2 id="physical-title">{t.physical}</h2>
+            <p className={styles.bodyCopy}>{t.physicalLead}</p>
+            <div className={styles.physicalGrid}>
+              <article className={styles.product} id="edicion-impresa">
+                <div className={styles.productImage}>
+                  <Image src="/book-cover.jpg" fill sizes="136px" alt="" />
+                </div>
+                <div><p className={styles.byline}>{t.paperback}</p><h3 lang="es">¡Qué Embole!</h3><p>{t.paperbackDetail}</p></div>
+              </article>
+              <article className={styles.product} id="tarot-evigila">
+                <div className={styles.productImage}>
+                  <Image src="/portfolio-creativo/tarot-product-deck.png" fill sizes="160px" alt="" />
+                </div>
+                <div><p className={styles.byline}>Magia para Atrevidos</p><h3>{t.tarot}</h3><p>{t.tarotDetail}</p></div>
+              </article>
+            </div>
+            {links.physicalStore
+              ? <a href={links.physicalStore} className={styles.secondary}>{t.physicalLink}<span aria-hidden="true">↗</span></a>
+              : <p className={styles.status}><span aria-hidden="true" />{t.physicalStatus}</p>}
+          </section>
+
+          <section className={styles.curated} id="recomendados" aria-labelledby="curated-title">
+            <div className={styles.curatedCopy}>
+              <p className={styles.eyebrow}><span aria-hidden="true"/>03 / {t.curatedBrand}</p>
+              <h2 id="curated-title">{t.curatedLead}</h2>
+              <p className={styles.bodyCopy}>{t.curatedDesc}</p>
+              {catalog.curated.length === 0 && <p className={styles.status}><span aria-hidden="true" />{t.curatedStatus}</p>}
+            </div>
+            <div className={styles.curatedArt} aria-hidden="true">
+              <svg viewBox="0 0 320 300" fill="none">
+                <circle cx="160" cy="150" r="102" stroke="currentColor" opacity=".4"/>
+                <circle cx="160" cy="150" r="122" stroke="currentColor" strokeDasharray="1 6" opacity=".45"/>
+                <path d="M160 89c-14 27-35 38-70 38 35 0 56 19 70 79 14-60 35-79 70-79-35 0-56-11-70-38Z" fill="currentColor" fillOpacity=".09" stroke="currentColor"/>
+                <path d="M160 79v140m-77-92h154M112 91l96 112m0-112L112 203" stroke="currentColor" opacity=".33" />
+                <circle cx="160" cy="127" r="8" fill="currentColor" opacity=".8" />
+                <circle cx="248" cy="97" r="4" fill="#ee9cc7"/><path d="M70 186h22m-11-11v22" stroke="#e6af80"/>
+              </svg>
+            </div>
+          </section>
+
+          {catalog.curated.length > 0 && <div className={styles.editorialGrid}>
+            {catalog.curated.map((pick) => <article className={styles.editorialCard} key={pick.id}>
+              <p className={styles.byline}>{pick.creator}</p>
+              <h3>{pick.title}</h3>
+              <p>{pick.reason[locale]}</p>
+              <a href={pick.sellerUrl} rel={pick.affiliate ? "sponsored" : undefined} className={styles.secondary}>
+                {t.curatedSeller}<span aria-hidden="true">↗</span>
+              </a>
+              {pick.videoUrl && <a href={pick.videoUrl} className={styles.secondary}>{t.curatedVideo}<span aria-hidden="true">↗</span></a>}
+              {pick.affiliate && <p className={styles.disclosure}>{t.affiliateNote}</p>}
+            </article>)}
+          </div>}
+
+          <details className={styles.faq}>
+            <summary>{t.how}<span aria-hidden="true">+</span></summary>
+            <ul><li>{t.howDigital}</li><li>{t.howPhysical}</li><li>{t.howCurated}</li></ul>
+          </details>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
