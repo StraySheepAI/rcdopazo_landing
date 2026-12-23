@@ -46,3 +46,6 @@
   .videoPlaceholder { margin-top: 20px; width: 100%; max-width: 420px; }
   .videoPlaceholder img { width: 74px; }
 }
+
+/* The triad is the practice; reconfiguration is its separate next moment. */
+.hero .intro :global(.rd-home-thought) .reconfigure { display: block; margin-top: .65rem; color: #efcb83; font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: normal; }

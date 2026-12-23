@@ -130,7 +130,8 @@ export default function Home() {
                 </figure>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
-                  <strong>{locale === "es" ? "Observá. Discerní. Elegí. Reconfigurá." : "Observe. Discern. Choose. Reconfigure."}</strong>
+                  <strong>{locale === "es" ? "Observá. Discerní. Elegí." : "Observe. Discern. Choose."}</strong>
+                  <span className={styles.reconfigure}>{locale === "es" ? "Reconfigurá." : "Reconfigure."}</span>
                 </div>
               </div>
 
