@@ -109,7 +109,7 @@ export default function Home() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy rd-home-welcome">
-                <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect"}</p>
+                <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
                 <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
@@ -120,9 +120,16 @@ export default function Home() {
                 <p className="hero-body">{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
                 <p className="hero-tagline">{locale === "es" ? "¿Qué querés explorar?" : "What would you like to explore?"}</p>
                 <div className="hero-actions rd-home-doors">
-                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Redirección metacognitiva y reconfiguración sistémica 1:1 · Desidentificación del yo" : "1:1 metacognitive redirection and systemic reconfiguration · Disidentification"}</Link>
-                  <Link className="button secondary" href="/mpa">{locale === "es" ? "Magia para Atrevidos · Comunidad, juegos, prácticas y encuentros" : "Magia para Atrevidos · Community, play, practices and gatherings"}</Link>
-                  <Link className="button secondary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Escuela de Metalkimia · EgoSUM" : "School of Metalkimia · EgoSUM"}</Link>
+                  <p className="rd-home-door-intro">{locale === "es" ? "Desidentificate ahora" : "Disidentify now"}</p>
+                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">
+                    <span>{locale === "es" ? "Redirección metacognitiva" : "Metacognitive redirection"}</span>
+                    <span>{locale === "es" ? "y reconfiguración sistémica 1:1" : "and systemic reconfiguration 1:1"}</span>
+                  </Link>
+                  <Link className="button primary" href="/mpa">
+                    <span>Magia para Atrevidos</span>
+                    <small>{locale === "es" ? "Comunidad, juegos, prácticas y encuentros" : "Community, play, practices and gatherings"}</small>
+                  </Link>
+                  <Link className="button primary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Escuela de Metalkimia · EgoSUM" : "School of Metalkimia · EgoSUM"}</Link>
                   <a className="home-section-link" href="https://queembolebook.magiaparaatrevidos.com">¡Qué Embole! ↗</a>
                   <a className="home-section-link" href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting ↗" : "For your organization · RD Consulting ↗"}</a>
                   <a className="home-section-link" href="#dimensiones">{locale === "es" ? "Explorá mi universo ↓" : "Explore my universe ↓"}</a>
