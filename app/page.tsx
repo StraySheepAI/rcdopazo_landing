@@ -113,14 +113,15 @@ export default function Home() {
                 <h1>{locale === "es" ? "¿Y si pudieras elegir más allá de quien creés ser?" : "What if you could choose beyond who you think you are?"}</h1>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección." : "Expand your freedom to choose."}</p>
-                  <strong>{locale === "es" ? "Observá. Decidí. Creá posibilidades." : "Observe. Decide. Create possibilities."}</strong>
+                  <strong>{locale === "es" ? "Observá. Decidí. Elegí entre más posibilidades." : "Observe. Decide. See more possibilities."}</strong>
                 </div>
                 <p className="hero-body rd-home-attention">{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
                 <p className="hero-tagline">{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</p>
-                <p className="hero-body">{locale === "es" ? "Creo sistemas y experiencias para ampliar posibilidades de elección: con personas, a través de la redirección metacognitiva y el juego; con organizaciones, haciendo visible lo que condiciona sus decisiones." : "I create systems and experiences to expand choice: with people, through metacognitive redirection and play; with organizations, by making visible what shapes their decisions."}</p>
+                <p className="hero-body">{locale === "es" ? "Mentoría en Metalquimia y experiencias de redirección metacognitiva para explorar otras perspectivas, reconocer posibilidades y elegir cómo actuar." : "Mentoring in Metalkimia and metacognitive redirection experiences to explore other perspectives, recognize possibilities, and choose how to act."}</p>
                 <div className="hero-actions rd-home-doors">
-                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Redirección metacognitiva 1:1" : "1:1 metacognitive redirection"}</Link>
-                  <a className="button secondary" href="#dimensiones">{locale === "es" ? "Explorá qué querés transformar" : "Explore what you want to transform"} <span aria-hidden="true">↓</span></a>
+                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Para vos · Redirección metacognitiva" : "For you · Metacognitive redirection"}</Link>
+                  <a className="button secondary" href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting" : "For your organization · RD Consulting"} <span aria-hidden="true">↗</span></a>
+                  <a className="home-section-link" href="#dimensiones">{locale === "es" ? "Explorá qué querés transformar ↓" : "Explore what you want to transform ↓"}</a>
                   <a className="home-section-link" href="#libro">{locale === "es" ? "Descubrí mis libros y creaciones →" : "Discover my books and creations →"}</a>
                 </div>
               </div>
