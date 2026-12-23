@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "../../lib/i18n/LanguageContext";
 import { LanguageToggle } from "../../components/LanguageToggle";
 import { SiteHeader } from "../../components/SiteHeader";
+import { metalkimiaWhatsAppUrl } from "../../lib/contact";
 import { desafio, diaDeHoy, rutaExperimento } from "./experimentos/siendo-mi-propio-motor/data";
 
 type Answers = {
@@ -71,6 +72,27 @@ export default function PrimerDestelloPage() {
               <Image src="/ego-sum/integratuum-human.webp" alt="Figura humana iluminada en el centro del pecho" width={500} height={500} priority />
               <figcaption>{tx("Observar la forma. Recuperar la posibilidad.", "Observe the form. Recover possibility.")}</figcaption>
             </figure>
+          </section>
+
+          <section className="ego-sum-sequence" id="intervencion-1a1" aria-labelledby="intervencion-1a1-titulo" style={{ scrollMarginTop: 110 }}>
+            <p className="ego-sum-overline">{tx("Metalkimia · 1:1", "Metalkimia · 1:1")}</p>
+            <h2 id="intervencion-1a1-titulo">{tx("Redirección metacognitiva y reconfiguración sistémica", "Metacognitive redirection and systemic reconfiguration")}</h2>
+            <p>{tx("De sostener lo que no te corresponde a recuperar disponibilidad para tu propia vida. Ampliá tu libertad de elección más allá de quien creés ser.", "From sustaining what is not yours to carry to regaining availability for your own life. Expand your freedom to choose beyond who you think you are.")}</p>
+            <div className="ego-sum-sequence-grid">
+              <article>
+                <h3>{tx("Redirección metacognitiva", "Metacognitive redirection")}</h3>
+                <p>{tx("Reconocé desde qué forma estás observando una situación. Tomá distancia de esa identificación, distinguí tu agencia y explorá posibilidades que antes no estabas considerando.", "Recognize the configuration from which you observe a situation. Step back from that identification, discern your agency, and explore possibilities you were not considering.")}</p>
+              </article>
+              <article>
+                <h3>{tx("Reconfiguración sistémica", "Systemic reconfiguration")}</h3>
+                <p>{tx("Transformá lo que sí está a tu alcance. Explorá cómo cambiar tu posición, tus acciones y la forma en que te relacionás con una situación para elegir tu próximo paso.", "Transform what is within your reach. Explore how to change your position, actions, and relationship to a situation so you can choose your next step.")}</p>
+              </article>
+            </div>
+            <p>{tx("No se trata de no volver a fusionarte, sino de reconocer cuándo te fusionaste y recuperar la posibilidad de elegir.", "The aim is not to never identify again, but to recognize when you have identified and recover the possibility of choosing.")}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, marginTop: 24 }}>
+              <a href={metalkimiaWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer" className="button primary" style={{ minWidth: 0, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere" }}>{tx("Consultar por redirección metacognitiva · WhatsApp", "Ask about metacognitive redirection · WhatsApp")} →</a>
+              <button type="button" onClick={() => setStep(1)} className="button secondary" style={{ minWidth: 0, maxWidth: "100%", whiteSpace: "normal" }}>{tx("Explorar el Primer Destello", "Explore the First Flash")} →</button>
+            </div>
           </section>
 
           <section className="ego-sum-sequence" id="experimentos">

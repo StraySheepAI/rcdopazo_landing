@@ -12,7 +12,7 @@ import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { OBRA_CATEGORIES, getFeaturedObras, getObrasByCategory, getPublishedObras } from "./lib/obras";
-import { getVisibleContactChannels } from "./lib/contact";
+import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
 
 function directPortalLight(event: PointerEvent<HTMLElement>) {
   if (event.pointerType === "touch" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
@@ -109,19 +109,31 @@ export default function Home() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy rd-home-welcome">
-                <p className="eyebrow">{locale === "es" ? "Autora · Arquitecta de sistemas" : "Author · Systems architect"}</p>
-                <h1>Rocío Dopazo</h1>
+                <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
+                <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
                 <div className="rd-home-thought">
-                  <p>{locale === "es" ? "No confundas lo que expresás con lo que sos." : "Don’t confuse what you express with who you are."}</p>
-                  <strong>{locale === "es" ? "No sos una forma fija." : "You are not a fixed form."}</strong>
+                  <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
+                  <strong>{locale === "es" ? "Observá. Discerní. Elegí. Reconfigurá." : "Observe. Discern. Choose. Reconfigure."}</strong>
                 </div>
-                <p className="hero-body rd-home-attention">{locale === "es" ? "Dónde ponés tu atención cambia lo que ves, lo que priorizás y lo que podés hacer con otros." : "Where you put your attention changes what you notice, what you prioritize, and what you can do together."}</p>
-                <p className="hero-tagline">{locale === "es" ? "Diseño y orquesto transformaciones." : "I design and orchestrate transformations."}</p>
-                <p className="hero-body">{locale === "es" ? "Trabajo con personas y organizaciones desde la Arquitectura de Triangulación Sistémica." : "I work with people and organizations through Systems Triangulation Architecture."}</p>
+                <p className="hero-body rd-home-attention">{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas, reconocer posibilidades y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
+                <p className="hero-tagline">{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</p>
+                <p className="hero-body">{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
+                <p className="hero-tagline">{locale === "es" ? "¿Qué querés explorar?" : "What would you like to explore?"}</p>
                 <div className="hero-actions rd-home-doors">
-                  <a className="button primary" href="#dimensiones">{locale === "es" ? "Explorar mis sistemas" : "Explore my systems"} <span aria-hidden="true">↓</span></a>
-                  <a className="button secondary" href="#sobre">{locale === "es" ? "Sobre Rocío" : "About Rocío"}</a>
-                  <a className="home-section-link" href="#libro">{locale === "es" ? "Mis libros y obras →" : "My books and works →"}</a>
+                  <p className="rd-home-door-intro">{locale === "es" ? "Desidentificate ahora" : "Disidentify now"}</p>
+                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">
+                    <span>{locale === "es" ? "Redirección metacognitiva" : "Metacognitive redirection"}</span>
+                    <span>{locale === "es" ? "y reconfiguración sistémica 1:1" : "and systemic reconfiguration 1:1"}</span>
+                  </Link>
+                  <a className="home-section-link" href={metalkimiaWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer">{locale === "es" ? "Consultar directamente por WhatsApp ↗" : "Ask directly on WhatsApp ↗"}</a>
+                  <Link className="button primary" href="/mpa">
+                    <span>Magia para Atrevidos</span>
+                    <small>{locale === "es" ? "Comunidad, juegos, prácticas y encuentros" : "Community, play, practices and gatherings"}</small>
+                  </Link>
+                  <Link className="button primary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Escuela de Metalkimia · EgoSUM" : "School of Metalkimia · EgoSUM"}</Link>
+                  <a className="home-section-link" href="https://queembolebook.magiaparaatrevidos.com">¡Qué Embole! ↗</a>
+                  <a className="home-section-link" href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting ↗" : "For your organization · RD Consulting ↗"}</a>
+                  <a className="home-section-link" href="#dimensiones">{locale === "es" ? "Explorá mi universo ↓" : "Explore my universe ↓"}</a>
                 </div>
               </div>
               <div className="hero-portrait" aria-label="R.C. Dopazo">
@@ -154,17 +166,18 @@ export default function Home() {
         {/* SISTEMAS — tres expresiones de una misma mirada. */}
         <section className="section rd-home-systems" id="dimensiones" aria-labelledby="rd-system-heading">
           <div className="container">
-            <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
-            <h2 id="rd-system-heading">{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
-            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde entrar: la filosofía y la formación, el juego o el trabajo con organizaciones." : "Choose where to begin: philosophy and education, play, or working with organizations."}</p>
+            <p className="section-kicker">{locale === "es" ? "Para vos" : "For you"}</p>
+            <h2 id="rd-system-heading">{locale === "es" ? "Dos caminos para ampliar tus posibilidades." : "Two paths to expand your possibilities."}</h2>
+            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde empezar: explorar tu manera de observar o vivir una experiencia a través del juego." : "Choose where to begin: explore how you observe or live an experience through play."}</p>
             <div className="gradient-rule" />
-            <div className="nodes-grid">
+            <div className="nodes-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
               <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
-                <p>{locale === "es" ? "La filosofía y la práctica que dan fundamento a los otros sistemas. Acá están la investigación, la formación y la Escuela Pulsus Fractum." : "The philosophy and practice behind the other systems. This is home to research, education and the Pulsus Fractum School."}</p>
+                <p>{locale === "es" ? "Explorá la forma que llamás «yo» sin confundirla con todo lo que sos. Filosofía, experiencias de desidentificación y formación en Metalkimia." : "Explore the form you call “I” without confusing it with all that you are. Philosophy, experiences of disidentification, and Metalkimia education."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
+                <Link href="/mpa/ego-sum#intervencion-1a1" className="home-section-link">{locale === "es" ? "Redirección metacognitiva y reconfiguración sistémica 1:1" : "1:1 metacognitive redirection and systemic reconfiguration"} →</Link>
                 <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
@@ -183,17 +196,6 @@ export default function Home() {
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
                   <p>{locale === "es" ? "En Dale la espalda a tu realidad, imaginás algo que querés vivir y elegís un gesto chiquito que podés hacer hoy." : "In Turn Your Back on Your Reality, you picture something you want to experience and choose one small action you can take today."}</p>
-                </details>
-              </article>
-              <article className="node-card reveal rd-system-portal rd-portal-flow" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
-                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="MPA Flow · RD Consulting"><Image src="/mpa-flow-oro-suave.webp" alt="" width={90} height={90} unoptimized /></a>
-                <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
-                <h3>MPA Flow</h3>
-                <p>{locale === "es" ? "MPA Flow es el sistema que aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones. Integra MPA, la Arquitectura mínima posible, y FLOW, el método." : "MPA Flow is the system I apply through RD Consulting to redesign how organizations work. It combines MPA, the Minimum Possible Architecture, with FLOW, the method."}</p>
-                <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
-                <details className="rd-portal-peek">
-                  <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
-                  <p>{locale === "es" ? "Si un equipo quiere automatizar un proceso, primero observamos dónde se traba el trabajo y qué decisiones quedan sin resolver. Así no automatizamos el caos." : "If a team wants to automate a process, first we look at where work gets stuck and which decisions remain unresolved. That way we don’t automate the chaos."}</p>
                 </details>
               </article>
             </div>

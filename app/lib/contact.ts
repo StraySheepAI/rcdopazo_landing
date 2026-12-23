@@ -34,6 +34,13 @@ export interface ContactChannel {
 // repetirlo hardcodeado en ningún componente.
 export const PERSONAL_EMAIL = "egosumrcdopazo@gmail.com";
 
+// WhatsApp público autorizado por Rocío para consultas personales de Metalkimia 1:1.
+export const PERSONAL_WHATSAPP_URL = "https://wa.me/5491178898259";
+export function metalkimiaWhatsAppUrl(locale: string = "es"): string {
+  const text = locale === "es" ? "Hola, Rocío. Quiero consultar por redirección metacognitiva y reconfiguración sistémica 1:1." : "Hi, Rocío. I'd like to ask about 1:1 metacognitive redirection and systemic reconfiguration.";
+  return `${PERSONAL_WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+}
+
 export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: "email",
