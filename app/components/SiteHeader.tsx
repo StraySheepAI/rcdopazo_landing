@@ -26,11 +26,22 @@ export function SiteHeader() {
   const NAV_LINKS: NavItem[] = [
     { href: "/", label: t.nav.inicio },
     {
+      href: "/mpa/ego-sum",
+      label: "EgoSUM",
+      logo: "/egosum-simbolo-oro.webp",
+      children: [
+        { href: "/mpa/ego-sum", label: "EgoSUM" },
+        { href: "/mpa/ego-sum#intervencion-1a1", label: locale === "es" ? "Redirección y reconfiguración 1:1" : "1:1 redirection and reconfiguration" },
+        { href: "/mpa/transmuta/pulsus-fractum?entry=mpa", label: locale === "es" ? "Escuela de Metalkimia · Pulsus Fractum" : "School of Metalkimia · Pulsus Fractum" },
+      ],
+    },
+    {
       href: "/mpa",
-      label: t.nav.mpa,
+      label: "Magia para Atrevidos",
       logo: "/mpa-simbolo-dorado.webp",
       children: [
         { href: "/mpa/que-es-mpa", label: t.nav.queEsMpa },
+        { href: "https://queembolebook.magiaparaatrevidos.com", label: "¡Qué Embole!" },
         { href: "/mpa/enciende-tu-voz", label: "Enciende tu Voz · ETV FLOW" },
         { href: "https://evigilatarot.rociodopazo.com/tarot", label: "Tarot Evigila" },
         { href: "/stray-sheep", label: "Stray Sheep", logo: "/stray-sheep-glasses.png" },
@@ -43,19 +54,11 @@ export function SiteHeader() {
       logo: "/rd-consulting-violeta.png",
     },
     {
-      href: "/mpa/ego-sum",
-      label: "EgoSUM",
-      logo: "/egosum-simbolo-oro.webp",
-      children: [
-        { href: "/mpa/ego-sum", label: "EgoSUM" },
-        { href: "/mpa/transmuta/pulsus-fractum?entry=mpa", label: "Pulsus Fractum · Escuela de Metalkimia" },
-      ],
-    },
-    {
       href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`,
       label: locale === "es" ? "Portfolio creativo" : "Creative portfolio",
       kind: "text",
     },
+    { href: "/obras", label: locale === "es" ? "Obras y creaciones" : "Works and creations" },
     { href: "/#sobre", label: t.nav.sobreRC },
     { href: "/#contacto", label: t.nav.contacto },
   ];
@@ -182,7 +185,7 @@ export function SiteHeader() {
                   <span className="mobile-nav-mark-slot">
                     <Image className="mobile-rd-symbol" src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized />
                   </span>
-                  <span>Consulting</span>
+                  <span>Consulting · MPA Flow</span>
                 </span>
               ) : link.logo ? (
                 <span className="mobile-parent-label">
