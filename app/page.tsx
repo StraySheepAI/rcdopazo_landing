@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import styles from "./home-layout.module.css";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Cosmos } from "./components/Cosmos";
@@ -96,7 +97,7 @@ export default function Home() {
             se mantiene porque el botón "Explorar el universo" ya apuntaba
             a esa ancla; el destino definitivo del CTA todavía no está
             confirmado, ver lib/site-config.ts). */}
-        <section className="hero" id="universo">
+        <section className={`hero ${styles.hero}`} id="universo">
           <div className="hero-photo">
             <Image
               src="/hero-cosmic-bg.jpg"
@@ -107,57 +108,60 @@ export default function Home() {
             />
           </div>
           <div className="container">
-            <div className="hero-grid">
-              <div className="hero-copy rd-home-welcome">
-                <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
+            <div className={styles.layout}>
+              <div className={`hero-copy rd-home-welcome ${styles.intro}`}>
+                <div className={styles.identity}>
+                  <Image src="/egosum-simbolo-oro.webp" alt="EgoSUM" width={112} height={112} unoptimized className={styles.symbol} />
+                  <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
+                </div>
                 <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
                   <strong>{locale === "es" ? "Observá. Discerní. Elegí. Reconfigurá." : "Observe. Discern. Choose. Reconfigure."}</strong>
                 </div>
-                <p className="hero-body rd-home-attention">{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas, reconocer posibilidades y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
-                <p className="hero-tagline">{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</p>
-                <p className="hero-body">{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
-                <p className="hero-tagline">{locale === "es" ? "¿Qué querés explorar?" : "What would you like to explore?"}</p>
-                <div className="hero-actions rd-home-doors">
-                  <p className="rd-home-door-intro">{locale === "es" ? "Desidentificate ahora" : "Disidentify now"}</p>
-                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">
-                    <span>{locale === "es" ? "Redirección metacognitiva" : "Metacognitive redirection"}</span>
-                    <span>{locale === "es" ? "y reconfiguración sistémica 1:1" : "and systemic reconfiguration 1:1"}</span>
-                  </Link>
-                  <a className="home-section-link" href={metalkimiaWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer">{locale === "es" ? "Consultar directamente por WhatsApp ↗" : "Ask directly on WhatsApp ↗"}</a>
-                  <Link className="button primary" href="/mpa">
-                    <span>Magia para Atrevidos</span>
-                    <small>{locale === "es" ? "Comunidad, juegos, prácticas y encuentros" : "Community, play, practices and gatherings"}</small>
-                  </Link>
-                  <Link className="button primary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Escuela de Metalkimia · EgoSUM" : "School of Metalkimia · EgoSUM"}</Link>
-                  <a className="home-section-link" href="https://queembolebook.magiaparaatrevidos.com">¡Qué Embole! ↗</a>
-                  <a className="home-section-link" href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting ↗" : "For your organization · RD Consulting ↗"}</a>
-                  <a className="home-section-link" href="#dimensiones">{locale === "es" ? "Explorá mi universo ↓" : "Explore my universe ↓"}</a>
-                </div>
               </div>
-              <div className="hero-portrait" aria-label="R.C. Dopazo">
-                <Image
-                  className="rd-hero-framed-photo"
-                  src="/rc-hero-retrato-luz.png"
-                  alt="R.C. Dopazo"
-                  fill
-                  priority
-                  sizes="(max-width: 600px) 84vw, (max-width: 1000px) 92vw, (max-width: 1384px) 52vw, 720px"
-                />
-                <Image
-                  className="hero-signature"
-                  src="/rc-dopazo-signature.png"
-                  alt="Firma de R.C. Dopazo"
-                  width={688}
-                  height={688}
-                />
-                <div className="hero-portrait-caption">
-                  <small>Una configuración situada</small>
+
+              <nav className={styles.access} aria-label={locale === "es" ? "Accesos principales" : "Main links"}>
+                <h2 className={styles.accessHeading}>{locale === "es" ? "¿Qué querés explorar?" : "What would you like to explore?"}</h2>
+                <div className={styles.cards}>
+                  <div className={styles.choice}>
+                    <p className={styles.invitation}>{locale === "es" ? "Desidentificate ahora" : "Disidentify now"}</p>
+                    <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">
+                      <span>{locale === "es" ? "Redirección metacognitiva" : "Metacognitive redirection"}</span>
+                      <span>{locale === "es" ? "y reconfiguración sistémica 1:1" : "and systemic reconfiguration 1:1"}</span>
+                    </Link>
+                    <a className={styles.whatsapp} href={metalkimiaWhatsAppUrl(locale)} target="_blank" rel="noopener noreferrer">{locale === "es" ? "Consultar por WhatsApp ↗" : "Ask on WhatsApp ↗"}</a>
+                  </div>
+                  <div className={styles.choice}>
+                    <Link className="button primary" href="/mpa">
+                      <span>Magia para Atrevidos</span>
+                      <small>{locale === "es" ? "Comunidad, juegos, prácticas y encuentros" : "Community, play, practices and gatherings"}</small>
+                    </Link>
+                  </div>
+                  <div className={styles.choice}>
+                    <Link className="button primary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Escuela de Metalkimia · EgoSUM" : "School of Metalkimia · EgoSUM"}</Link>
+                  </div>
                 </div>
+                <div className={styles.otherLinks}>
+                  <a href="https://queembolebook.magiaparaatrevidos.com">¡Qué Embole! ↗</a>
+                  <a href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting ↗" : "For your organization · RD Consulting ↗"}</a>
+                  <a href="#dimensiones">{locale === "es" ? "Explorá mi universo ↓" : "Explore my universe ↓"}</a>
+                </div>
+              </nav>
+
+              <div className={styles.visual}>
+                <div className="hero-portrait" aria-label="R.C. Dopazo">
+                  <Image className="rd-hero-framed-photo" src="/rc-hero-retrato-luz.png" alt="R.C. Dopazo" fill priority sizes="(max-width: 760px) 84vw, 42vw" />
+                  <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} />
+                  <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
+                </div>
+                <div className="hero-field"><ArchitectureField /></div>
               </div>
-              <div className="hero-field">
-                <ArchitectureField />
+
+              <div className={styles.method}>
+                <h2>{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</h2>
+                <p>{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas, reconocer posibilidades y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
+                <p>{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
               </div>
             </div>
           </div>

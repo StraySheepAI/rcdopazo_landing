@@ -1,0 +1,36 @@
+/* Home only: editorial opening, immediate navigation, supporting narrative below. */
+.hero:global(.hero) { padding-block: clamp(100px, 10vw, 142px) clamp(70px, 8vw, 120px); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); grid-template-areas: "intro visual" "access access" "method method"; align-items: center; gap: clamp(30px, 5vw, 76px) clamp(24px, 5vw, 76px); }
+.intro { grid-area: intro; min-width: 0; }
+.identity { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.identity .symbol { width: clamp(70px, 8vw, 100px); height: auto; flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 0 14px rgba(160,100,215,.20)); }
+.intro .identity :global(.eyebrow) { margin: 0; line-height: 1.6; letter-spacing: .15em; font-size: .72rem; max-width: 36rem; }
+.hero .intro h1 { font-size: clamp(2.5rem, 4.5vw, 4.75rem); line-height: 1.04; margin: 0; text-wrap: balance; overflow-wrap: normal; }
+.hero .intro :global(.rd-home-thought) { margin: 24px 0 0; }
+.hero .intro :global(.rd-home-thought) p { font-size: clamp(1.2rem, 2.2vw, 1.65rem); line-height: 1.35; margin-bottom: 10px; }
+.hero .intro :global(.rd-home-thought) strong { font-size: clamp(1.15rem, 1.8vw, 1.48rem); line-height: 1.4; }
+.visual { grid-area: visual; position: relative; isolation: isolate; min-width: 0; height: clamp(320px, 36vw, 510px); }
+.hero .visual :global(.hero-portrait) { position: absolute; inset: 0 0 0 12%; z-index: 0; width: auto; height: auto; margin: 0; border-radius: 20px; overflow: hidden; opacity: 1; transform: none; }
+.hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)) { mask-image: none; -webkit-mask-image: none; object-position: 50% 12%; filter: saturate(.9) contrast(1.04) brightness(.92); }
+.hero .visual :global(.hero-portrait)::after { background: linear-gradient(0deg,rgba(16,2,26,.65),transparent 54%); z-index: 1; }
+.hero .visual :global(.hero-portrait) :global(.hero-signature) { right: 2%; bottom: 0; width: 35%; }
+.hero .visual :global(.hero-field) { position: absolute; left: -5%; bottom: -5%; z-index: 2; width: 54%; height: 60%; margin: 0; transform: none; pointer-events: none; }
+.access { grid-area: access; min-width: 0; border-top: 1px solid rgba(179,143,88,.30); padding-top: clamp(22px, 3vw, 38px); }
+.accessHeading { margin: 0 0 24px; color: var(--gold-bright); font: 600 clamp(1.7rem, 3vw, 2.5rem)/1.2 var(--rd-editorial-face); }
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px, 2vw, 22px); align-items: stretch; }
+.choice { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; min-width: 0; padding: 22px 18px; border: 1px solid rgba(179,143,88,.25); border-radius: 18px; background: rgba(27,12,36,.48); }
+.choice:first-child { border-color: rgba(190,151,91,.6); background: linear-gradient(150deg,rgba(105,67,49,.15),rgba(28,13,42,.6)); }
+.invitation { font: 600 1.3rem/1.2 var(--rd-editorial-face); color: var(--gold-bright); margin: 0; text-align: center; }
+.choice :global(.button) { display: flex; flex-direction: column; gap: 5px; justify-content: center; min-height: 76px; min-width: 0; width: 100%; max-width: 100%; padding: 15px 15px; box-sizing: border-box; white-space: normal; overflow-wrap: break-word; text-align: center; letter-spacing: .065em; line-height: 1.45; font-size: .82rem; }
+.choice :global(.button) span, .choice :global(.button) small { display: block; min-width: 0; max-width: 100%; }
+.choice :global(.button) small { font-size: .74rem; font-weight: 600; text-transform: none; letter-spacing: .025em; }
+.whatsapp { align-self: center; padding: 10px 6px; min-height: 44px; display: inline-flex; align-items: center; color: var(--gold-bright); font-size: .86rem; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.otherLinks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 22px; }
+.otherLinks a { display: flex; align-items: center; justify-content: center; min-height: 50px; min-width: 0; padding: 12px 14px; color: var(--gold-bright); border-bottom: 1px solid rgba(179,143,88,.35); text-decoration: none; text-align: center; font-size: .8rem; letter-spacing: .04em; line-height: 1.4; overflow-wrap: break-word; }
+.otherLinks a:hover, .whatsapp:hover { color: var(--text); }
+.method { grid-area: method; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 24px; border-top: 1px solid rgba(179,143,88,.23); padding-top: 30px; }
+.method h2 { color: var(--gold-bright); margin: 0; font: 600 clamp(1.65rem,3vw,2.45rem)/1.15 var(--rd-editorial-face); text-wrap: balance; }
+.method p { margin: 0; color: var(--rd-editorial-copy); font: 500 clamp(1.1rem,1.65vw,1.35rem)/1.55 var(--rd-editorial-face); }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0,1fr) minmax(0,.65fr); column-gap: 20px; } .cards { grid-template-columns: minmax(0,1fr); } .choice { padding: 14px; } .choice :global(.button) { min-height: 60px; } .method { grid-template-columns: minmax(0,1fr); gap: 16px; } }
+@media (max-width: 760px) { .hero:global(.hero) { padding-top: 100px; } .layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "access" "visual" "method"; gap: 34px; } .identity { gap: 12px; margin-bottom: 18px; } .identity .symbol { width: 70px; } .intro .identity :global(.eyebrow) { font-size: .65rem; letter-spacing: .105em; } .hero .intro h1 { font-size: clamp(2.15rem, 7.9vw, 3.7rem); line-height: 1.06; text-wrap: pretty; } .hero .intro :global(.rd-home-thought) { margin-top: 20px; } .hero .intro :global(.rd-home-thought) p { font-size: 1.3rem; } .hero .intro :global(.rd-home-thought) strong { font-size: 1.13rem; } .accessHeading { margin-bottom: 18px; } .cards { gap: 16px; } .otherLinks { grid-template-columns: minmax(0,1fr); gap: 7px; margin-top: 16px; } .otherLinks a { text-align: left; justify-content: flex-start; min-height: 48px; padding-inline: 6px; } .visual { width: min(100%,420px); height: clamp(270px, 86vw, 380px); justify-self: center; } .method { padding-top: 24px; } }
+@media (max-width: 360px) { .hero .intro h1 { font-size: 2rem; } .identity .symbol { width: 58px; } .choice { padding: 12px; } .choice :global(.button) { padding-inline: 10px; font-size: .75rem; } }
