@@ -2192,3 +2192,58 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   .mobile-rd-wordmark strong { font-family: var(--rd-editorial-face); font-size: 1.12rem; font-weight: 600; letter-spacing: .11em; color: var(--gold); }
   .mobile-rd-wordmark small { font-size: .61rem; letter-spacing: .21em; color: var(--gold); }
 }
+
+/* Mobile navigation: consistent compact rows and logo alignment (23 Dec). */
+@media (max-width: 860px) {
+  .mobile-menu.open { overscroll-behavior: contain; }
+  .mobile-menu > a,
+  .mobile-menu > .mobile-nav-group > .mobile-parent {
+    min-height: 76px;
+    box-sizing: border-box;
+    padding: 12px 24px;
+    border-top: 1px solid rgba(180,151,103,.18);
+  }
+  .mobile-menu > a.mobile-nav-branded-link,
+  .mobile-menu > a.mobile-nav-branded-link:has(.mobile-rd-consulting) {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+  }
+  .mobile-parent-label,
+  .mobile-rd-consulting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    width: 100%;
+  }
+  .mobile-nav-mark-slot,
+  .mobile-rd-consulting .mobile-nav-mark-slot {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+  }
+  .mobile-nav-mark-slot img,
+  .mobile-rd-consulting .mobile-rd-symbol,
+  .mobile-nav-branded-link .nav-direct-mark {
+    display: block;
+    width: 52px;
+    height: 52px;
+    max-width: 52px;
+    object-fit: contain;
+  }
+  .mobile-menu > a,
+  .mobile-parent {
+    font-size: .78rem;
+    line-height: 1.4;
+    letter-spacing: .12em;
+  }
+  .mobile-menu > a.mobile-nav-branded-link > .mobile-parent-label,
+  .mobile-menu > a.mobile-nav-branded-link > .mobile-rd-consulting {
+    flex: 1;
+  }
+  .mobile-rd-wordmark strong { font-size: 1rem; }
+  .mobile-rd-wordmark small { font-size: .57rem; }
+}
