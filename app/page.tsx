@@ -166,16 +166,16 @@ export default function Home() {
         {/* SISTEMAS — tres expresiones de una misma mirada. */}
         <section className="section rd-home-systems" id="dimensiones" aria-labelledby="rd-system-heading">
           <div className="container">
-            <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
-            <h2 id="rd-system-heading">{locale === "es" ? "Tres caminos para ampliar posibilidades." : "One perspective. Three systems."}</h2>
-            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde empezar: transformar tu manera de observar, vivir una experiencia o hacer visibles las posibilidades de tu organización." : "Explore three distinct paths: EgoSUM, MPA experiences, and RD Consulting systems for organizations."}</p>
+            <p className="section-kicker">{locale === "es" ? "Para vos" : "For you"}</p>
+            <h2 id="rd-system-heading">{locale === "es" ? "Dos caminos para ampliar tus posibilidades." : "Two paths to expand your possibilities."}</h2>
+            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde empezar: explorar tu manera de observar o vivir una experiencia a través del juego." : "Choose where to begin: explore how you observe or live an experience through play."}</p>
             <div className="gradient-rule" />
-            <div className="nodes-grid">
+            <div className="nodes-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
               <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
-                <p>{locale === "es" ? "Explorá la forma que llamás «yo» sin confundirla con todo lo que sos. Filosofía, experiencias de desidentificación y formación en Metalquimia." : "Explore the form you call “I” without confusing it with all that you are. Philosophy, experiences of disidentification, and Metalkimia education."}</p>
+                <p>{locale === "es" ? "Explorá la forma que llamás «yo» sin confundirla con todo lo que sos. Filosofía, experiencias de desidentificación y formación en Metalkimia." : "Explore the form you call “I” without confusing it with all that you are. Philosophy, experiences of disidentification, and Metalkimia education."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
                 <Link href="/mpa/ego-sum#intervencion-1a1" className="home-section-link">{locale === "es" ? "Redirección metacognitiva y reconfiguración sistémica 1:1" : "1:1 metacognitive redirection and systemic reconfiguration"} →</Link>
                 <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
@@ -196,17 +196,6 @@ export default function Home() {
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
                   <p>{locale === "es" ? "En Dale la espalda a tu realidad, imaginás algo que querés vivir y elegís un gesto chiquito que podés hacer hoy." : "In Turn Your Back on Your Reality, you picture something you want to experience and choose one small action you can take today."}</p>
-                </details>
-              </article>
-              <article className="node-card reveal rd-system-portal rd-portal-flow" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
-                <a className="rd-system-emblem" href="https://consulting.rociodopazo.com/" aria-label="MPA Flow · RD Consulting"><Image src="/mpa-flow-oro-suave.webp" alt="" width={90} height={90} unoptimized /></a>
-                <span>{locale === "es" ? "Organizaciones y empresas" : "Organizations and businesses"}</span>
-                <h3>MPA Flow</h3>
-                <p>{locale === "es" ? "MPA Flow es el sistema que aplico desde RD Consulting para rediseñar cómo trabajan las organizaciones. Integra MPA, la Arquitectura mínima posible, y FLOW, el método." : "MPA Flow is the system I apply through RD Consulting to redesign how organizations work. It combines MPA, the Minimum Possible Architecture, with FLOW, the method."}</p>
-                <a href="https://consulting.rociodopazo.com" className="home-section-link">RD Consulting ↗</a>
-                <details className="rd-portal-peek">
-                  <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
-                  <p>{locale === "es" ? "Si un equipo quiere automatizar un proceso, primero observamos dónde se traba el trabajo y qué decisiones quedan sin resolver. Así no automatizamos el caos." : "If a team wants to automate a process, first we look at where work gets stuck and which decisions remain unresolved. That way we don’t automate the chaos."}</p>
                 </details>
               </article>
             </div>
