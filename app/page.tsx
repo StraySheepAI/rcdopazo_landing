@@ -109,19 +109,19 @@ export default function Home() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy rd-home-welcome">
-                <p className="eyebrow">{locale === "es" ? "Autora · Arquitecta de sistemas" : "Author · Systems architect"}</p>
-                <h1>Rocío Dopazo</h1>
+                <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Autora · Arquitecta de sistemas" : "Rocío Dopazo · Author · Systems architect"}</p>
+                <h1>{locale === "es" ? "¿Y si pudieras elegir más allá de quien creés ser?" : "What if you could choose beyond who you think you are?"}</h1>
                 <div className="rd-home-thought">
-                  <p>{locale === "es" ? "No confundas lo que expresás con lo que sos." : "Don’t confuse what you express with who you are."}</p>
-                  <strong>{locale === "es" ? "No sos una forma fija." : "You are not a fixed form."}</strong>
+                  <p>{locale === "es" ? "Ampliá tu libertad de elección." : "Expand your freedom to choose."}</p>
+                  <strong>{locale === "es" ? "Observá. Decidí. Creá posibilidades." : "Observe. Decide. Create possibilities."}</strong>
                 </div>
-                <p className="hero-body rd-home-attention">{locale === "es" ? "Dónde ponés tu atención cambia lo que ves, lo que priorizás y lo que podés hacer con otros." : "Where you put your attention changes what you notice, what you prioritize, and what you can do together."}</p>
-                <p className="hero-tagline">{locale === "es" ? "Creo sistemas para ampliar posibilidades de elección." : "I create systems that expand possibilities for choice."}</p>
-                <p className="hero-body">{locale === "es" ? "Con personas, diseño experiencias de redirección y discernimiento. Con organizaciones, hago visibles sus sistemas para transformar cómo deciden y trabajan." : "For people, I design experiences of redirection and discernment. For organizations, I make systems visible to transform how they decide and work."}</p>
+                <p className="hero-body rd-home-attention">{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
+                <p className="hero-tagline">{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</p>
+                <p className="hero-body">{locale === "es" ? "Creo sistemas y experiencias para ampliar posibilidades de elección: con personas, a través de la redirección metacognitiva y el juego; con organizaciones, haciendo visible lo que condiciona sus decisiones." : "I create systems and experiences to expand choice: with people, through metacognitive redirection and play; with organizations, by making visible what shapes their decisions."}</p>
                 <div className="hero-actions rd-home-doors">
-                  <a className="button primary" href="#dimensiones">{locale === "es" ? "Explorar mis sistemas" : "Explore my systems"} <span aria-hidden="true">↓</span></a>
-                  <Link className="button secondary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Redirección metacognitiva 1:1" : "1:1 metacognitive redirection"}</Link>
-                  <a className="home-section-link" href="#libro">{locale === "es" ? "Mis libros y obras →" : "My books and works →"}</a>
+                  <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">{locale === "es" ? "Redirección metacognitiva 1:1" : "1:1 metacognitive redirection"}</Link>
+                  <a className="button secondary" href="#dimensiones">{locale === "es" ? "Explorá qué querés transformar" : "Explore what you want to transform"} <span aria-hidden="true">↓</span></a>
+                  <a className="home-section-link" href="#libro">{locale === "es" ? "Descubrí mis libros y creaciones →" : "Discover my books and creations →"}</a>
                 </div>
               </div>
               <div className="hero-portrait" aria-label="R.C. Dopazo">
@@ -155,8 +155,8 @@ export default function Home() {
         <section className="section rd-home-systems" id="dimensiones" aria-labelledby="rd-system-heading">
           <div className="container">
             <p className="section-kicker">{locale === "es" ? "Mis sistemas" : "My systems"}</p>
-            <h2 id="rd-system-heading">{locale === "es" ? "Una mirada. Tres sistemas." : "One perspective. Three systems."}</h2>
-            <p className="rd-system-guide">{locale === "es" ? "Explorá tres caminos distintos: EgoSUM, las experiencias de MPA y los sistemas para organizaciones de RD Consulting." : "Explore three distinct paths: EgoSUM, MPA experiences, and RD Consulting systems for organizations."}</p>
+            <h2 id="rd-system-heading">{locale === "es" ? "Tres caminos para ampliar posibilidades." : "One perspective. Three systems."}</h2>
+            <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde empezar: transformar tu manera de observar, vivir una experiencia o hacer visibles las posibilidades de tu organización." : "Explore three distinct paths: EgoSUM, MPA experiences, and RD Consulting systems for organizations."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid">
               <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
