@@ -109,12 +109,25 @@ export default function Home() {
           </div>
           <div className="container">
             <div className={styles.layout}>
+              <div className={styles.visual}>
+                <div className="hero-portrait" aria-label="R.C. Dopazo">
+                  <Image className="rd-hero-framed-photo" src="/rc-hero-retrato-luz.png" alt="R.C. Dopazo" fill priority sizes="(max-width: 760px) 84vw, 42vw" />
+                  <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} />
+                  <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
+                </div>
+                <div className="hero-field"><ArchitectureField /></div>
+              </div>
+
               <div className={`hero-copy rd-home-welcome ${styles.intro}`}>
                 <div className={styles.identity}>
                   <Image src="/egosum-simbolo-oro.webp" alt="EgoSUM" width={112} height={112} unoptimized className={styles.symbol} />
                   <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
                 </div>
                 <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
+                <figure className={styles.videoPlaceholder} aria-label={locale === "es" ? "Espacio reservado para el video de presentación" : "Reserved space for the introductory video"}>
+                  <Image src="/egosum-simbolo-oro.webp" alt="" width={112} height={112} unoptimized />
+                  <figcaption>{locale === "es" ? "Video de presentación · Próximamente" : "Introductory video · Coming soon"}</figcaption>
+                </figure>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
                   <strong>{locale === "es" ? "Observá. Discerní. Elegí. Reconfigurá." : "Observe. Discern. Choose. Reconfigure."}</strong>
@@ -149,14 +162,6 @@ export default function Home() {
                 </div>
               </nav>
 
-              <div className={styles.visual}>
-                <div className="hero-portrait" aria-label="R.C. Dopazo">
-                  <Image className="rd-hero-framed-photo" src="/rc-hero-retrato-luz.png" alt="R.C. Dopazo" fill priority sizes="(max-width: 760px) 84vw, 42vw" />
-                  <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} />
-                  <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
-                </div>
-                <div className="hero-field"><ArchitectureField /></div>
-              </div>
 
               <div className={styles.method}>
                 <h2>{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</h2>
