@@ -262,3 +262,7 @@
 .pickCard .secondary{margin-top:auto;align-self:flex-start}
 .pickCard>p:not(.byline){margin-bottom:1rem}
 @media(max-width:740px){.picksGrid{grid-template-columns:1fr}.pickCard{display:grid;grid-template-columns:minmax(90px,.36fr) minmax(0,1fr);column-gap:1rem;align-items:start}.pickCard .pickCover{grid-row:1/span 4;height:9rem;margin:0}.pickCard .secondary{justify-self:start}.pickCard h3{margin-top:0}}
+
+/* Keep portrait-oriented publisher covers inside their fixed-size gallery slots. */
+.pickCard .pickCover{position:relative;overflow:hidden;min-height:0}
+.pickCard .pickCover img{position:absolute;inset:.7rem;width:calc(100% - 1.4rem);height:calc(100% - 1.4rem);min-height:0;max-height:calc(100% - 1.4rem);object-fit:contain}
