@@ -83,3 +83,35 @@
   .identity .symbol { width: 48px; }
   .intro .identity :global(.eyebrow) { font-size: .62rem; }
 }
+
+/* Desktop only: recover the previously approved integrated portrait.
+   Keep the mobile composition and all of the current content untouched. */
+@media (min-width: 761px) {
+  .hero .visual :global(.hero-portrait) {
+    inset: 0 -4% 2% -6%;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    opacity: .78;
+  }
+  .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)) {
+    border: 0;
+    border-radius: 0;
+    object-position: 50% 18%;
+    filter: saturate(.84) contrast(1.05) brightness(.82);
+    -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 14%,#000 88%,transparent 100%), linear-gradient(180deg,transparent 0%,#000 8%,#000 78%,transparent 100%);
+    mask-image: linear-gradient(90deg,transparent 0%,#000 14%,#000 88%,transparent 100%), linear-gradient(180deg,transparent 0%,#000 8%,#000 78%,transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .hero .visual :global(.hero-portrait)::after {
+    background: linear-gradient(90deg,rgba(16,2,26,.78) 0%,rgba(16,2,26,.12) 46%,transparent 78%),linear-gradient(180deg,rgba(16,2,26,.06) 0%,transparent 55%,rgba(16,2,26,.72) 100%);
+    -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 14%,#000 88%,transparent 100%), linear-gradient(180deg,transparent 0%,#000 8%,#000 78%,transparent 100%);
+    mask-image: linear-gradient(90deg,transparent 0%,#000 14%,#000 88%,transparent 100%), linear-gradient(180deg,transparent 0%,#000 8%,#000 78%,transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .videoFrame { width: 100%; max-width: none; }
+}
