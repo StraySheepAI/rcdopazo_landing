@@ -365,3 +365,11 @@
 @media(prefers-reduced-motion:reduce){.questionCurrent{transition:none}}
 
 .questionClosing{display:block;margin-top:.63em;color:#dcb3cb;-webkit-text-fill-color:#dcb3cb;font-size:.76em;font-style:normal;line-height:1.2;font-weight:600}
+
+/* Desktop landing: keep logo, architecture and signature compact and the
+   video clear. The approved mobile composition is unchanged. */
+@media(min-width:761px){
+ .hero .visual :global(.hero-field){left:7%;bottom:2%;width:68%;height:42%;transform:none}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:2%;bottom:3%;width:29%}
+ .intro .identity :global(.eyebrow){letter-spacing:.105em}
+}

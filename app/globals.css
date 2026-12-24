@@ -2311,3 +2311,12 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   .rd-home-welcome .hero-body{margin-bottom:20px}
   .rd-home-welcome .rd-home-doors>.button{padding:11px 12px;font-size:.76rem;letter-spacing:.065em}
 }
+
+/* Compact the identity lockup on the personal homepage only. */
+@media(min-width:861px){
+ body:has(#universo) .nav-shell .brand{gap:8px}
+ body:has(#universo) .nav-shell .brand-mark{width:60px}
+ body:has(#universo) .nav-shell .brand-name{font-size:.93rem;letter-spacing:.085em}
+ body:has(#universo) .nav-shell .nav-links{gap:24px}
+ body:has(#universo) .nav-shell :is(.nav-links>a,.nav-text-trigger){letter-spacing:.115em}
+}
