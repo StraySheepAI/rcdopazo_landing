@@ -176,7 +176,8 @@ for (const form of document.querySelectorAll('form[data-action]')) form.addEvent
     if(!res.ok){
       if(!restore&&res.status===409&&out.error==='capacity'){seatRequest.hidden=false;alertBox.textContent=msg.full;seatRequest.scrollIntoView({block:'nearest',behavior:'instant'});return;}
       if(out.error==='drive-registration'){alertBox.textContent=lang==='en'?'Could not save the email to Drive. Try again.':'No se pudo guardar el correo en Drive. Volvé a intentar.';return;}
-      if(out.error==='google-required'||out.error==='email-registration-required'||out.error==='drive-registration'||out.error==='storage'){location.reload();return;}
+      if(out.error==='google-required'||out.error==='email-registration-required'){location.reload();return;}
+      if(out.error==='storage'){alertBox.textContent=msg.failed;return;}
       if(out.error==='email'){alertBox.textContent=lang==='en'?'Check your email and try again.':'Revisá tu mail y volvé a intentar.';form.elements.email?.focus();return;}
       if(out.error==='inactive'){alertBox.textContent=msg.inactive;return;}
       alertBox.textContent=res.status===400?msg.invalid:msg.failed;return;

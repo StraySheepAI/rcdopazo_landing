@@ -200,7 +200,7 @@ export default function PulsusFractumPage() {
     <main className="school-agora">
       <div className="school-visitor-stars" aria-hidden="true" />
       <header className="school-visitor-header">
-        <button type="button" onClick={() => setView("arrival")}>← Entrada del Campus</button>
+        <button type="button" onClick={() => setView("arrival")}>← Entrada de la Escuela</button>
         <span>Ágora Pulsus</span>
         <button className="school-desktop-map" type="button" onClick={() => { setHash("#campus"); requestCampusAccess(); }}>Abrir mapa</button>
         <button className="school-mobile-menu-button" type="button" aria-expanded={mobileMenuOpen} aria-label="Abrir menú del campus" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}><i /><i /><i /></button>
@@ -209,9 +209,9 @@ export default function PulsusFractumPage() {
 
       <section className="school-agora-place">
         <div className="school-agora-intro">
-          <p className="school-agora-kicker">Campus Pulsus Fractum · espacio común</p>
+          <p className="school-agora-kicker">Escuela de Metalkimia · espacio abierto</p>
           <h1>Ágora</h1>
-          <p className="school-agora-welcome">Acá empiezan todos. Elegí qué querés encontrar; el campus te mostrará hasta dónde podés entrar hoy.</p>
+          <p className="school-agora-welcome">Acá empiezan todos. Explorá los retos, las prácticas y los encuentros del Ágora. Si ya estás cursando, podés ingresar al campus de la Escuela.</p>
         </div>
 
         <nav className="school-agora-mobile-paths" aria-label="Accesos del Ágora">
@@ -275,10 +275,6 @@ export default function PulsusFractumPage() {
                 <p>Cartelera viva · Ágora Pulsus</p><h2>Retos, prácticas y talleres</h2>
                 <span className="school-place-lead">Elegí qué querés explorar. Cada ficha indica si podés entrar, si hace falta una clave o si el aula todavía está en preparación.</span>
                 <CampusArchitectTools where="board" />
-                <div className="school-student-entry" role="group" aria-label="Accesos rápidos" style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-start", gap: "10px", paddingBlock: "12px", borderTop: 0 }}>
-                  <button type="button" style={{ minHeight: 44, color: "var(--pulsus-gold-text)", fontSize: ".7rem" }} onClick={() => { const section = document.getElementById("pulsus-board-abierto"); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: "start" }); }}>Empezar sin clave ↓</button>
-                  <button type="button" style={{ minHeight: 44, color: "var(--pulsus-gold-text)", fontSize: ".7rem" }} onClick={requestCampusAccess}>Ya tengo clave →</button>
-                </div>
                 <section className="school-agora-challenges" aria-labelledby="school-reto-heading">
                   <p>Retos del Club MPA</p><h3 id="school-reto-heading">Desafíos atrevidos</h3>
                   <Link href={RETO_HREF} className="school-agora-reto-link">
@@ -309,6 +305,13 @@ export default function PulsusFractumPage() {
                     <button type="button" onClick={() => setPlace("fundamentos")}><Miniatura kind="libro" /><small>Grado I · Gratuito con clave</small><b>Fundamentos</b><em>Clase, práctica y material.</em><span>Ver el índice →</span></button>
                     <button type="button" onClick={() => setPlace("custos")}><Miniatura kind="custos" /><small>Pasaje · Con inscripción</small><b>Custos</b><em>Observar y delimitar.</em><span>Conocer su propósito →</span></button>
                     <button type="button" onClick={() => setPlace("reconfigura")}><Miniatura kind="reconfigura" /><small>Pasaje · Con inscripción</small><b>Reconfiguración</b><em>Intervenir y transformar.</em><span>Conocer su propósito →</span></button>
+                  </div>
+                </section>
+                <section className="pulsus-board-section" aria-labelledby="pulsus-board-campus" style={{ marginTop: "24px" }}>
+                  <h3 id="pulsus-board-campus">Campus de la Escuela</h3>
+                  <p>Si ya estás cursando en Pulsus Fractum, ingresá al recorrido de formación con tu clave de cursante. El Ágora sigue siendo el espacio abierto.</p>
+                  <div className="school-student-entry">
+                    <button type="button" className="school-place-primary" onClick={requestCampusAccess}>Ingresar al campus →</button>
                   </div>
                 </section>
               </>}
