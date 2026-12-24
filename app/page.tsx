@@ -112,6 +112,9 @@ export default function Home() {
               <div className={styles.visual}>
                 <div className="hero-portrait" aria-label="R.C. Dopazo">
                   <Image className="rd-hero-framed-photo" src="/rc-hero-retrato-luz.png" alt="R.C. Dopazo" fill priority sizes="(max-width: 760px) 84vw, 42vw" />
+                  <div className={styles.mobilePortraitCutout} aria-hidden="true">
+                    <Image src="/rc-hero-retrato-luz.png" alt="" fill sizes="(max-width:760px) 84vw, 1px" className={styles.mobilePortraitPixels} />
+                  </div>
                   <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} />
                   <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
                 </div>
