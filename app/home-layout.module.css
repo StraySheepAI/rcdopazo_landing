@@ -274,3 +274,29 @@
  .visual{height:232px}
  .hero :global(.container){width:calc(100% - 26px)}
 }
+
+/* Keep a diffuse trace of the original photographic setting behind the
+   subject's translucent silhouette, instead of a pasted-on cutout. */
+@media(min-width:761px){
+ .hero :global(.hero-photo)>img{transform:translateX(-6%) scale(1.12);transform-origin:center center}
+}
+@media(max-width:760px){
+ .visual{height:clamp(258px,73vw,370px)}
+ .mobilePortraitCutout{
+   width:min(136%,280px);left:45%;opacity:.82;
+   -webkit-mask-image:radial-gradient(ellipse 54% 68% at 50% 37%,#000 0%,#000 32%,rgba(0,0,0,.93) 48%,rgba(0,0,0,.46) 74%,transparent 100%);
+   mask-image:radial-gradient(ellipse 54% 68% at 50% 37%,#000 0%,#000 32%,rgba(0,0,0,.93) 48%,rgba(0,0,0,.46) 74%,transparent 100%);
+ }
+ .mobilePortraitCutout::before{
+   content:"";position:absolute;inset:0;z-index:0;
+   background:url('/rc-hero-retrato-luz.png') center center/100% 100% no-repeat;
+   opacity:.42;filter:saturate(.78) brightness(.84);
+   -webkit-mask-image:radial-gradient(ellipse 52% 55% at 50% 35%,#000 0%,rgba(0,0,0,.85) 36%,rgba(0,0,0,.30) 70%,transparent 100%);
+   mask-image:radial-gradient(ellipse 52% 55% at 50% 35%,#000 0%,rgba(0,0,0,.85) 36%,rgba(0,0,0,.30) 70%,transparent 100%);
+ }
+ .hero .visual :global(.hero-portrait) .mobilePortraitPixels{z-index:1;opacity:.83}
+ .hero .intro h1{position:relative;z-index:4}
+ .hero .visual :global(.hero-field){left:-40%;bottom:-1%;width:96%;height:43%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:-1%;bottom:0;width:48%;z-index:6}
+ .hero .visual :global(.hero-portrait-caption){bottom:-4%;right:0}
+}
