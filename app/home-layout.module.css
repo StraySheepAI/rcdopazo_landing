@@ -49,3 +49,37 @@
 
 /* The triad is the practice; reconfiguration is its separate next moment. */
 .hero .intro :global(.rd-home-thought) .reconfigure { display: block; margin-top: .65rem; color: #efcb83; font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: normal; }
+
+/* Mobile editorial layout: keep the face and living architecture visible,
+   without reserving a desktop-sized visual block above the introduction. */
+@media (max-width: 760px) {
+  .hero:global(.hero) { padding-block-start: 96px; padding-block-end: 46px; }
+  .hero :global(.container) { width: min(560px, calc(100% - 32px)); }
+  .layout { gap: 24px; }
+  .visual { width: min(100%, 430px); height: clamp(218px, 64vw, 300px); }
+  .hero .visual :global(.hero-portrait) { inset: 0 0 9% 22%; border-radius: 16px; }
+  .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)) { object-position: 50% 6%; }
+  .hero .visual :global(.hero-portrait) :global(.hero-signature) { right: 3%; bottom: 1%; width: 31%; }
+  .hero .visual :global(.hero-field) { left: -2%; bottom: -2%; width: min(75%, 290px); height: 75%; }
+  .identity { gap: 10px; margin-bottom: 13px; align-items: center; }
+  .identity .symbol { width: 56px; }
+  .intro .identity :global(.eyebrow) { font-size: .66rem; letter-spacing: .075em; line-height: 1.5; color: #e47db5; }
+  .hero .intro h1 { font-size: clamp(1.95rem, 7.6vw, 3rem); line-height: 1.08; text-wrap: balance; margin: 0; background-image: linear-gradient(180deg, #e9ca8e, #bc9854); }
+  .videoFrame { margin: 16px 0 0; width: 100%; }
+  .videoFrame iframe { box-sizing: border-box; border-radius: 12px; }
+  .hero .intro :global(.rd-home-thought) { margin-top: 14px; }
+  .hero .intro :global(.rd-home-thought) p { margin-bottom: 7px; }
+  .hero .intro :global(.rd-home-thought) .reconfigure { margin-top: .4rem; }
+  .access { padding-top: 20px; }
+  .accessHeading { margin-bottom: 14px; }
+  .cards { gap: 12px; }
+  .choice { padding: 13px; gap: 9px; }
+  .choice :global(.button) { min-height: 55px; padding: 12px 10px; }
+  .whatsapp { padding-block: 6px; }
+}
+@media (max-width: 360px) {
+  .hero :global(.container) { width: calc(100% - 28px); }
+  .visual { height: 210px; }
+  .identity .symbol { width: 48px; }
+  .intro .identity :global(.eyebrow) { font-size: .62rem; }
+}
