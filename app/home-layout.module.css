@@ -218,8 +218,8 @@
    display:block;position:absolute;top:0;left:50%;
    width:min(92%,calc(clamp(310px,91vw,424px) * .70));aspect-ratio:565/799;
    transform:translateX(-50%);opacity:.89;isolation:isolate;
-   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.85) 69%,transparent 100%);
-   mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.85) 69%,transparent 100%);
+   -webkit-mask-image:radial-gradient(ellipse 53% 72% at 50% 33%,#000 0%,#000 47%,rgba(0,0,0,.88) 61%,rgba(0,0,0,.24) 84%,transparent 100%);
+   mask-image:radial-gradient(ellipse 53% 72% at 50% 33%,#000 0%,#000 47%,rgba(0,0,0,.88) 61%,rgba(0,0,0,.24) 84%,transparent 100%);
  }
  .hero .visual :global(.hero-portrait) .mobilePortraitPixels{
    object-fit:fill;object-position:center;filter:saturate(.94) contrast(1.02) brightness(.98);
