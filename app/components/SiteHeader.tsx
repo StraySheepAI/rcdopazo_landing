@@ -98,12 +98,12 @@ export function SiteHeader() {
         </Link>
 
         <nav className="nav-links">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.filter((link) => link.href !== "/").map((link) => (
             <Fragment key={link.href}>
             {link.children ? (
               <div className="nav-item">
                 {link.kind === "text" ? (
-                  <button className="nav-text-trigger" type="button">{link.label}</button>
+                  <button className="nav-text-trigger" type="button">{link.href === "/obras" ? (locale === "es" ? "Obras" : "Works") : link.label}</button>
                 ) : (
                   <button className="nav-mpa-trigger" type="button" aria-label={link.label} title={link.label}>
                     <Image src={link.logo || "/mpa-simbolo-dorado.webp"} alt="" width={64} height={64} />
@@ -124,7 +124,9 @@ export function SiteHeader() {
               </div>
             ) : (
               <Link className={link.logo ? "nav-direct-branded" : undefined} href={link.href}>
-                {link.logo && <span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized /></span>}{link.label}
+                {link.href === "https://consulting.rociodopazo.com/" ? (
+                  <><Image src="/RD_Brillante_Web.webp" alt="" width={52} height={46} unoptimized style={{ objectFit: "contain", flexShrink: 0 }} /><span>Consulting</span></>
+                ) : <>{link.logo && <span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized /></span>}{link.label}</>}
               </Link>
             )}
             </Fragment>
