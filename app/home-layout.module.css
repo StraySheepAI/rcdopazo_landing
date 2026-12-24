@@ -386,3 +386,5 @@
 }
 @media(max-width:360px){.questionBubble{padding:9px 8px 6px}.hero .intro .questionBubble h1{font-size:1.08rem}}
 @media(prefers-reduced-motion:reduce){.questionCurrent{transition:none}}
+
+.questionClosing{display:block;margin-top:.63em;color:#63334c;-webkit-text-fill-color:#63334c;font-size:.76em;font-style:normal;line-height:1.2;font-weight:600}

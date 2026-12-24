@@ -140,7 +140,7 @@ export default function Home() {
                 <div className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
                   onTouchStart={(e)=>{questionTouch.current=e.changedTouches[0].clientX;}}
                   onTouchEnd={(e)=>{const start=questionTouch.current;questionTouch.current=null;if(start===null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>42)setQuestionIndex(i=>Math.max(0,Math.min(2,i+(dx<0?1:-1))));}}>
-                  <h1 aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}</span>)}</h1>
+                  <h1 aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}{i===2&&<small className={styles.questionClosing}>{locale==="es"?"Porque una vez que ves, ya no podés desver.":"Because once you see, you can't unsee."}</small>}</span>)}</h1>
                   <div className={styles.questionNav}>
                     <button type="button" aria-label={locale==="es"?"Pregunta anterior":"Previous question"} disabled={questionIndex===0} onClick={()=>setQuestionIndex(i=>Math.max(0,i-1))}>‹</button>
                     <span aria-label={locale==="es"?`Pregunta ${questionIndex+1} de 3`:`Question ${questionIndex+1} of 3`}>{questionIndex+1} / 3</span>
