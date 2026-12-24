@@ -300,3 +300,6 @@
  .hero .visual :global(.hero-portrait) :global(.hero-signature){right:-1%;bottom:0;width:48%;z-index:6}
  .hero .visual :global(.hero-portrait-caption){bottom:-4%;right:0}
 }
+
+/* A personal question spoken by Rocío rather than an advertising headline. */
+.hero .intro h1{font-style:italic;font-weight:500}
