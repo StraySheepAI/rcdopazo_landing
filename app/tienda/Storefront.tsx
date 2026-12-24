@@ -24,6 +24,10 @@ const copy = {
     viewDetails: "Ver detalles",
     rotateBook: "Girar el libro",
     bookFormat: "Ebook",
+    bookWorkFormat: "Libro",
+    editionsLabel: "Elegí tu edición",
+    editionsList: "Ebook · Libro impreso",
+    viewEditions: "Ver ediciones",
     printedFormat: "Libro impreso",
     tarotFormat: "Mazo físico",
     ebookBadge: "Compra aún no habilitada",
@@ -71,6 +75,10 @@ const copy = {
     viewDetails: "View details",
     rotateBook: "Rotate the book",
     bookFormat: "Ebook",
+    bookWorkFormat: "Book",
+    editionsLabel: "Choose your edition",
+    editionsList: "Ebook · Print book",
+    viewEditions: "View editions",
     printedFormat: "Print book",
     tarotFormat: "Physical deck",
     ebookBadge: "Checkout not open yet",
@@ -141,6 +149,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
   const { locale } = useLanguage();
   const t = copy[locale];
   const [rotated, setRotated] = useState(false);
+  const [bookEdition, setBookEdition] = useState<"ebook" | "print">("ebook");
 
   return (
     <>
@@ -158,7 +167,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                 <p className={styles.intro}>{t.intro}</p>
                 <div className={styles.heroActions}>
                   <a className={styles.primary} href="#catalogo">{t.explore}<span aria-hidden="true">↓</span></a>
-                  <a className={styles.textLink} href="#digitales">{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
+                  <a className={styles.textLink} href="#digitales" onClick={() => setBookEdition("ebook")}>{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
                 </div>
               </div>
               <div className={styles.art}>
@@ -187,7 +196,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               </div>
             </div>
             <nav className={styles.index} aria-label={t.nav}>
-              <a href="#digitales"><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
+              <a href="#digitales" onClick={() => setBookEdition("ebook")}><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
               <a href="#fisicos"><span aria-hidden="true">02</span><strong>{t.physical}</strong><span aria-hidden="true">↘</span></a>
               <a href="#recomendados"><span aria-hidden="true">03</span><strong>{t.curated}</strong><span aria-hidden="true">↘</span></a>
             </nav>
@@ -200,8 +209,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               <div><p className={styles.eyebrow}><span aria-hidden="true"/>{t.catalog}</p><h2 id="catalog-title">{t.featured}</h2></div>
             </div>
             <div className={styles.catalogGrid}>
-              <CatalogCard title="¡Qué Embole!" format={t.bookFormat} image="/book-cover.jpg" href="#digitales" view={t.viewDetails} status={links.ebook ? undefined : t.ebookBadge} />
-              <CatalogCard title="¡Qué Embole!" format={t.printedFormat} image="/book-cover.jpg" href="#edicion-impresa" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
+              <CatalogCard title="¡Qué Embole!" format={t.bookWorkFormat} image="/book-cover.jpg" href="#digitales" view={t.viewEditions} status={t.editionsList} />
               <CatalogCard title={t.tarot} format={t.tarotFormat} image="/portfolio-creativo/tarot-product-deck.png" href="#tarot-evigila" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
             </div>
           </section>
@@ -211,14 +219,29 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 54vw, 235px" alt={t.bookLabel} />
             </div>
             <div className={styles.featureContent}>
-              <p className={styles.eyebrow}><span aria-hidden="true"/>{t.featureLabel}</p>
+              <p className={styles.eyebrow}><span aria-hidden="true"/>{locale === "es" ? "01 / Obra propia" : "01 / Original work"}</p>
               <h2 id="feature-title" lang="es">¡Qué Embole!</h2>
               <p className={styles.byline}>Vol. I · Magia para Atrevidos</p>
               <p className={styles.bodyCopy}>{t.featureDesc}</p>
-              <div className={styles.featureActions}>
-              {links.ebook
-                ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
-                : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
+              <div className={styles.editionPicker} role="group" aria-label={t.editionsLabel}>
+                <p className={styles.byline}>{t.editionsLabel}</p>
+                <div>
+                  <button type="button" aria-pressed={bookEdition === "ebook"} onClick={() => setBookEdition("ebook")}>{t.bookFormat}</button>
+                  <button type="button" aria-pressed={bookEdition === "print"} onClick={() => setBookEdition("print")}>{t.printedFormat}</button>
+                </div>
+              </div>
+              <div className={styles.featureActions} aria-live="polite">
+                {bookEdition === "ebook" ? <>
+                  <p className={styles.editionPrice}>ARS $33.000</p>
+                  {links.ebook
+                    ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
+                    : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
+                </> : <>
+                  <p className={styles.bodyCopy}>{t.paperbackDetail}</p>
+                  {links.physicalStore
+                    ? <a href={links.physicalStore} className={styles.primary}>{t.physicalLink}<span aria-hidden="true">↗</span></a>
+                    : <p className={styles.status}><span aria-hidden="true" />{t.physicalStatus}</p>}
+                </>}
                 <a className={styles.secondary} href={bookPage}>{t.bookPageLabel}<span aria-hidden="true">↗</span></a>
               </div>
             </div>

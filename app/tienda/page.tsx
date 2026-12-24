@@ -3,7 +3,7 @@ import Storefront from "./Storefront";
 import { readStorefrontCatalog, readStorefrontLinks } from "./storefront-data";
 
 export const metadata: Metadata = {
-  title: "Tienda · Rocío Dopazo",
+  title: "Rocío Dopazo Store",
   description: "Obras propias y recomendaciones elegidas por Rocío Dopazo.",
   robots: { index: false, follow: false },
 };

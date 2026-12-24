@@ -215,11 +215,23 @@
 .store .primary,.store .catalogInfo .secondary{background:linear-gradient(135deg,#bc9854 0%,#e9ca8e 48%,#bc9854 76%,#967B45 100%);border-color:#e9ca8e;color:#160d06;box-shadow:inset 0 1px 0 #ffffff48,0 5px 18px #0005}
 .store .primary:hover,.store .catalogInfo .secondary:hover{background:linear-gradient(135deg,#bc9854,#efcb83 48%,#bc9854);box-shadow:0 0 0 2px rgba(188,152,84,.28)}
 
-.store{--shop-accent:#e9ca8e;--shop-metal-ink:#e9ca8e;--shop-line:rgba(188,152,84,.36);background:radial-gradient(ellipse at 65% 0%,rgba(72,34,100,.22),transparent 42%),#100716}
-.hero{background:radial-gradient(ellipse at 78% 42%,rgba(79,38,102,.40),transparent 55%),radial-gradient(ellipse at 15% 95%,rgba(214,90,159,.06),transparent 44%),#100716}
+.store{--shop-accent:#e9ca8e;--shop-metal-ink:#e9ca8e;--shop-line:rgba(188,152,84,.36);background:radial-gradient(ellipse at 65% 0%,rgba(72,34,100,.22),transparent 42%),radial-gradient(ellipse at 20% 22%,rgba(214,90,159,.12),transparent 42%),#100716}
+.hero{background:radial-gradient(ellipse at 78% 42%,rgba(102,44,100,.46),transparent 55%),radial-gradient(ellipse at 15% 95%,rgba(214,90,159,.16),transparent 44%),#100716}
 .store :is(.eyebrow,.byline,.index a span),.store .textLink,.rotateHint>span,.course span{color:#e9ca8e}
 .index a:hover,.index a:focus-visible{background:rgba(188,152,84,.10)}
-.catalogArt,.feature{background:radial-gradient(ellipse at 47% 25%,rgba(79,38,102,.36),#1b1024 81%)}
+.catalogArt,.feature{background:radial-gradient(ellipse at 47% 25%,rgba(103,45,98,.40),#1b1024 81%)}
 .feature{border:1px solid var(--shop-line);border-top:2px solid #bc9854}
 .format{color:#e9ca8e;background:#1b1024;border-color:#bc9854}
 .curated{background:radial-gradient(ellipse at 81% 48%,rgba(79,38,102,.23),transparent 70%)}
+
+/* The site header is fixed at 82px. Leave actual space for it on all widths. */
+.store{padding-top:82px}
+.catalogGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editionPicker{display:grid;gap:.55rem;margin:1rem 0 1.1rem}
+.editionPicker>div{display:flex;gap:.65rem;flex-wrap:wrap}
+.editionPicker button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;border-radius:4px;border:1px solid rgba(188,152,84,.7);background:#211326;color:#e9ca8e;padding:.65rem 1.15rem;cursor:pointer}
+.editionPicker button[aria-pressed=true]{background:linear-gradient(135deg,#bc9854,#e9ca8e 48%,#bc9854);color:#160d06;border-color:#e9ca8e}
+.editionPicker button:focus-visible{outline:2px solid #e9ca8e;outline-offset:3px}
+.featureActions .editionPrice{width:100%;font-size:1.5rem;color:#e9ca8e;font-weight:700}
+.featureActions .bodyCopy{margin:0;width:100%}
+@media(max-width:540px){.catalogGrid{grid-template-columns:1fr}}
