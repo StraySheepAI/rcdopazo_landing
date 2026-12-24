@@ -373,3 +373,19 @@
  .hero .visual :global(.hero-portrait) :global(.hero-signature){right:2%;bottom:3%;width:29%}
  .intro .identity :global(.eyebrow){letter-spacing:.105em}
 }
+
+/* The triad occupies the open cosmic space, independently of the portrait. */
+.hero .layout > :global(.hero-field){position:relative;grid-area:visual;align-self:end;justify-self:center;z-index:2;width:min(99%,520px);height:clamp(265px,31vw,420px);margin:0 0 -38px;transform:none;min-width:0}
+@media(max-width:760px){
+ .layout{grid-template-areas:"question visual" "identity identity" "triad triad" "video video" "thought thought" "access access" "method method";row-gap:12px}
+ .hero .layout > :global(.hero-field){grid-area:triad;width:min(100%,390px);height:clamp(210px,66vw,295px);margin:-16px 0 -24px;align-self:center}
+}
+
+@media(max-width:760px){
+ .hero .intro .identity{padding:0 4px;margin:0}
+ .hero .intro .identity :global(.eyebrow){max-width:none;text-wrap:balance;line-height:1.37;letter-spacing:.065em}
+ .videoFrame{margin:0}
+ .hero .intro :global(.rd-home-thought){margin:0 0 3px}
+}
+
+@media(max-width:760px){.credentialSeparator{display:none}.credentialRole{display:block}}

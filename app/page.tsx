@@ -129,13 +129,13 @@ export default function Home() {
                   <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} loading="eager" />
                   <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
                 </div>
-                <div className="hero-field"><ArchitectureField /></div>
               </div>
+              <div className="hero-field"><ArchitectureField /></div>
 
               <div className={`hero-copy rd-home-welcome ${styles.intro}`}>
                 <div className={styles.identity}>
                   
-                  <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
+                  <p className="eyebrow"><span>{locale === "es" ? "Speaker · Mentora en Metalkimia" : "Speaker · Metalkimia mentor"}</span><span className={styles.credentialSeparator}> · </span><span className={styles.credentialRole}>{locale === "es" ? "Arquitecta de sistemas" : "Systems architect"}</span></p>
                 </div>
                 <div className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
                   onTouchStart={(e)=>{questionTouch.current=e.changedTouches[0].clientX;}}
