@@ -54,6 +54,7 @@ export function ArchitectureField() {
     let w = 0;
     let h = 0;
     let dpr = 1;
+    let renderScale = 1;
     let t = 0;
     let last = performance.now();
     let raf = 0;
@@ -61,12 +62,16 @@ export function ArchitectureField() {
 
     function size() {
       const r = wrap!.getBoundingClientRect();
-      w = r.width;
-      h = r.height;
+      // Keep the whole architecture readable when the mobile home scales it down.
+      // Draw on a minimum virtual canvas, then fit it to the actual small box.
+      const compact = Boolean(wrap!.closest("#universo"));
+      renderScale = compact && r.width > 0 && r.height > 0 ? Math.min(1, r.width / 280, r.height / 245) : 1;
+      w = r.width / renderScale;
+      h = r.height / renderScale;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas!.width = w * dpr;
-      canvas!.height = h * dpr;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas!.width = r.width * dpr;
+      canvas!.height = r.height * dpr;
+      ctx!.setTransform(dpr * renderScale, 0, 0, dpr * renderScale, 0, 0);
     }
 
     function tri(cx: number, cy: number, r: number, rot: number, stroke: RGB, alpha: number, width = 1, fill = 0) {
@@ -197,7 +202,7 @@ export function ArchitectureField() {
         // Mostrar solo el símbolo: la franja inferior contiene el nombre.
         // El archivo original completo se conserva para el encabezado.
         const symbolHeight = logo!.naturalHeight * 0.84;
-        const logoWidth = R * 2 * pulse;
+        const logoWidth = R * (wrap!.closest('#universo') && window.matchMedia('(min-width: 761px)').matches ? 1.66 : 2) * pulse;
         const logoHeight = logoWidth * (symbolHeight / logo!.naturalWidth);
         ctx!.drawImage(logo!, 0, 0, logo!.naturalWidth, symbolHeight, -logoWidth / 2, -logoHeight / 2, logoWidth, logoHeight);
         ctx!.restore();
@@ -265,8 +270,8 @@ export function ArchitectureField() {
 
     function onMove(e: PointerEvent) {
       const r = wrap!.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
+      pointer.x = (e.clientX - r.left) / renderScale;
+      pointer.y = (e.clientY - r.top) / renderScale;
       pointer.on = true;
     }
     function onLeave() {

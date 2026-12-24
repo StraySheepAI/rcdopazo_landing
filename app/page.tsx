@@ -36,6 +36,17 @@ export default function Home() {
   const mainRef = useRef<HTMLElement>(null);
   const { t, locale } = useLanguage();
   const contactChannels = getVisibleContactChannels();
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const questionTouch = useRef<number | null>(null);
+  const questions = locale === "es" ? [
+    "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?",
+    "¿Qué posibilidades no estás viendo desde el lugar en el que estás mirando?",
+    "¿Qué elegirías hoy si pudieras mirar desde otro lugar?",
+  ] : [
+    "What if the one deciding your future is the very version of yourself you no longer want to sustain?",
+    "What possibilities can't you see from where you are looking?",
+    "What would you choose today if you could look from another place?",
+  ];
   const [openPanel, setOpenPanel] = useState<"revelation" | "polaris" | "about" | null>(null);
   const [obraFilter, setObraFilter] = useState<"destacadas" | "todas" | string>("destacadas");
 
@@ -112,7 +123,10 @@ export default function Home() {
               <div className={styles.visual}>
                 <div className="hero-portrait" aria-label="R.C. Dopazo">
                   <Image className="rd-hero-framed-photo" src="/rc-hero-retrato-luz.png" alt="R.C. Dopazo" fill priority sizes="(max-width: 760px) 84vw, 42vw" />
-                  <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} />
+                  <div className={styles.mobilePortraitCutout} aria-hidden="true">
+                    <Image src="/rc-hero-retrato-luz.png" alt="" fill loading="eager" sizes="(max-width:760px) 84vw, 1px" className={styles.mobilePortraitPixels} />
+                  </div>
+                  <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} loading="eager" />
                   <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
                 </div>
                 <div className="hero-field"><ArchitectureField /></div>
@@ -120,11 +134,20 @@ export default function Home() {
 
               <div className={`hero-copy rd-home-welcome ${styles.intro}`}>
                 <div className={styles.identity}>
-                  <Image src="/egosum-simbolo-oro.webp" alt="EgoSUM" width={112} height={112} unoptimized className={styles.symbol} />
+                  
                   <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
                 </div>
-                <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
-                <figure className={styles.videoFrame} aria-label={locale === "es" ? "Video de presentación de Metalkimia" : "Metalkimia introductory video"}>
+                <div className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
+                  onTouchStart={(e)=>{questionTouch.current=e.changedTouches[0].clientX;}}
+                  onTouchEnd={(e)=>{const start=questionTouch.current;questionTouch.current=null;if(start===null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>42)setQuestionIndex(i=>Math.max(0,Math.min(2,i+(dx<0?1:-1))));}}>
+                  <h1 aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}{i===2&&<small className={styles.questionClosing}>{locale==="es"?"Porque una vez que ves, ya no podés desver.":"Because once you see, you can't unsee."}</small>}</span>)}</h1>
+                  <div className={styles.questionNav}>
+                    <button type="button" aria-label={locale==="es"?"Pregunta anterior":"Previous question"} disabled={questionIndex===0} onClick={()=>setQuestionIndex(i=>Math.max(0,i-1))}>‹</button>
+                    <span aria-label={locale==="es"?`Pregunta ${questionIndex+1} de 3`:`Question ${questionIndex+1} of 3`}>{questionIndex+1} / 3</span>
+                    {questionIndex<2?<button type="button" aria-label={locale==="es"?"Siguiente pregunta":"Next question"} onClick={()=>setQuestionIndex(i=>Math.min(2,i+1))}>›</button>:<a className={styles.questionVideo} href="#video-metalkimia" aria-label={locale==="es"?"Mirar el video":"Watch the video"}>{locale==="es"?"Ver video":"Watch"} ↓</a>}
+                  </div>
+                </div>
+                <figure id="video-metalkimia" className={styles.videoFrame} aria-label={locale === "es" ? "Video de presentación de Metalkimia" : "Metalkimia introductory video"}>
                   <iframe
                     src="https://www.youtube-nocookie.com/embed/UPH-fCarrPE?rel=0&playsinline=1"
                     title={locale === "es" ? "EgoSUM · Metalkimia" : "EgoSUM · Metalkimia introductory video"}

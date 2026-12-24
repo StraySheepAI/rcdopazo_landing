@@ -793,9 +793,9 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
    propia (glifo + label + microdescripción), no controles administrativos
    genéricos. */
 .obras-filters{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
-.filter-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border-bright);border-radius:999px;padding:11px 20px 11px 16px;background:linear-gradient(135deg,rgba(28,19,48,.86),rgba(10,7,18,.95));backdrop-filter:blur(10px) saturate(1.08);color:var(--text-dim);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;cursor:pointer;transition:border-color .25s,color .25s,box-shadow .25s,transform .25s}
-.filter-chip:hover{border-color:var(--gold);color:var(--gold-bright);transform:translateY(-1px)}
-.filter-chip.active{border-color:var(--gold);color:#160d06;background:linear-gradient(135deg,var(--gold-dim),var(--gold-bright));box-shadow:var(--shadow-glow-gold)}
+.filter-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(188,152,84,.72);border-radius:999px;padding:11px 20px 11px 16px;background:linear-gradient(135deg,rgba(28,19,48,.86),rgba(10,7,18,.95));backdrop-filter:blur(10px) saturate(1.08);color:#e9ca8e;text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;cursor:pointer;transition:border-color .25s,color .25s,box-shadow .25s,transform .25s}
+.filter-chip:hover,.filter-chip:focus-visible{border-color:#efcb83;color:#efcb83;transform:translateY(-1px)}
+.filter-chip.active{border-color:#e9ca8e;color:#160d06;background:linear-gradient(135deg,#bc9854 0%,#e9ca8e 48%,#bc9854 76%,#967B45 100%);box-shadow:var(--shadow-glow-gold);font-weight:600}
 .filter-glyph{font:italic 500 .8rem 'Cormorant Garamond',serif;opacity:.85}
 .filter-description{margin:0 0 8px;font-size:.82rem;color:var(--text-dim);font-style:italic}
 .obras-empty{border:1px dashed var(--border-bright);border-radius:20px;padding:40px 32px;text-align:center;color:var(--text-dim);font-size:.98rem;font-style:italic}
@@ -2310,4 +2310,13 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
   .rd-home-welcome .eyebrow{font-size:.67rem;line-height:1.55;letter-spacing:.13em;overflow-wrap:anywhere}
   .rd-home-welcome .hero-body{margin-bottom:20px}
   .rd-home-welcome .rd-home-doors>.button{padding:11px 12px;font-size:.76rem;letter-spacing:.065em}
+}
+
+/* Compact the identity lockup on the personal homepage only. */
+@media(min-width:861px){
+ body:has(#universo) .nav-shell .brand{gap:8px}
+ body:has(#universo) .nav-shell .brand-mark{width:60px}
+ body:has(#universo) .nav-shell .brand-name{font-size:.93rem;letter-spacing:.085em}
+ body:has(#universo) .nav-shell .nav-links{gap:24px}
+ body:has(#universo) .nav-shell :is(.nav-links>a,.nav-text-trigger){letter-spacing:.115em}
 }

@@ -83,3 +83,293 @@
   .identity .symbol { width: 48px; }
   .intro .identity :global(.eyebrow) { font-size: .62rem; }
 }
+
+/* Desktop only: recover the previously approved integrated portrait.
+   Keep the mobile composition and all of the current content untouched. */
+@media (min-width: 761px) {
+  .hero .visual :global(.hero-portrait) {
+    inset: 0 -4% 2% -14%;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    opacity: .98;
+  }
+  .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)) {
+    border: 0;
+    border-radius: 0;
+    object-position: 50% 18%;
+    filter: saturate(.9) contrast(1.02) brightness(.97);
+    -webkit-mask-image: radial-gradient(ellipse 63% 70% at 59% 40%,#000 0%,#000 36%,rgba(0,0,0,.93) 51%,rgba(0,0,0,.53) 72%,transparent 100%), linear-gradient(90deg,transparent 0%,#000 18%,#000 86%,transparent 100%);
+    mask-image: radial-gradient(ellipse 63% 70% at 59% 40%,#000 0%,#000 36%,rgba(0,0,0,.93) 51%,rgba(0,0,0,.53) 72%,transparent 100%), linear-gradient(90deg,transparent 0%,#000 18%,#000 86%,transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .hero .visual :global(.hero-portrait)::after {
+    background: radial-gradient(ellipse 48% 55% at 59% 38%,transparent 0%,transparent 46%,rgba(16,2,26,.25) 71%,rgba(16,2,26,.65) 100%),linear-gradient(180deg,transparent 54%,rgba(16,2,26,.62) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 63% 70% at 59% 40%,#000 0%,#000 36%,rgba(0,0,0,.93) 51%,rgba(0,0,0,.53) 72%,transparent 100%), linear-gradient(90deg,transparent 0%,#000 18%,#000 86%,transparent 100%);
+    mask-image: radial-gradient(ellipse 63% 70% at 59% 40%,#000 0%,#000 36%,rgba(0,0,0,.93) 51%,rgba(0,0,0,.53) 72%,transparent 100%), linear-gradient(90deg,transparent 0%,#000 18%,#000 86%,transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .hero .visual :global(.hero-field) { left: -2%; bottom: -4%; width: 99%; height: 58%; }
+  .intro { position: relative; z-index: 3; }
+  .hero .intro h1 { font-size: clamp(2.35rem, 3.92vw, 4.15rem); line-height: 1.07; }
+  .videoFrame { width: 100%; max-width: none; position: relative; margin-top: 34px; }
+}
+@media (min-width: 1001px) {
+  /* The video leads; the portrait remains a soft, continuous background. */
+  .videoFrame { width: 116%; }
+}
+
+
+/* Correspondence on mobile: preserve the existing one-column flow. */
+@media (max-width:760px){
+  .hero .visual :global(.hero-portrait){inset:0 0 5% 18%;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none;opacity:1}
+  .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+    border:0;border-radius:0;object-position:50% 6%;filter:saturate(.94) contrast(1.02) brightness(.98);
+    -webkit-mask-image:radial-gradient(ellipse 69% 75% at 54% 39%,#000 0%,#000 39%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.43) 80%,transparent 100%),linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent);
+    mask-image:radial-gradient(ellipse 69% 75% at 54% 39%,#000 0%,#000 39%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.43) 80%,transparent 100%),linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
+  }
+  .hero .visual :global(.hero-portrait)::after{background:radial-gradient(ellipse 48% 54% at 54% 35%,transparent 0%,transparent 48%,rgba(16,2,26,.18) 76%,rgba(16,2,26,.55) 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+  .hero .visual :global(.hero-field){bottom:-4%;height:66%;width:min(75%,290px)}
+  .hero .intro h1{font-size:clamp(1.85rem,7.15vw,2.8rem);line-height:1.12}
+  .videoFrame{margin-top:24px;width:100%}
+}
+@media(max-width:360px){.hero .intro h1{font-size:1.8rem}}
+
+/* Final portrait refinement: a gradual blend into the page on both sizes. */
+@media(min-width:761px){
+ .hero .visual :global(.hero-portrait){opacity:.87}
+ .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+  -webkit-mask-image:radial-gradient(ellipse 55% 64% at 57% 38%,#000 0%,#000 30%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.38) 75%,transparent 100%),linear-gradient(90deg,transparent,#000 17%,#000 73%,transparent);
+  mask-image:radial-gradient(ellipse 55% 64% at 57% 38%,#000 0%,#000 30%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.38) 75%,transparent 100%),linear-gradient(90deg,transparent,#000 17%,#000 73%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+ }
+ .hero .visual :global(.hero-portrait)::after{background:linear-gradient(0deg,rgba(16,2,26,.55),transparent 70%);opacity:.65}
+ .hero .visual :global(.hero-field){left:-19%;bottom:-5%;width:99%;height:56%}
+}
+@media(max-width:760px){
+ .visual{height:clamp(310px,91vw,424px)}
+ .hero .visual :global(.hero-portrait){inset:0 -2% 5% 1%;opacity:.88}
+ .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+  object-fit:contain;object-position:50% 0%;
+  -webkit-mask-image:radial-gradient(ellipse 56% 68% at 50% 40%,#000 0%,#000 35%,rgba(0,0,0,.9) 53%,rgba(0,0,0,.4) 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 56% 68% at 50% 40%,#000 0%,#000 35%,rgba(0,0,0,.9) 53%,rgba(0,0,0,.4) 78%,transparent 100%);
+ }
+ .hero .visual :global(.hero-portrait)::after{background:none}
+ .hero .visual :global(.hero-field){left:0;bottom:-3%;height:49%;width:min(80%,290px)}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:3%;bottom:2%;width:27%}
+}
+
+/* Let the portrait dissolve before the visible bottom edge, without fading the face. */
+@media(min-width:761px){
+ .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+  -webkit-mask-image:radial-gradient(ellipse 55% 64% at 57% 38%,#000 0%,#000 30%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.38) 75%,transparent 100%),linear-gradient(90deg,transparent,#000 17%,#000 73%,transparent),linear-gradient(180deg,transparent 0%,#000 12%,#000 57%,rgba(0,0,0,.68) 68%,transparent 83%);
+  mask-image:radial-gradient(ellipse 55% 64% at 57% 38%,#000 0%,#000 30%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.38) 75%,transparent 100%),linear-gradient(90deg,transparent,#000 17%,#000 73%,transparent),linear-gradient(180deg,transparent 0%,#000 12%,#000 57%,rgba(0,0,0,.68) 68%,transparent 83%);
+  -webkit-mask-composite:source-in,source-in;mask-composite:intersect,intersect;
+ }
+ .hero .visual :global(.hero-portrait)::after{background:none}
+}
+@media(max-width:760px){
+ .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+  -webkit-mask-image:radial-gradient(ellipse 56% 68% at 50% 40%,#000 0%,#000 35%,rgba(0,0,0,.9) 53%,rgba(0,0,0,.4) 78%,transparent 100%),linear-gradient(180deg,transparent,#000 8%,#000 57%,transparent 90%);
+  mask-image:radial-gradient(ellipse 56% 68% at 50% 40%,#000 0%,#000 35%,rgba(0,0,0,.9) 53%,rgba(0,0,0,.4) 78%,transparent 100%),linear-gradient(180deg,transparent,#000 8%,#000 57%,transparent 90%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+ }
+}
+
+/* Mobile only: the mask must coincide with the actual portrait pixels.
+   The original is 565 x 799. Avoid letterboxed object-fit inside a larger
+   masked element, which left visible vertical image edges on the phone. */
+@media(max-width:760px){
+ .hero .visual :global(.hero-portrait)>img:global(.rd-hero-framed-photo){
+   left:50%!important;right:auto!important;top:0!important;bottom:auto!important;
+   width:min(92%,calc(clamp(310px,91vw,424px) * .70))!important;
+   height:auto!important;aspect-ratio:565/799;
+   object-fit:initial;object-position:center;transform:translateX(-50%);
+   border:0;border-radius:0;
+   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 6%,#000 23%,#000 77%,rgba(0,0,0,.18) 94%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 10%,#000 55%,rgba(0,0,0,.75) 69%,transparent 100%);
+   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 6%,#000 23%,#000 77%,rgba(0,0,0,.18) 94%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 10%,#000 55%,rgba(0,0,0,.75) 69%,transparent 100%);
+   -webkit-mask-composite:source-in;mask-composite:intersect;
+   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ }
+}
+
+/* Slight desktop-only shift of the cosmic artwork; keep the portrait and player fixed. */
+@media(min-width:761px){
+ .hero :global(.hero-photo)>img{transform:translateX(-4%) scale(1.08);transform-origin:center center}
+}
+
+/* Use the actual subject silhouette as an alpha matte over the original
+   photo, not the regenerated face. On desktop keep the original composition. */
+.mobilePortraitCutout{display:none}
+@media(min-width:761px){
+ .hero :global(.hero-photo)>img{transform:translateX(4%) scale(1.08);transform-origin:center center}
+ .hero .intro h1{font-size:clamp(2.2rem,3.6vw,3.9rem);line-height:1.1}
+ .videoFrame{margin-top:44px}
+}
+@media(max-width:760px){
+ .hero .visual :global(.hero-portrait){opacity:1}
+ .hero .visual :global(.hero-portrait)>img:global(.rd-hero-framed-photo){display:none!important}
+ .mobilePortraitCutout{
+   display:block;position:absolute;top:0;left:50%;
+   width:min(92%,calc(clamp(310px,91vw,424px) * .70));aspect-ratio:565/799;
+   transform:translateX(-50%);opacity:.89;isolation:isolate;
+   -webkit-mask-image:radial-gradient(ellipse 53% 72% at 50% 33%,#000 0%,#000 47%,rgba(0,0,0,.88) 61%,rgba(0,0,0,.24) 84%,transparent 100%);
+   mask-image:radial-gradient(ellipse 53% 72% at 50% 33%,#000 0%,#000 47%,rgba(0,0,0,.88) 61%,rgba(0,0,0,.24) 84%,transparent 100%);
+ }
+ .hero .visual :global(.hero-portrait) .mobilePortraitPixels{
+   object-fit:fill;object-position:center;filter:saturate(.94) contrast(1.02) brightness(.98);
+   border:0;border-radius:0;
+   -webkit-mask-image:url('/rc-hero-mobile-cutout.webp');mask-image:url('/rc-hero-mobile-cutout.webp');
+   -webkit-mask-size:100% 100%;mask-size:100% 100%;mask-mode:alpha;
+   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ }
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){
+   display:block!important;position:absolute;z-index:5;right:1%;bottom:3%;width:34%;height:auto;object-fit:contain;
+   opacity:1;filter:drop-shadow(0 4px 12px #10021A);-webkit-mask-image:none;mask-image:none;
+ }
+ .hero .visual :global(.hero-portrait)::after{content:none}
+}
+
+/* Mobile composition mirrors the desktop hierarchy: title alongside face;
+   video remains independent and full-width below both. */
+@media(max-width:760px){
+ .hero :global(.container){width:min(560px,calc(100% - 32px))}
+ .layout{
+   grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+   grid-template-areas:"identity identity" "question visual" "video video" "thought thought" "access access" "method method";
+   column-gap:6px;row-gap:17px;align-items:center;
+ }
+ .intro{display:contents}
+ .intro .identity{grid-area:identity;margin:0;align-self:start}
+ .intro .identity :global(.eyebrow){line-height:1.45;font-size:.64rem;letter-spacing:.07em}
+ .hero .intro h1{
+   grid-area:question;align-self:center;position:relative;z-index:3;
+   font-size:clamp(1.34rem,5.55vw,2.25rem);line-height:1.12;
+   text-wrap:balance;overflow-wrap:normal;margin:0;
+ }
+ .visual{
+   grid-area:visual;width:100%;height:clamp(238px,68vw,346px);justify-self:stretch;align-self:center;
+ }
+ .hero .visual :global(.hero-portrait){inset:0 -4% 0 -4%;opacity:1}
+ .mobilePortraitCutout{
+   left:53%;width:min(112%,236px);top:0;opacity:.79;
+   -webkit-mask-image:radial-gradient(ellipse 51% 66% at 50% 36%,#000 0%,#000 31%,rgba(0,0,0,.96) 48%,rgba(0,0,0,.53) 70%,transparent 100%);
+   mask-image:radial-gradient(ellipse 51% 66% at 50% 36%,#000 0%,#000 31%,rgba(0,0,0,.96) 48%,rgba(0,0,0,.53) 70%,transparent 100%);
+ }
+ .hero .visual :global(.hero-field){left:-7%;bottom:0;width:111%;height:49%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:0;bottom:1%;width:54%;height:auto;opacity:1}
+ .hero .visual :global(.hero-portrait-caption){right:0;bottom:-4%;font-size:.4rem;letter-spacing:.08em}
+ .hero .visual :global(.hero-portrait-caption) small{font-size:.42rem;letter-spacing:.06em}
+ .videoFrame{grid-area:video;width:100%;margin:8px 0 0;align-self:start}
+ .hero .intro :global(.rd-home-thought){grid-area:thought;margin:0 0 3px;min-width:0}
+ .access,.method{align-self:start}
+}
+@media(max-width:360px){
+ .hero .intro h1{font-size:1.28rem}
+ .visual{height:232px}
+ .hero :global(.container){width:calc(100% - 26px)}
+}
+
+/* Keep a diffuse trace of the original photographic setting behind the
+   subject's translucent silhouette, instead of a pasted-on cutout. */
+@media(min-width:761px){
+ .hero :global(.hero-photo)>img{transform:translateX(-6%) scale(1.12);transform-origin:center center}
+}
+@media(max-width:760px){
+ .visual{height:clamp(258px,73vw,370px)}
+ .mobilePortraitCutout{
+   width:min(136%,280px);left:45%;opacity:.82;
+   -webkit-mask-image:radial-gradient(ellipse 54% 68% at 50% 37%,#000 0%,#000 32%,rgba(0,0,0,.93) 48%,rgba(0,0,0,.46) 74%,transparent 100%);
+   mask-image:radial-gradient(ellipse 54% 68% at 50% 37%,#000 0%,#000 32%,rgba(0,0,0,.93) 48%,rgba(0,0,0,.46) 74%,transparent 100%);
+ }
+ .mobilePortraitCutout::before{
+   content:"";position:absolute;inset:0;z-index:0;
+   background:url('/rc-hero-retrato-luz.png') center center/100% 100% no-repeat;
+   opacity:.42;filter:saturate(.78) brightness(.84);
+   -webkit-mask-image:radial-gradient(ellipse 52% 55% at 50% 35%,#000 0%,rgba(0,0,0,.85) 36%,rgba(0,0,0,.30) 70%,transparent 100%);
+   mask-image:radial-gradient(ellipse 52% 55% at 50% 35%,#000 0%,rgba(0,0,0,.85) 36%,rgba(0,0,0,.30) 70%,transparent 100%);
+ }
+ .hero .visual :global(.hero-portrait) .mobilePortraitPixels{z-index:1;opacity:.83}
+ .hero .intro h1{position:relative;z-index:4}
+ .hero .visual :global(.hero-field){left:-40%;bottom:-1%;width:96%;height:43%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:-1%;bottom:0;width:48%;z-index:6}
+ .hero .visual :global(.hero-portrait-caption){bottom:-4%;right:0}
+}
+
+/* A personal question spoken by Rocío rather than an advertising headline. */
+.hero .intro h1{font-style:italic;font-weight:500}
+
+/* Mobile-only: identify Rocío after the visual question, before the reel. */
+@media(max-width:760px){
+ .layout{grid-template-areas:"question visual" "identity identity" "video video" "thought thought" "access access" "method method"}
+ .intro .identity{margin:2px 0 0}
+ .hero .visual :global(.hero-field){left:-22%;bottom:2%;width:76%;height:35%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:0;bottom:3%;width:45%}
+ .videoFrame{margin:2px 0 0}
+}
+
+/* A smaller, fully framed triad, with the pink credentials legible below. */
+@media(max-width:760px){
+ .hero :global(.container){box-sizing:border-box;margin-inline:auto;width:min(560px,calc(100% - 32px))}
+ .mobilePortraitCutout{opacity:.72}
+ .hero .visual :global(.hero-field){left:-14%;bottom:2%;width:72%;height:33%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:-1%;bottom:3%;width:45%}
+ .hero .intro .identity{width:100%;padding:2px 5px 0;justify-content:center}
+ .hero .intro .identity :global(.eyebrow){
+  width:100%;max-width:none;text-align:center;line-height:1.52;letter-spacing:.055em;font-size:.69rem;color:#e47db5
+ }
+}
+
+/* Three intentional choices in Rocío's own translucent editorial style;
+   no automatic carousel and no effect on video availability. */
+.questionBubble{
+ position:relative;isolation:isolate;z-index:4;min-width:0;max-width:min(39rem,100%);
+ padding:clamp(15px,2vw,24px) clamp(18px,2.6vw,32px) 10px;
+ background:linear-gradient(135deg,rgba(50,22,61,.33),rgba(20,8,32,.20));
+ backdrop-filter:blur(2px);
+ border:1px solid var(--gold-dim);border-radius:18px;box-shadow:0 12px 36px #0b03162c;
+ touch-action:pan-y;
+}
+.questionBubble::after{content:"";position:absolute;right:-8px;top:43%;width:15px;height:15px;background:rgba(37,18,48,.35);border:solid var(--gold-dim);border-width:1px 1px 0 0;transform:rotate(45deg);border-radius:0 3px 0 0;z-index:-1}
+.hero .intro .questionBubble h1{
+ display:grid;grid-area:auto;max-width:none;min-width:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
+ background:var(--gold-metallic);-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;line-height:1.14;
+ font-style:italic;font-weight:500;text-align:left;text-wrap:pretty;
+}
+.hero .intro .questionBubble h1::after{content:none}
+.questionBubble h1 span{grid-area:1/1;align-self:center;min-width:0}
+.questionHidden{visibility:hidden;opacity:0;pointer-events:none}
+.questionCurrent{visibility:visible;opacity:1;transition:opacity .18s linear}
+.questionNav{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:10px;padding-top:7px;border-top:1px solid #d4a95038;color:#d5a6bf;font:600 .8rem/1.15 Rajdhani,sans-serif}
+.questionNav button,.questionNav a{display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid #c18ba65c;border-radius:50%;background:#47305266;color:#e8cdda;font:600 1.5rem/1 Rajdhani,sans-serif;cursor:pointer;padding:0;text-decoration:none}
+.questionNav button:disabled{opacity:.35;cursor:default}
+.questionNav button:focus-visible,.questionNav a:focus-visible{outline:2px solid #e4a6c8;outline-offset:2px}
+.questionNav .questionVideo{font-size:.75rem;line-height:1.1;border-radius:20px;min-width:68px;padding:4px 8px;text-align:center}
+.videoFrame{scroll-margin-top:96px}
+@media(min-width:761px){.hero .intro .questionBubble h1{font-size:clamp(2.1rem,3.1vw,3.55rem)}}
+@media(max-width:760px){
+ .questionBubble{grid-area:question;align-self:center;width:100%;max-width:none;padding:12px 10px 6px;border-radius:16px;box-sizing:border-box}
+ .questionBubble::after{right:-6px;width:11px;height:11px}
+ .hero .intro .questionBubble h1{font-size:clamp(1.17rem,4.95vw,2rem);line-height:1.14}
+ .questionNav{font-size:.75rem;margin-top:8px;gap:3px}
+ .questionNav button,.questionNav a{min-width:36px;min-height:40px}
+ .questionNav .questionVideo{min-width:51px;font-size:.65rem;padding:3px 5px}
+}
+@media(max-width:360px){.questionBubble{padding:9px 8px 6px}.hero .intro .questionBubble h1{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.questionCurrent{transition:none}}
+
+.questionClosing{display:block;margin-top:.63em;color:#dcb3cb;-webkit-text-fill-color:#dcb3cb;font-size:.76em;font-style:normal;line-height:1.2;font-weight:600}
+
+/* Desktop landing: keep logo, architecture and signature compact and the
+   video clear. The approved mobile composition is unchanged. */
+@media(min-width:761px){
+ .hero .visual :global(.hero-field){left:7%;bottom:2%;width:68%;height:42%;transform:none}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:2%;bottom:3%;width:29%}
+ .intro .identity :global(.eyebrow){letter-spacing:.105em}
+}
