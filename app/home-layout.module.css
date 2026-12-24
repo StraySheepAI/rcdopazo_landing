@@ -312,3 +312,15 @@
  .hero .visual :global(.hero-portrait) :global(.hero-signature){right:0;bottom:3%;width:45%}
  .videoFrame{margin:2px 0 0}
 }
+
+/* A smaller, fully framed triad, with the pink credentials legible below. */
+@media(max-width:760px){
+ .hero :global(.container){box-sizing:border-box;margin-inline:auto;width:min(560px,calc(100% - 32px))}
+ .mobilePortraitCutout{opacity:.72}
+ .hero .visual :global(.hero-field){left:-14%;bottom:2%;width:72%;height:33%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:-1%;bottom:3%;width:45%}
+ .hero .intro .identity{width:100%;padding:2px 5px 0;justify-content:center}
+ .hero .intro .identity :global(.eyebrow){
+  width:100%;max-width:none;text-align:center;line-height:1.52;letter-spacing:.055em;font-size:.69rem;color:#e47db5
+ }
+}
