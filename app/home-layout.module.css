@@ -234,3 +234,43 @@
  }
  .hero .visual :global(.hero-portrait)::after{content:none}
 }
+
+/* Mobile composition mirrors the desktop hierarchy: title alongside face;
+   video remains independent and full-width below both. */
+@media(max-width:760px){
+ .hero :global(.container){width:min(560px,calc(100% - 32px))}
+ .layout{
+   grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+   grid-template-areas:"identity identity" "question visual" "video video" "thought thought" "access access" "method method";
+   column-gap:6px;row-gap:17px;align-items:center;
+ }
+ .intro{display:contents}
+ .intro .identity{grid-area:identity;margin:0;align-self:start}
+ .intro .identity :global(.eyebrow){line-height:1.45;font-size:.64rem;letter-spacing:.07em}
+ .hero .intro h1{
+   grid-area:question;align-self:center;position:relative;z-index:3;
+   font-size:clamp(1.34rem,5.55vw,2.25rem);line-height:1.12;
+   text-wrap:balance;overflow-wrap:normal;margin:0;
+ }
+ .visual{
+   grid-area:visual;width:100%;height:clamp(238px,68vw,346px);justify-self:stretch;align-self:center;
+ }
+ .hero .visual :global(.hero-portrait){inset:0 -4% 0 -4%;opacity:1}
+ .mobilePortraitCutout{
+   left:53%;width:min(112%,236px);top:0;opacity:.79;
+   -webkit-mask-image:radial-gradient(ellipse 51% 66% at 50% 36%,#000 0%,#000 31%,rgba(0,0,0,.96) 48%,rgba(0,0,0,.53) 70%,transparent 100%);
+   mask-image:radial-gradient(ellipse 51% 66% at 50% 36%,#000 0%,#000 31%,rgba(0,0,0,.96) 48%,rgba(0,0,0,.53) 70%,transparent 100%);
+ }
+ .hero .visual :global(.hero-field){left:-7%;bottom:0;width:111%;height:49%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:0;bottom:1%;width:54%;height:auto;opacity:1}
+ .hero .visual :global(.hero-portrait-caption){right:0;bottom:-4%;font-size:.4rem;letter-spacing:.08em}
+ .hero .visual :global(.hero-portrait-caption) small{font-size:.42rem;letter-spacing:.06em}
+ .videoFrame{grid-area:video;width:100%;margin:8px 0 0;align-self:start}
+ .hero .intro :global(.rd-home-thought){grid-area:thought;margin:0 0 3px;min-width:0}
+ .access,.method{align-self:start}
+}
+@media(max-width:360px){
+ .hero .intro h1{font-size:1.28rem}
+ .visual{height:232px}
+ .hero :global(.container){width:calc(100% - 26px)}
+}
