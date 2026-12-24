@@ -303,3 +303,12 @@
 
 /* A personal question spoken by Rocío rather than an advertising headline. */
 .hero .intro h1{font-style:italic;font-weight:500}
+
+/* Mobile-only: identify Rocío after the visual question, before the reel. */
+@media(max-width:760px){
+ .layout{grid-template-areas:"question visual" "identity identity" "video video" "thought thought" "access access" "method method"}
+ .intro .identity{margin:2px 0 0}
+ .hero .visual :global(.hero-field){left:-22%;bottom:2%;width:76%;height:35%}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:0;bottom:3%;width:45%}
+ .videoFrame{margin:2px 0 0}
+}
