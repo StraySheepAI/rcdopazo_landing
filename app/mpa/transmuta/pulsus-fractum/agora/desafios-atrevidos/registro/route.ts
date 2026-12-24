@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getRetoSecret, hasRetoAccess, playerCookie, readPlayerId, retoCookie, retoPath } from '../acceso';
 
 import { googleConfig, googleIdentity, offersGoogle, requiresGoogleRegistration } from '../google-pilot';
+import { correoRegistrado, registroPrefix } from '../registro-correo';
+import { readJSON, storeReady } from '../reto-store';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const avatars = [["Atrevia","atrevia","¿Y si abrimos la puerta que nadie se anima a tocar?","What if we open the door nobody dares to touch?","#b864a0"],["Stray","stray","De frente ya lo viste. Vení, miremos desde otro ángulo.","You have seen it head-on. Come look at it from another angle.","#b8858f"],["Parche","bola","Siempre digo «no pasa nada». ¿Y si hoy miro qué sí pasa?","I always say nothing is happening. What if I look at what actually is?","#a18ace"],["Dima","dima","Traeme una palabra. Te muestro lo que guarda adentro.","Bring me a word. I will show you what it holds inside.","#967B45"],["Olas","olas","Me acuerdo de todo. ¿Cuál de esos recuerdos te querés llevar al otro lado?","I remember everything. Which memory do you want to take to the other side?","#bb77a4"],["Tufito","tufito","Huelo que algo cambió. ¿Miramos qué pasó antes de inventarnos el resto?","I can smell a change. Shall we see what happened before we make up the rest?","#77a0cb"]];
@@ -70,16 +72,33 @@ export async function GET(req:NextRequest){
     return NextResponse.redirect(new URL(retoPath+query+'&destino=registro',req.nextUrl),{headers:baseHeaders});
   }
   const config=getRetoSecret();
-  if(config&&readPlayerId(req.cookies.get(playerCookie)?.value,config.key)){
-    return NextResponse.redirect(new URL(retoPath+'/jugar/'+query,req.nextUrl),{headers:baseHeaders});
+  const existing=config?readPlayerId(req.cookies.get(playerCookie)?.value,config.key):null;
+  if(existing){
+    try{
+      if(!storeReady())return new NextResponse(en?'Registration is temporarily unavailable.':'El registro no está disponible en este momento.',{status:503,headers:baseHeaders});
+      const roster=await readJSON<{players:{id:string;inactive?:boolean}[]}>(registroPrefix()+'registry.json');
+      const player=roster?.value.players.find(p=>p.id===existing);
+      if(!player){
+        const again=NextResponse.redirect(new URL(retoPath+'/registro'+query,req.nextUrl),{headers:baseHeaders});
+        again.cookies.set(playerCookie,'',{path:retoPath,maxAge:0});return again;
+      }
+      if(player.inactive)return new NextResponse(en?'This token is on pause.':'Tu ficha está pausada. Consultá con la administradora.',{status:403,headers:baseHeaders});
+      if(await correoRegistrado(existing))return NextResponse.redirect(new URL(retoPath+'/jugar/'+query,req.nextUrl),{headers:baseHeaders});
+      // A legacy token keeps its identifier, character and progress; only email is missing.
+      const nonce=randomBytes(18).toString('base64'), googleRequired=requiresGoogleRegistration(), connected=Boolean(config&&googleIdentity(req,config.key));
+      const description=en?'Your token and progress stay unchanged. Add your private email to enter the board.':'Tu ficha y tu avance se conservan. Completá tu correo privado para entrar al tablero.';
+      const emailForm=googleRequired&&!connected?'<p><a href="'+retoPath+'/registro/google?lang='+lang+'">'+(en?'Continue with Google':'Continuar con Google')+'</a></p>':'<form id="email-only"><label for="email">'+(en?'Your email':'Tu correo electrónico')+'</label>'+(connected?'':'<input id="email" name="email" required type="email" autocomplete="email" maxlength="254">')+'<button class="primary">'+(en?'Save and enter':'Guardar y entrar')+'</button></form>';
+      const code='const f=document.getElementById("email-only");if(f)f.addEventListener("submit",async(e)=>{e.preventDefault();const b=f.querySelector("button");b.disabled=true;try{const r=await fetch('+JSON.stringify(retoPath+'/jugar/grupo')+',{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"complete-email",email:new FormData(f).get("email")})});const o=await r.json();if(r.ok&&o.me){location.replace('+JSON.stringify(retoPath+'/jugar/'+query)+');return;}document.getElementById("message").textContent='+JSON.stringify(en?'Could not save your email. Try again.':'No pudimos guardar tu correo. Volvé a intentar.')+';}catch{document.getElementById("message").textContent='+JSON.stringify(en?'Check your connection.':'Revisá tu conexión.')+';}finally{b.disabled=false;}});';
+      return new NextResponse('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+ (en?'Complete your registration':'Completá tu registro')+'</title><style nonce="'+nonce+'">'+styles+'</style></head><body><main><header><span class="eyebrow">MAGIA PARA ATREVIDOS · 2027</span><h1>'+(en?'Complete your registration':'Completá tu registro')+'</h1><p>'+description+'</p></header>'+emailForm+'<p id="message" role="status"></p><a href="/privacidad">'+(en?'Privacy':'Privacidad')+'</a></main><script nonce="'+nonce+'">'+code+'</script></body></html>',{headers:{...baseHeaders,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'nonce-"+nonce+"'; script-src 'nonce-"+nonce+"'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
+    }catch{return new NextResponse(en?'Registration is temporarily unavailable.':'No se pudo verificar el registro. Probá de nuevo.',{status:503,headers:baseHeaders});}
   }
   const googleRequired=requiresGoogleRegistration();
   const googleOffered=offersGoogle();
   const google=Boolean(googleConfig(req));
   const connected=Boolean(config&&googleIdentity(req,config.key));
   const googleError=req.nextUrl.searchParams.get('google');
-  const askEmail=googleOffered&&!googleRequired&&!connected;
-  const googleFallback=!googleRequired&&googleOffered&&google&&!connected&&!googleError;
+  const askEmail=!googleRequired&&!connected;
+  const googleFallback=false; // email entry remains visible rather than hidden behind Google
   const googleStatus=googleError==='drive'?(en?'We could not save your registration to Drive. Try signing in with Google again.':'No pudimos guardar tu registro en Drive. Volvé a entrar con Google.'):googleError==='inactive'?(en?'Your token is paused. Ask the organizer.':'Tu ficha está pausada. Consultá con la administradora.'):googleError==='error'?(en?'Google sign-in did not finish. Try signing in with Google again.':'No se completó el acceso con Google. Volvé a intentar con Google.'):'';
   const fallbackNote=googleRequired?'':(en?' Or create your token below without Google.':' O creá tu ficha acá abajo, sin Google.');
   const nonce=randomBytes(18).toString('base64');
@@ -157,7 +176,7 @@ for (const form of document.querySelectorAll('form[data-action]')) form.addEvent
     if(!res.ok){
       if(!restore&&res.status===409&&out.error==='capacity'){seatRequest.hidden=false;alertBox.textContent=msg.full;seatRequest.scrollIntoView({block:'nearest',behavior:'instant'});return;}
       if(out.error==='drive-registration'){alertBox.textContent=lang==='en'?'Could not save the email to Drive. Try again.':'No se pudo guardar el correo en Drive. Volvé a intentar.';return;}
-      if(out.error==='google-required'){location.reload();return;}
+      if(out.error==='google-required'||out.error==='email-registration-required'||out.error==='drive-registration'||out.error==='storage'){location.reload();return;}
       if(out.error==='email'){alertBox.textContent=lang==='en'?'Check your email and try again.':'Revisá tu mail y volvé a intentar.';form.elements.email?.focus();return;}
       if(out.error==='inactive'){alertBox.textContent=msg.inactive;return;}
       alertBox.textContent=res.status===400?msg.invalid:msg.failed;return;

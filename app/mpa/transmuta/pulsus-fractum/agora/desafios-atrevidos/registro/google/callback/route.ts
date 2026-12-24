@@ -1,8 +1,9 @@
-import { readJSON, storeReady } from '../../../reto-store';
+import { readJSON, storeReady, writeJSON } from '../../../reto-store';
 import { NextRequest, NextResponse } from 'next/server';
 import { getRetoSecret, hasRetoAccess, playerCookie, playerSignature, playerUuid, retoCookie, retoPath } from '../../../acceso';
-import { flowCookie, googleConfig, googleCookieOptions, identityCookie, isGooglePreview, requiresGoogleRegistration, pilotPrefix, readGoogleFlow, sealGoogleIdentity, verifiedGoogleKey } from '../../../google-pilot';
-import { saveRegistrationToDrive } from '../../../google-drive-roster';
+import { flowCookie, googleConfig, googleCookieOptions, identityCookie, isGooglePreview, pilotPrefix, readGoogleFlow, sealGoogleIdentity, verifiedGoogleKey } from '../../../google-pilot';
+import { driveReady, saveRegistrationToDrive } from '../../../google-drive-roster';
+import { correoRegistrado, registroPrefix } from '../../../registro-correo';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 export async function GET(req:NextRequest){
@@ -28,7 +29,8 @@ export async function GET(req:NextRequest){
     const player=(raw as {players?:{googleKey?:string;id:string;inactive?:boolean;name:string;googleRow?:number;registeredAt?:number}[]}|null)?.players?.find(p=>p.googleKey===identity.googleKey);
     if(player){
       if(player.inactive||!playerUuid.test(player.id))return go('/registro','inactive');
-      try{await saveRegistrationToDrive(player,identity.email);}catch{if(requiresGoogleRegistration())return go('/registro','drive');console.error('reto: drive row not saved');}
+      if(driveReady()&&player.googleRow){try{await saveRegistrationToDrive(player,identity.email);}catch{return go('/registro','drive');}}
+      if(!await correoRegistrado(player.id))await writeJSON(registroPrefix()+'correos/'+player.id+'.json',{id:player.id,name:player.name,email:identity.email,via:'google',registeredAt:player.registeredAt??Date.now()});
       const r=go('/jugar/');
       r.cookies.set(playerCookie,player.id+'.'+playerSignature(player.id,reto.key),{...googleCookieOptions,maxAge:60*60*24*60});
       return r;

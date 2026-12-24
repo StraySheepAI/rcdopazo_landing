@@ -9,6 +9,7 @@ import { isMpaMedia, mpaSoundtrackResponse } from '../mpa-theme-media';
 import { readCampusRole } from '@/lib/campus-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { isGooglePreview, pilotPrefix } from '../../google-pilot';
+import { correoRegistrado } from '../../registro-correo';
 import { hasRetoAccess, getRetoSecret, playerCookie, readPlayerId, retoCookie, retoPath } from '../../acceso';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -360,12 +361,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
       if(ownerTrack) return new NextResponse(null,{status:403,headers:noStore});
       return NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
     }
-    if(storeReady()){
+    if(!storeReady()) return new NextResponse(en?'Registration is not available right now.':'El registro no está disponible en este momento.',{status:503,headers:noStore});
+    {
       try {
         const roster=await readJSON<{players:Array<{id:string;inactive?:boolean}>}>((isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/')+'registry.json');
-        if(roster){
-          const data=roster.value;
-          const player=data.players.find(p=>p.id===id);
+        {
+          const player=roster?.value.players.find(p=>p.id===id);
           // Ficha que ya no existe (borrada o de antes de la mudanza): vuelve a crear la suya.
           if(!player){
             const again=NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
@@ -373,6 +374,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ asse
             return again;
           }
           if(player.inactive) return new NextResponse(en?'This token is on pause. Ask the organizer to reactivate it.':'Esta ficha está pausada. Pedile a la administradora que la reactive.',{status:403,headers:noStore});
+          if(!await correoRegistrado(id)) {
+            if(ownerTrack)return new NextResponse(null,{status:403,headers:noStore});
+            return NextResponse.redirect(new URL(retoPath+'/registro?lang='+(en?'en':'es'),req.nextUrl),{headers:noStore});
+          }
         }
       } catch {
         return new NextResponse(en?'Could not check your token. Please try again.':'No se pudo verificar tu ficha. Probá de nuevo.',{status:503,headers:noStore});

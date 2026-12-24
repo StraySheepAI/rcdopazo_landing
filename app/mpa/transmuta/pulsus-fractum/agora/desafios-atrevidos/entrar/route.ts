@@ -22,6 +22,7 @@ export async function POST(request: NextRequest) {
     status: 303,
     headers: { Location: path + (params ? '?' + params : ''), 'Cache-Control': 'no-store' },
   });
+  if (!token) response.cookies.set(retoCookie, '', { httpOnly: true, secure: process.env.NODE_ENV !== 'development', sameSite: 'lax', path: retoPath, maxAge: 0 });
   if (token) response.cookies.set(retoCookie, token, {
     httpOnly: true, secure: process.env.NODE_ENV !== 'development', sameSite: 'lax', path: retoPath, maxAge,
   });

@@ -3,8 +3,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readCampusRole } from '@/lib/campus-auth';
 import { getRetoSecret, hasRetoAccess, retoCookie, retoPath, playerCookie, playerUuid as uuid, readPlayerId, playerSignature } from '../../acceso';
-import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, offersGoogle, pilotPrefix, requiresGoogleRegistration, validEmail } from '../../google-pilot';
-import { saveRegistrationToDrive } from '../../google-drive-roster';
+import { googleIdentity, identityCookie, googleCookieOptions, isGooglePreview, pilotPrefix, requiresGoogleRegistration, validEmail } from '../../google-pilot';
+import { driveReady, saveRegistrationToDrive } from '../../google-drive-roster';
+import { correoRegistrado } from '../../registro-correo';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const prefix=isGooglePreview()?pilotPrefix:'mpa-reto-2027/v1/';
@@ -192,6 +193,7 @@ export async function GET(request:NextRequest) {
   const id=readPlayerId(request.cookies.get(playerCookie)?.value,config.key);
   if(!id)return json({me:null,others:[],pairs:[]});
   try{
+    if(!await correoRegistrado(id))return json({error:'email-registration-required'},403);
     const [{value},incoming,outgoing]=await Promise.all([registry(),scan<Pair>('in/'+id+'/'),scan<Pair>('out/'+id+'/')]);
     const me=value.players.find(p=>p.id===id);
     if(me?.inactive)return json({error:'inactive'},403);
@@ -285,12 +287,35 @@ export async function POST(request:NextRequest) {
       });
       return json({requested:true});
     }
+    if(payload.kind==='complete-email'){
+      if(!id)return json({error:'profile'},403);
+      const prior=await correoRegistrado(id);
+      if(prior){const current=requireActive((await registry()).value.players.find(p=>p.id===id));return json({me:showPlayer(current)});}
+      const verified=googleIdentity(request,config.key);
+      if(requiresGoogleRegistration()&&!verified)return json({error:'google-required'},401);
+      const email=(verified?.email??String(payload.email??'')).trim().toLowerCase();
+      if(!validEmail(email))return json({error:'email'},400);
+      const player=await transact(r=>{
+        const p=requireActive(r.players.find(x=>x.id===id));
+        if(verified&&r.players.some(x=>x.id!==id&&x.googleKey===verified.googleKey))throw new RegistryError('occupied',409);
+        if(verified)p.googleKey=verified.googleKey;
+        if(!p.googleRow)p.googleRow=1+Math.max(1,...r.players.map(x=>x.googleRow??1));
+        p.registeredAt=p.registeredAt??Date.now();return p;
+      });
+      if(driveReady()) {try{await saveRegistrationToDrive(player,email);}catch{return json({error:'drive-registration'},503);}}
+      await write('correos/'+id+'.json',{id,name:player.name,email,via:verified?'google':'mail',registeredAt:player.registeredAt});
+      const response=json({me:showPlayer(player)});
+      if(verified)response.cookies.set(identityCookie,'',{...googleCookieOptions,maxAge:0});
+      return response;
+    }
     if(payload.kind==='player'){
+      if(id&&!await correoRegistrado(id))return json({error:'email-registration-required'},403);
       const name=cleanName(payload.name),avatar=readAvatar(payload.avatar);
       if(!name||avatar===null)return json({error:'profile'},400);
       const verified=id?null:googleIdentity(request,config.key);
       // Sin Google: quien se inscribe por primera vez deja su mail escrito.
-      const typed=!id&&!verified&&offersGoogle()&&!requiresGoogleRegistration()?String(payload.email??'').trim().toLowerCase():null;
+      if(!id&&requiresGoogleRegistration()&&!verified)return json({error:'google-required'},401);
+      const typed=!id&&!verified&&!requiresGoogleRegistration()?String(payload.email??'').trim().toLowerCase():null;
       if(typed!==null&&!validEmail(typed))return json({error:'email'},400);
       const email=verified?.email??typed;
       const playerId=id??randomUUID();
@@ -325,14 +350,12 @@ export async function POST(request:NextRequest) {
         if(!prev)r.requests=r.requests.filter(x=>folded(x.name)!==folded(name));
         return out;
       });
-      if(email&&next.googleRow){
-        try{await saveRegistrationToDrive(next,email);}
-        catch{if(requiresGoogleRegistration())return json({error:'drive-registration'},503);console.error('reto: drive row not saved');}
-      }
-      // Copia privada del mail en el guardado del juego, aunque la planilla falle o no esté conectada.
+      // Issue the saved player cookie even on a temporary registration failure,
+      // so retry can complete the SAME token. The game still refuses it until mail is durable.
       if(email){
+        if(driveReady()&&next.googleRow){try{await saveRegistrationToDrive(next,email);}catch{return cookie(json({error:'drive-registration'},503),next.id,config.key);}}
         try{await write('correos/'+next.id+'.json',{id:next.id,name:next.name,email,via:verified?'google':'mail',registeredAt:next.registeredAt??Date.now()});}
-        catch{console.error('reto: email copy not saved');}
+        catch{return cookie(json({error:'storage'},503),next.id,config.key);}
       }
       const response=cookie(json({me:showPlayer(next)}),next.id,config.key);
       if(verified)response.cookies.set(identityCookie,'',{...googleCookieOptions,maxAge:0});
@@ -349,6 +372,7 @@ export async function POST(request:NextRequest) {
       return cookie(json({me:showPlayer(saved)}),recovered,config.key);
     }
     if(!id)return json({error:'profile'},403);
+    if(!await correoRegistrado(id))return json({error:'email-registration-required'},403);
     const player=requireActive(prev);
     if(payload.kind==='die-roll'||payload.kind==='die-house'||payload.kind==='die-resolve'){
       return json(await dieAction(player,payload.kind,payload));
