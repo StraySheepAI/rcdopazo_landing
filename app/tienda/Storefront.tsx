@@ -13,8 +13,8 @@ const bookPage = "https://queembolebook.magiaparaatrevidos.com/";
 const copy = {
   es: {
     nav: "Explorar la tienda",
-    eyebrow: "Tienda · Rocío Dopazo",
-    lead: "Tienda Rocío Dopazo",
+    eyebrow: "Creaciones y curaduría",
+    lead: "Rocío Dopazo Store",
     intro: "Libros, cartas y cursos. Encontrá mis creaciones y una selección de productos que recomiendo.",
     explore: "Ver catálogo",
     jumpBook: "Conocé el e-book",
@@ -60,8 +60,8 @@ const copy = {
   },
   en: {
     nav: "Browse the shop",
-    eyebrow: "Shop · Rocío Dopazo",
-    lead: "Rocío Dopazo Shop",
+    eyebrow: "Creations and curation",
+    lead: "Rocío Dopazo Store",
     intro: "Books, cards and courses. Find my own work and a selection of products I recommend.",
     explore: "Browse the catalog",
     jumpBook: "Explore the ebook",
@@ -150,8 +150,11 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
           <div className={styles.wrap}>
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
+                <h1 id="store-title" className={styles.storeBrandLockup} aria-label={t.lead}>
+                  <Image className={styles.storeBrand} src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized priority />
+                  <span>STORE</span>
+                </h1>
                 <p className={styles.eyebrow}><span aria-hidden="true" />{t.eyebrow}</p>
-                <h1 id="store-title">{t.lead}</h1>
                 <p className={styles.intro}>{t.intro}</p>
                 <div className={styles.heroActions}>
                   <a className={styles.primary} href="#catalogo">{t.explore}<span aria-hidden="true">↓</span></a>

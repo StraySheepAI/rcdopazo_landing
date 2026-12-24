@@ -206,3 +206,11 @@
 .featureActions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
 @media(max-width:540px){.featureActions{align-items:flex-start;flex-direction:column}}
 @media(forced-colors:active){.feature{background:Canvas}.store .primary,.format{border:1px solid ButtonText}}
+
+/* Personal storefront identity; keep the existing rose background and product layout. */
+.store .hero h1.storeBrandLockup{display:flex;flex-direction:column;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:0 0 1.25rem;line-height:1;letter-spacing:normal;text-align:center}
+.storeBrand{display:block;width:clamp(136px,17vw,218px);height:auto;object-fit:contain;margin:0;filter:drop-shadow(0 0 12px rgba(188,152,84,.2))}
+.storeBrandLockup span{display:block;font-family:var(--shop-serif);font-size:clamp(1.35rem,2.5vw,2.3rem);font-weight:600;letter-spacing:.31em;padding-left:.31em;color:#e9ca8e;text-shadow:0 2px 8px rgba(20,8,12,.45);margin-top:.12rem}
+.heroCopy .eyebrow+.intro{margin-top:.7rem}
+.store .primary,.store .catalogInfo .secondary{background:linear-gradient(135deg,#bc9854 0%,#e9ca8e 48%,#bc9854 76%,#967B45 100%);border-color:#e9ca8e;color:#160d06;box-shadow:inset 0 1px 0 #ffffff48,0 5px 18px #0005}
+.store .primary:hover,.store .catalogInfo .secondary:hover{background:linear-gradient(135deg,#bc9854,#efcb83 48%,#bc9854);box-shadow:0 0 0 2px rgba(188,152,84,.28)}
