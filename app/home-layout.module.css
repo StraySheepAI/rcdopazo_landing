@@ -197,3 +197,8 @@
    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
  }
 }
+
+/* Slight desktop-only shift of the cosmic artwork; keep the portrait and player fixed. */
+@media(min-width:761px){
+ .hero :global(.hero-photo)>img{transform:translateX(-4%) scale(1.08);transform-origin:center center}
+}
