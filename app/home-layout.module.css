@@ -348,3 +348,41 @@
  .hero .intro h1::after{right:-6px;width:11px;height:11px;top:43%}
 }
 @media(max-width:360px){.hero .intro h1{font-size:1.13rem;padding:10px 8px}}
+
+/* Three intentional choices in the same Consulting-style dialogue balloon;
+   no automatic carousel and no effect on video availability. */
+.questionBubble{
+ position:relative;isolation:isolate;z-index:4;min-width:0;max-width:min(29rem,100%);
+ padding:clamp(15px,2vw,24px) clamp(18px,2.6vw,32px) 10px;
+ background:linear-gradient(118deg,#fff0 38%,#fff8e655 50%,#fff0 62%),linear-gradient(168deg,#f8e9c2,#e0c384 34%,#cfae68 66%,#ecd49c);
+ border:1px solid #fff0c9;border-radius:15px;box-shadow:0 16px 40px #0b03164a;
+ touch-action:pan-y;
+}
+.questionBubble::after{content:"";position:absolute;right:-8px;top:43%;width:15px;height:15px;background:#d6b571;border:solid #fff0c9;border-width:1px 1px 0 0;transform:rotate(45deg);border-radius:0 3px 0 0;z-index:-1}
+.hero .intro .questionBubble h1{
+ display:grid;grid-area:auto;max-width:none;min-width:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
+ background:none;-webkit-background-clip:border-box;background-clip:border-box;
+ color:#2d1536;-webkit-text-fill-color:#2d1536;line-height:1.12;
+ font-style:italic;font-weight:500;text-align:left;text-wrap:pretty;
+}
+.hero .intro .questionBubble h1::after{content:none}
+.questionBubble h1 span{grid-area:1/1;align-self:center;min-width:0}
+.questionHidden{visibility:hidden;opacity:0;pointer-events:none}
+.questionCurrent{visibility:visible;opacity:1;transition:opacity .18s linear}
+.questionNav{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:10px;padding-top:7px;border-top:1px solid #6b354b36;color:#442449;font:600 .8rem/1.15 Rajdhani,sans-serif}
+.questionNav button,.questionNav a{display:grid;place-items:center;min-width:40px;min-height:40px;border:0;border-radius:50%;background:#422652;color:#fff1d0;font:600 1.5rem/1 Rajdhani,sans-serif;cursor:pointer;padding:0;text-decoration:none}
+.questionNav button:disabled{opacity:.35;cursor:default}
+.questionNav button:focus-visible,.questionNav a:focus-visible{outline:2px solid #5f1c48;outline-offset:2px}
+.questionNav .questionVideo{font-size:.75rem;line-height:1.1;border-radius:20px;min-width:68px;padding:4px 8px;text-align:center}
+.videoFrame{scroll-margin-top:96px}
+@media(min-width:761px){.hero .intro .questionBubble h1{font-size:clamp(2.1rem,3.1vw,3.55rem)}}
+@media(max-width:760px){
+ .questionBubble{grid-area:question;align-self:center;width:100%;max-width:none;padding:12px 10px 6px;border-radius:12px;box-sizing:border-box}
+ .questionBubble::after{right:-6px;width:11px;height:11px}
+ .hero .intro .questionBubble h1{font-size:clamp(1.17rem,4.95vw,2rem);line-height:1.14}
+ .questionNav{font-size:.75rem;margin-top:8px;gap:3px}
+ .questionNav button,.questionNav a{min-width:34px;min-height:36px}
+ .questionNav .questionVideo{min-width:51px;font-size:.65rem;padding:3px 5px}
+}
+@media(max-width:360px){.questionBubble{padding:9px 8px 6px}.hero .intro .questionBubble h1{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.questionCurrent{transition:none}}
