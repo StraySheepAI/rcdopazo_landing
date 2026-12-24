@@ -330,16 +330,16 @@
 .questionBubble{
  position:relative;isolation:isolate;z-index:4;min-width:0;max-width:min(39rem,100%);
  padding:clamp(15px,2vw,24px) clamp(18px,2.6vw,32px) 10px;
- background:linear-gradient(135deg,rgba(50,22,61,.66),rgba(20,8,32,.48));
+ background:linear-gradient(135deg,rgba(50,22,61,.83),rgba(20,8,32,.73));
  backdrop-filter:blur(7px);
- border:1px solid rgba(218,177,100,.42);border-radius:18px;box-shadow:0 12px 36px #0b03162c;
+ border:1px solid var(--gold-dim);border-radius:18px;box-shadow:0 12px 36px #0b03162c;
  touch-action:pan-y;
 }
-.questionBubble::after{content:"";position:absolute;right:-8px;top:43%;width:15px;height:15px;background:#26132fe8;border:solid rgba(218,177,100,.42);border-width:1px 1px 0 0;transform:rotate(45deg);border-radius:0 3px 0 0;z-index:-1}
+.questionBubble::after{content:"";position:absolute;right:-8px;top:43%;width:15px;height:15px;background:#251230;border:solid var(--gold-dim);border-width:1px 1px 0 0;transform:rotate(45deg);border-radius:0 3px 0 0;z-index:-1}
 .hero .intro .questionBubble h1{
  display:grid;grid-area:auto;max-width:none;min-width:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
- background:none;-webkit-background-clip:border-box;background-clip:border-box;
- color:#e8cf91;-webkit-text-fill-color:#e8cf91;line-height:1.14;
+ background:var(--gold-metallic);-webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;line-height:1.14;
  font-style:italic;font-weight:500;text-align:left;text-wrap:pretty;
 }
 .hero .intro .questionBubble h1::after{content:none}
