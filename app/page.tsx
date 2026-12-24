@@ -120,7 +120,7 @@ export default function Home() {
 
               <div className={`hero-copy rd-home-welcome ${styles.intro}`}>
                 <div className={styles.identity}>
-                  <Image src="/egosum-simbolo-oro.webp" alt="EgoSUM" width={112} height={112} unoptimized className={styles.symbol} />
+                  
                   <p className="eyebrow">{locale === "es" ? "Rocío Dopazo · Speaker · Mentora en Metalkimia · Arquitecta de sistemas · Autora de ¡Qué Embole!" : "Rocío Dopazo · Speaker · Metalkimia mentor · Systems architect · Author of ¡Qué Embole!"}</p>
                 </div>
                 <h1>{locale === "es" ? "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?" : "What if the one deciding your future is the very version of yourself you no longer want to sustain?"}</h1>
