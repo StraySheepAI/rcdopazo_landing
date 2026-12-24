@@ -123,3 +123,19 @@
   .videoFrame { width: 116%; }
 }
 
+
+/* Correspondence on mobile: preserve the existing one-column flow. */
+@media (max-width:760px){
+  .hero .visual :global(.hero-portrait){inset:0 0 5% 18%;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none;opacity:1}
+  .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+    border:0;border-radius:0;object-position:50% 6%;filter:saturate(.94) contrast(1.02) brightness(.98);
+    -webkit-mask-image:radial-gradient(ellipse 69% 75% at 54% 39%,#000 0%,#000 39%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.43) 80%,transparent 100%),linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent);
+    mask-image:radial-gradient(ellipse 69% 75% at 54% 39%,#000 0%,#000 39%,rgba(0,0,0,.9) 58%,rgba(0,0,0,.43) 80%,transparent 100%),linear-gradient(90deg,transparent,#000 13%,#000 90%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
+  }
+  .hero .visual :global(.hero-portrait)::after{background:radial-gradient(ellipse 48% 54% at 54% 35%,transparent 0%,transparent 48%,rgba(16,2,26,.18) 76%,rgba(16,2,26,.55) 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+  .hero .visual :global(.hero-field){bottom:-4%;height:66%;width:min(75%,290px)}
+  .hero .intro h1{font-size:clamp(1.85rem,7.15vw,2.8rem);line-height:1.12}
+  .videoFrame{margin-top:24px;width:100%}
+}
+@media(max-width:360px){.hero .intro h1{font-size:1.8rem}}
