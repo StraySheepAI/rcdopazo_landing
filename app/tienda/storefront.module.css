@@ -235,3 +235,21 @@
 .featureActions .editionPrice{width:100%;font-size:1.5rem;color:#e9ca8e;font-weight:700}
 .featureActions .bodyCopy{margin:0;width:100%}
 @media(max-width:540px){.catalogGrid{grid-template-columns:1fr}}
+
+/* Contrast by degree: reading and learning are light surfaces, the catalog is deep violet. */
+.feature{background:radial-gradient(ellipse at 16% 40%,#fffaf1 0%,#f3e8d8 60%,#e6d6c3 100%);border:1px solid #c5a370;border-top:2px solid #bc9854;color:#2b1931}
+.feature :is(h2,.bodyCopy,.status){color:#38273a}
+.store .feature :is(.eyebrow,.byline),.featureActions .editionPrice{color:#71542a}
+.feature .status span{background:#967b45}
+.feature .editionPicker button:not([aria-pressed=true]){background:#fbf5ec;color:#5b452c;border-color:#ab8953}
+.feature .editionPicker button:focus-visible{outline-color:#71542a}
+.store .feature .secondary{background:transparent;color:#493622;border-color:#a78953}
+.course{background:linear-gradient(110deg,#f5eddf,#eadfcd);color:#37243c;border-color:#ba9c6a}
+.course p{color:#594759}
+.course span{color:#967b45}
+.course .editorialCard{background:#f8f0e5;color:#38273a;border-color:#c8b18c}
+.course .editorialCard :is(h3,h4,p){color:#38273a}
+.store .course .secondary{color:#493622;background:#f9f0e1;border-color:#a78953}
+.curated{background:radial-gradient(ellipse at 85% 48%,rgba(219,185,112,.25),transparent 72%),linear-gradient(120deg,#36263b,#241728 68%,#483841);border:1px solid rgba(188,152,84,.60);border-radius:6px}
+.curated h2{color:#efcf91}
+.curatedArt{color:#dfbc7d}
