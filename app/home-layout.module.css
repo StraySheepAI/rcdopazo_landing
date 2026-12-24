@@ -330,7 +330,7 @@
 .questionBubble{
  position:relative;isolation:isolate;z-index:4;min-width:0;max-width:min(39rem,100%);
  padding:clamp(15px,2vw,24px) clamp(18px,2.6vw,32px) 10px;
- background:linear-gradient(135deg,rgba(50,22,61,.83),rgba(20,8,32,.73));
+ background:linear-gradient(135deg,rgba(50,22,61,.96),rgba(20,8,32,.93));
  backdrop-filter:blur(7px);
  border:1px solid var(--gold-dim);border-radius:18px;box-shadow:0 12px 36px #0b03162c;
  touch-action:pan-y;
