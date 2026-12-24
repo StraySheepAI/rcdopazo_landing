@@ -253,3 +253,12 @@
 .curated{background:radial-gradient(ellipse at 85% 48%,rgba(219,185,112,.25),transparent 72%),linear-gradient(120deg,#36263b,#241728 68%,#483841);border:1px solid rgba(188,152,84,.60);border-radius:6px}
 .curated h2{color:#efcf91}
 .curatedArt{color:#dfbc7d}
+
+/* The first three recommended titles: actual cover images, never fabricated artwork. */
+.picksGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2vw,1.25rem);margin:1rem 0 2.5rem}
+.pickCard{display:flex;flex-direction:column;align-items:flex-start;padding:1rem;min-width:0;border-radius:5px;background:linear-gradient(155deg,#37283a,#241728 76%);border-color:#967b457d}
+.pickCard .pickCover{width:100%;height:clamp(10rem,19vw,16.2rem);display:grid;place-items:center;padding:.7rem;margin:0 0 .7rem;border-radius:3px;background:radial-gradient(ellipse at 50% 30%,#69534558,#170d1f 80%)}
+.pickCover img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .5rem .75rem #0008)}
+.pickCard .secondary{margin-top:auto;align-self:flex-start}
+.pickCard>p:not(.byline){margin-bottom:1rem}
+@media(max-width:740px){.picksGrid{grid-template-columns:1fr}.pickCard{display:grid;grid-template-columns:minmax(90px,.36fr) minmax(0,1fr);column-gap:1rem;align-items:start}.pickCard .pickCover{grid-row:1/span 4;height:9rem;margin:0}.pickCard .secondary{justify-self:start}.pickCard h3{margin-top:0}}

@@ -139,3 +139,27 @@
   .videoFrame{margin-top:24px;width:100%}
 }
 @media(max-width:360px){.hero .intro h1{font-size:1.8rem}}
+
+/* Final portrait refinement: a gradual blend into the page on both sizes. */
+@media(min-width:761px){
+ .hero .visual :global(.hero-portrait){opacity:.87}
+ .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+  -webkit-mask-image:radial-gradient(ellipse 55% 64% at 57% 38%,#000 0%,#000 30%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.38) 75%,transparent 100%),linear-gradient(90deg,transparent,#000 17%,#000 73%,transparent);
+  mask-image:radial-gradient(ellipse 55% 64% at 57% 38%,#000 0%,#000 30%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.38) 75%,transparent 100%),linear-gradient(90deg,transparent,#000 17%,#000 73%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+ }
+ .hero .visual :global(.hero-portrait)::after{background:linear-gradient(0deg,rgba(16,2,26,.55),transparent 70%);opacity:.65}
+ .hero .visual :global(.hero-field){left:-19%;bottom:-5%;width:99%;height:56%}
+}
+@media(max-width:760px){
+ .visual{height:clamp(310px,91vw,424px)}
+ .hero .visual :global(.hero-portrait){inset:0 -2% 5% 1%;opacity:.88}
+ .hero .visual :global(.hero-portrait)>img:not(:global(.hero-signature)){
+  object-fit:contain;object-position:50% 0%;
+  -webkit-mask-image:radial-gradient(ellipse 56% 68% at 50% 40%,#000 0%,#000 35%,rgba(0,0,0,.9) 53%,rgba(0,0,0,.4) 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 56% 68% at 50% 40%,#000 0%,#000 35%,rgba(0,0,0,.9) 53%,rgba(0,0,0,.4) 78%,transparent 100%);
+ }
+ .hero .visual :global(.hero-portrait)::after{background:none}
+ .hero .visual :global(.hero-field){left:0;bottom:-3%;height:49%;width:min(80%,290px)}
+ .hero .visual :global(.hero-portrait) :global(.hero-signature){right:3%;bottom:2%;width:27%}
+}

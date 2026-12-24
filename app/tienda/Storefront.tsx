@@ -50,9 +50,9 @@ const copy = {
     tarot: "Tarot EVIGILA",
     tarotDetail: "Un mazo ilustrado del universo Magia para Atrevidos.",
     curatedBrand: "Selección de Rocío",
-    curatedLead: "Por qué lo elegí",
+    curatedLead: "Mi biblioteca",
     curatedDesc: "Acá vas a encontrar obras de otras personas, elegidas por lo que me hicieron ver, pensar o probar. Algunas van a venir con un video en el que te cuente por qué las recomiendo.",
-    curatedSeller: "Ver en la tienda del vendedor",
+    curatedSeller: "Ver edición",
     curatedVideo: "Ver por qué lo elegí",
     affiliateNote: "Enlace de afiliación: puedo recibir una comisión si comprás.",
     courseInfo: "Conocer el curso",
@@ -101,9 +101,9 @@ const copy = {
     tarot: "EVIGILA Tarot",
     tarotDetail: "An illustrated deck from the Magia para Atrevidos universe.",
     curatedBrand: "Rocío’s selection",
-    curatedLead: "Why I chose it",
+    curatedLead: "My bookshelf",
     curatedDesc: "Here I’ll share work by others that made me notice, think about or try something different. Some recommendations will come with a short video on why I picked them.",
-    curatedSeller: "View on the seller’s site",
+    curatedSeller: "View edition",
     curatedVideo: "Watch why I chose it",
     affiliateNote: "Affiliate link: I may earn a commission if you buy.",
     courseInfo: "Explore the course",
@@ -305,8 +305,9 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
             </div>
           </section>
 
-          {catalog.curated.length > 0 && <div className={styles.editorialGrid}>
-            {catalog.curated.map((pick) => <article className={styles.editorialCard} key={pick.id}>
+          {catalog.curated.length > 0 && <div className={styles.picksGrid}>
+            {catalog.curated.map((pick) => <article className={`${styles.editorialCard} ${styles.pickCard}`} key={pick.id}>
+              {pick.coverUrl && <a className={styles.pickCover} href={pick.sellerUrl} rel={pick.affiliate ? "sponsored" : undefined} aria-label={t.curatedSeller+": "+pick.title}><img src={pick.coverUrl} alt={locale === "es" ? `Portada de ${pick.title}` : `Cover of ${pick.title}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" /></a>}
               <p className={styles.byline}>{pick.creator}</p>
               <h3>{pick.title}</h3>
               <p>{pick.reason[locale]}</p>

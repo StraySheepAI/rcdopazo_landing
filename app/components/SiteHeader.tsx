@@ -50,8 +50,7 @@ export function SiteHeader() {
     },
     {
       href: "https://consulting.rociodopazo.com/",
-      label: locale === "es" ? "Consultoría" : "Consulting",
-      logo: "/rd-consulting-violeta.png",
+      label: "Consulting",
     },
     {
       href: "/obras",
@@ -125,7 +124,7 @@ export function SiteHeader() {
             ) : (
               <Link className={link.logo ? "nav-direct-branded" : undefined} href={link.href}>
                 {link.href === "https://consulting.rociodopazo.com/" ? (
-                  <><Image src="/RD_Brillante_Web.webp" alt="" width={52} height={46} unoptimized style={{ objectFit: "contain", flexShrink: 0 }} /><span>Consulting</span></>
+                  <span>Consulting</span>
                 ) : <>{link.logo && <span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized /></span>}{link.label}</>}
               </Link>
             )}
@@ -187,12 +186,7 @@ export function SiteHeader() {
           ) : (
             <Link className={link.logo ? "mobile-nav-branded-link" : undefined} href={link.href} onClick={closeMobileMenu}>
               {link.href === "https://consulting.rociodopazo.com/" ? (
-                <span className="mobile-parent-label mobile-rd-consulting">
-                  <span className="mobile-nav-mark-slot">
-                    <Image className="mobile-rd-symbol" src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized />
-                  </span>
-                  <span>Consulting</span>
-                </span>
+                <span>Consulting</span>
               ) : link.logo ? (
                 <span className="mobile-parent-label">
                   <span className="mobile-nav-mark-slot"><span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={72} height={72} unoptimized /></span></span>
