@@ -288,10 +288,10 @@ export default function PulsusFractumPage() {
                   <Link className="school-agora-reto-link" href={RETO_HREF + "/registro?lang=es"}><div className="school-agora-reto-copy"><strong>Registrarme o seguir jugando →</strong><span>Por primera vez: elegí personaje y apodo.</span></div></Link>
                 </section>
                 <section id="pulsus-board-abierto" className="pulsus-board-section" aria-labelledby="pulsus-board-abierto-titulo" tabIndex={-1} style={{ scrollMarginBlockStart: "16px" }}>
-                  <h3 id="pulsus-board-abierto-titulo">Experiencias sin clave</h3>
+                  <h3 id="pulsus-board-abierto-titulo">Juegos y experiencias sin clave</h3>
                   <div className="school-course-grid pulsus-board-grid">
                     <button type="button" onClick={() => { closePlace(); openVigilia(); }}><Miniatura kind="platos" /><small>Práctica abierta · 5 min</small><b>Vigilia I</b><em>Una experiencia de discernimiento.</em><span>Comenzar ahora →</span></button>
-                    <a href="https://radar-agencia-presencia-ludusmpa.netlify.app/" target="_blank" rel="noopener noreferrer"><Miniatura kind="radar" /><small>Juego interactivo · Abierto</small><b>Radar de Agencia</b><em>Ubicá tus fichas y observá dónde está tu atención.</em><span>Probar el juego ↗</span></a>
+                    <a href="https://radar-agencia.rociodopazo.com/" target="_blank" rel="noopener noreferrer"><Miniatura kind="radar" /><small>Juego interactivo · Abierto</small><b>Radar de Agencia</b><em>Ubicá tus fichas y observá dónde está tu atención.</em><span>Probar el juego ↗</span></a>
                   </div>
                 </section>
                 <section className="pulsus-board-section" aria-labelledby="pulsus-board-practicas">
