@@ -379,11 +379,36 @@
     @media(max-width:500px){.stage{padding:18px 14px 80px}.header{min-height:94vh;margin-bottom:44px}.universe-emblem{width:112px;margin-bottom:18px}.header-intro{line-height:1.5;gap:5px}.header::after{width:91vw;height:82vh}.header-intro-sub iframe{width:84vw!important}.ambient-toggle{right:10px;top:10px;padding:7px}.ambient-toggle .ambient-label{display:none}.site-language{left:10px;right:auto;top:10px;padding:8px 10px}.initiation-exit{left:10px;top:54px;padding:8px 10px}.card{padding:82px 20px 30px;border-radius:46% 54% 20px 20px / 82px 72px 20px 20px}.mirror-vision{width:100%;padding:7px}.evigila-glyph{width:66px;height:66px}#ch-1{padding:54px 18px 34px;border-radius:27px 9px 31px 12px}.lude-mechanism{width:72vw}.input-row{flex-direction:column;}.btn-go{width:100%;border-radius:28px;}#ch-0 .btn-go{border-radius:28px}}
     @media(prefers-reduced-motion:reduce){body::before,.header::after,.depth-plane.three{animation:none}}
  .header{padding-bottom:34px}.teaser-kicker{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;color:#E336C3;text-transform:uppercase;margin:5px 0 12px}.medal-message{max-width:460px;width:min(88vw,460px);padding:24px 18px;margin:16px auto 0;border:1px solid rgba(150,123,69,.36);border-radius:23px;background:rgba(20,9,35,.65);backdrop-filter:blur(5px);text-align:center}.medal-message strong{display:block;color:#e3c581;font-family:'Cinzel',serif;font-size:clamp(18px,4.4vw,24px);font-weight:600}.medal-message p{font:italic clamp(16px,4vw,20px)/1.4 'Crimson Text',Georgia,serif;color:#ddd8e2;margin:8px 0 12px}.medal-message .cross-threshold{display:inline-block;cursor:default;pointer-events:none;margin-top:8px;opacity:.86;color:#e3c581;font-size:10px;line-height:1.4}.header-intro-sub{max-width:100%}.header-intro-sub iframe{display:block;aspect-ratio:16/9}.medal-message{position:relative;z-index:3}@media(prefers-reduced-motion:reduce){.header,.header-intro span{animation:none;opacity:1}.universe-emblem{animation:none}}
+.ritual-fire{position:fixed;z-index:3;bottom:0;pointer-events:none;width:clamp(42px,13vw,156px);height:min(72vh,720px);overflow:visible;opacity:.78;filter:drop-shadow(0 0 16px #ad5e2977);transform-origin:bottom center}
+.ritual-fire-left{left:max(0px,calc((100vw - 840px)/2 - 112px))}.ritual-fire-right{right:max(0px,calc((100vw - 840px)/2 - 112px));transform:scaleX(-1)}
+.ritual-fire svg{width:100%;height:100%;overflow:visible}
+.ritual-fire .flame-core{transform-origin:50% 100%;animation:flameSway 5s ease-in-out infinite alternate}
+.ritual-fire .flame-wisp{transform-origin:50% 100%;animation:flameRise 4s ease-in-out infinite alternate}
+.ritual-fire-right .flame-core{animation-delay:-2s}.ritual-fire-right .flame-wisp{animation-delay:-1s}
+.ritual-fire .ember{animation:emberRise 4.8s ease-in infinite;transform-origin:center}.ritual-fire .ember:nth-of-type(2){animation-delay:-1.7s}.ritual-fire .ember:nth-of-type(3){animation-delay:-3.2s}
+@keyframes flameSway{from{transform:scaleY(.9) skewX(-3deg);opacity:.68}to{transform:scaleY(1.03) skewX(4deg);opacity:1}}
+@keyframes flameRise{from{transform:scaleY(.82) translateX(-3px);opacity:.52}to{transform:scaleY(1.08) translateX(4px);opacity:.9}}
+@keyframes emberRise{0%{transform:translateY(24px);opacity:0}25%{opacity:.85}100%{transform:translate(8px,-90px);opacity:0}}
+@media(max-width:600px){.ritual-fire{width:clamp(24px,10vw,47px);height:58vh;opacity:.7;filter:drop-shadow(0 0 9px #ad5e2966)}.ritual-fire-left{left:-4px}.ritual-fire-right{right:-4px}}
+@media(prefers-reduced-motion:reduce){.ritual-fire *{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="depth-plane one" aria-hidden="true"></div><div class="depth-plane two" aria-hidden="true"></div><div class="depth-plane three" aria-hidden="true"></div><div class="light-fissure" aria-hidden="true"></div><div class="cave-foreground" aria-hidden="true"></div>
 <a class="initiation-exit" href="/stray-sheep/universo.html" target="_top" data-es="Volver" data-en="Back">Volver</a>
+<div class="ritual-fire ritual-fire-left" aria-hidden="true"><svg viewBox="0 0 100 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="fire-outer-left" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5b237a" stop-opacity=".85"/><stop offset=".28" stop-color="#963d6d" stop-opacity=".78"/><stop offset=".62" stop-color="#b97945" stop-opacity=".86"/><stop offset="1" stop-color="#d7a96e" stop-opacity=".08"/></linearGradient><linearGradient id="fire-inner-left" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b64b88" stop-opacity=".55"/><stop offset=".26" stop-color="#edc57d"/><stop offset=".66" stop-color="#dca965" stop-opacity=".78"/><stop offset="1" stop-color="#efca87" stop-opacity=".04"/></linearGradient></defs>
+<path class="flame-core" fill="url(#fire-outer-left)" d="M7 520 C-7 450 37 419 24 365 C12 322 9 287 31 248 C52 210 38 180 49 147 C63 107 51 61 52 16 C62 61 91 96 76 153 C65 193 91 215 80 255 C63 304 91 337 81 382 C71 433 101 478 93 520Z"/>
+<path class="flame-wisp" fill="url(#fire-inner-left)" d="M29 520 C12 477 50 443 39 401 C24 353 49 320 51 285 C54 248 30 220 48 190 C66 159 62 128 59 93 C85 136 73 186 65 217 C57 257 76 290 68 328 C60 366 43 406 63 448 C75 475 68 501 71 520Z"/>
+<path class="flame-core" fill="#d8b377" fill-opacity=".48" d="M49 520 C43 488 61 458 51 430 C43 404 54 381 55 358 C64 390 62 412 59 438 C55 469 66 490 61 520Z"/>
+<g fill="#e7ba73"><circle class="ember" cx="33" cy="165" r="1.4"/><circle class="ember" cx="76" cy="285" r="1.5"/><circle class="ember" cx="50" cy="90" r="1.2"/></g></svg></div>
+<div class="ritual-fire ritual-fire-right" aria-hidden="true"><svg viewBox="0 0 100 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="fire-outer-right" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5b237a" stop-opacity=".85"/><stop offset=".28" stop-color="#963d6d" stop-opacity=".78"/><stop offset=".62" stop-color="#b97945" stop-opacity=".86"/><stop offset="1" stop-color="#d7a96e" stop-opacity=".08"/></linearGradient><linearGradient id="fire-inner-right" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b64b88" stop-opacity=".55"/><stop offset=".26" stop-color="#edc57d"/><stop offset=".66" stop-color="#dca965" stop-opacity=".78"/><stop offset="1" stop-color="#efca87" stop-opacity=".04"/></linearGradient></defs>
+<path class="flame-core" fill="url(#fire-outer-right)" d="M7 520 C-7 450 37 419 24 365 C12 322 9 287 31 248 C52 210 38 180 49 147 C63 107 51 61 52 16 C62 61 91 96 76 153 C65 193 91 215 80 255 C63 304 91 337 81 382 C71 433 101 478 93 520Z"/>
+<path class="flame-wisp" fill="url(#fire-inner-right)" d="M29 520 C12 477 50 443 39 401 C24 353 49 320 51 285 C54 248 30 220 48 190 C66 159 62 128 59 93 C85 136 73 186 65 217 C57 257 76 290 68 328 C60 366 43 406 63 448 C75 475 68 501 71 520Z"/>
+<path class="flame-core" fill="#d8b377" fill-opacity=".48" d="M49 520 C43 488 61 458 51 430 C43 404 54 381 55 358 C64 390 62 412 59 438 C55 469 66 490 61 520Z"/>
+<g fill="#e7ba73"><circle class="ember" cx="33" cy="165" r="1.4"/><circle class="ember" cx="76" cy="285" r="1.5"/><circle class="ember" cx="50" cy="90" r="1.2"/></g></svg></div>
 <main class="stage">
 <header class="header">
     <img class="universe-emblem" src="/mpa-simbolo-dorado.webp" alt="Magia para Atrevidos" />
