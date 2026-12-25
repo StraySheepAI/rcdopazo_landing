@@ -157,14 +157,14 @@ export default function Home() {
                     allowFullScreen
                   />
                   <figcaption><a href="https://www.youtube.com/watch?v=UPH-fCarrPE" target="_blank" rel="noopener noreferrer">{locale === "es" ? "Ver en YouTube" : "Watch on YouTube"} ↗</a></figcaption>
-                  <a className={styles.radarGameLink} href="https://radar-agencia.rociodopazo.com/" target="_blank" rel="noopener noreferrer">
-                    <span>{locale === "es" ? "Jugá al Radar de Agencia" : "Play the Agency Radar"}</span><span aria-hidden="true">↗</span>
-                  </a>
                 </figure>
                 <div className="rd-home-thought">
                   <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
                   <strong>{locale === "es" ? "Observá. Discerní. Elegí." : "Observe. Discern. Choose."}</strong>
                   <span className={styles.reconfigure}>{locale === "es" ? "Reconfigurá." : "Reconfigure."}</span>
+                  <a className={styles.radarGameLink} href="https://radar-agencia.rociodopazo.com/" target="_blank" rel="noopener noreferrer">
+                    <span>{locale === "es" ? "Jugá al Radar de Agencia" : "Play the Agency Radar"}</span><span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
 
