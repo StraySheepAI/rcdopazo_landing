@@ -14,3 +14,5 @@
 .card .mail{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#e4cc99;font-size:.85rem}
 .card a:focus-visible{outline:2px solid #f0bad5;outline-offset:3px}
 @media(max-width:340px){.actions{grid-template-columns:1fr}}
+
+.actions{grid-template-columns:1fr}.actions a:nth-child(2){background:transparent;color:#d6eccf;border-color:#7db58355}.note{font-size:.74rem;color:#cfc0d3;margin:12px 0 0}.qrEntry{margin:18px auto 8px;width:min(100%,244px);padding:9px;border:1px solid #967b45;border-radius:14px;background:linear-gradient(155deg,#3b2451,#1c1029);box-shadow:0 0 26px #b98ae033}.qrEntry svg{display:block;width:100%;height:auto;border-radius:5px;background:#fff}.qrEntry figcaption{font-size:.75rem;padding-top:8px;color:#e4cc99}.qrLink{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline!important;text-underline-offset:4px;color:#f0bad5!important;font-size:.86rem}.qrRule{height:1px;width:60%;margin:18px auto 0;background:linear-gradient(90deg,transparent,#e4cc99,transparent)}
