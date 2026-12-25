@@ -316,6 +316,7 @@ canvas#universe {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
+  .initiation-coming-soon{cursor:default;opacity:.78;display:inline-flex;pointer-events:none;line-height:1.35}
 </style>
 </head>
 <body>
@@ -341,11 +342,11 @@ canvas#universe {
 
       <div class="gate-sep"></div>
 
-      <div class="gate-invite" data-es="Está muy lejos. Y la única forma de llegar<br>es <strong>jugando</strong>.<br><br>No cualquiera se atreve.<br>Pero si vos sí — hay una iniciación esperándote." data-en="It is far away. And the only way to reach it<br>is by <strong>playing</strong>.<br><br>Not everyone dares.<br>But if you do—an initiation is waiting for you.">
+      <div class="gate-invite" data-es="Está muy lejos. Y la única forma de llegar<br>es <strong>jugando</strong>.<br><br>No cualquiera se atreve.<br>Pero si vos sí — pronto habrá una iniciación esperándote." data-en="It is far away. And the only way to reach it<br>is by <strong>playing</strong>.<br><br>Not everyone dares.<br>But if you do—an initiation will be waiting for you soon.">
         Está muy lejos. Y la única forma de llegar<br/>
         es <strong>jugando</strong>.<br/><br/>
         No cualquiera se atreve.<br/>
-        Pero si vos sí — hay una iniciación esperándote.
+        Pero si vos sí — pronto habrá una iniciación esperándote.
       </div>
 
       <div class="gate-btn-wrap">
@@ -367,9 +368,9 @@ canvas#universe {
       </div>
       <div class="threshold-confirm" id="threshold-confirm">
         <p data-es="¿Estás seguro?<br><strong>Una vez que ves, no podés desver.</strong>" data-en="Are you sure?<br><strong>Once you see, you cannot unsee.</strong>">¿Estás seguro?<br/><strong>Una vez que ves, no podés desver.</strong></p>
-        <a href="/reto" class="btn-dare" target="_top">
-          <span class="btn-dare-text" data-es="Me atrevo →" data-en="I dare →">Me atrevo →</span>
-        </a>
+        <span class="btn-dare initiation-coming-soon" role="status">
+          <span class="btn-dare-text" data-es="Próximamente · Iniciación" data-en="Coming soon · Initiation">Próximamente · Iniciación</span>
+        </span>
       </div>
     </div>
 
