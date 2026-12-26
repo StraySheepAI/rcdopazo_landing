@@ -9,6 +9,7 @@ import type { StorefrontLinks, StorefrontCatalog } from "./storefront-data";
 import styles from "./storefront.module.css";
 
 const bookPage = "https://queembolebook.magiaparaatrevidos.com/";
+const printedBookCheckout = "https://www.mercadolibre.com.ar/que-embole-rc-dopazo/up/MLAU5280073228";
 
 const copy = {
   es: {
@@ -24,7 +25,7 @@ const copy = {
     viewDetails: "Ver detalles",
     rotateBook: "Girar el libro",
     bookFormat: "Ebook",
-    bookWorkFormat: "Libro",
+    bookWorkFormat: "Experiencia interactiva",
     editionsLabel: "Elegí tu edición",
     editionsList: "Ebook · Libro impreso",
     viewEditions: "Ver ediciones",
@@ -36,7 +37,7 @@ const copy = {
     physical: "Ediciones físicas",
     curated: "Recomendados",
     featureLabel: "01 / Obra propia · Ebook",
-    featureDesc: "¿Qué pasa cuando la rutina que te da seguridad empieza a quedarte chica? Un libro para mirar de nuevo lo que hacés en automático.",
+    featureDesc: "¿Qué pasa cuando la rutina que te da seguridad empieza a quedarte chica? Una experiencia narrativa, lúdica e interactiva del sistema Magia para Atrevidos para mirar de nuevo lo que hacés en automático.",
     courseTitle: "Cursos en mi Campus",
     courseDesc: "Los cursos que sumemos a la tienda se van a cursar en mi Campus. Todavía no hay inscripciones habilitadas desde acá.",
     featureStatus: "La compra digital todavía no está habilitada.",
@@ -45,10 +46,12 @@ const copy = {
     ebookDelivery: "Pago seguro por Hotmart. Recibís el acceso por email al confirmarse la compra.",
     bookLabel: "Portada de ¡Qué Embole!, de Rocío Dopazo",
     physicalLead: "Para leer en papel, barajar y volver a abrir.",
-    physicalStatus: "La venta online de ediciones físicas todavía no está habilitada.",
+    physicalStatus: "El mazo Tarot EVIGILA todavía no tiene compra online habilitada.",
     physicalLink: "Ir a la tienda de físicos",
+    printedCheckout: "Comprar en Mercado Libre",
+    printedDelivery: "Compra protegida y envío gratis a través de Mercado Libre.",
     paperback: "Edición impresa",
-    paperbackDetail: "La edición en papel del libro.",
+    paperbackDetail: "Edición física de la experiencia, con acceso a su universo digital interactivo.",
     tarot: "Tarot EVIGILA",
     tarotDetail: "Un mazo ilustrado del universo Magia para Atrevidos.",
     curatedBrand: "Selección de Rocío",
@@ -61,7 +64,7 @@ const copy = {
     curatedStatus: "Todavía no hay recomendaciones publicadas.",
     how: "Cómo funciona la tienda",
     howDigital: "Si comprás un digital en Hotmart, el acceso llega al correo que usaste al pagar.",
-    howPhysical: "Cuando estén habilitados, los envíos y medios de pago de los físicos se consultan en Tiendanube.",
+    howPhysical: "La edición física de ¡Qué Embole! se compra en Mercado Libre. Ahí podés consultar las opciones de pago y entrega.",
     howCurated: "Si una ficha lleva a otro vendedor, lo vas a ver antes de salir. Si el enlace es de afiliación y puedo cobrar una comisión, lo voy a indicar en esa ficha.",
   },
   en: {
@@ -77,7 +80,7 @@ const copy = {
     viewDetails: "View details",
     rotateBook: "Rotate the book",
     bookFormat: "Ebook",
-    bookWorkFormat: "Book",
+    bookWorkFormat: "Interactive experience",
     editionsLabel: "Choose your edition",
     editionsList: "Ebook · Print book",
     viewEditions: "View editions",
@@ -89,7 +92,7 @@ const copy = {
     physical: "Physical editions",
     curated: "Recommendations",
     featureLabel: "01 / Original work · Ebook",
-    featureDesc: "What happens when the routine that makes you feel safe starts to feel too small? A book about taking a fresh look at the things you do on autopilot.",
+    featureDesc: "What happens when the routine that makes you feel safe starts to feel too small? A narrative, playful and interactive experience from the Magia para Atrevidos system that invites you to take a fresh look at the things you do on autopilot.",
     courseTitle: "Courses in my Campus",
     courseDesc: "Courses added to the shop will be taken in my Campus. Enrollment is not open here yet.",
     featureStatus: "The ebook is not available to buy here yet.",
@@ -98,10 +101,12 @@ const copy = {
     ebookDelivery: "Secure payment via Hotmart. Access arrives by email once payment is confirmed.",
     bookLabel: "Cover of ¡Qué Embole! by Rocío Dopazo",
     physicalLead: "To read on paper, shuffle and revisit.",
-    physicalStatus: "Online sales for physical editions are not open yet.",
+    physicalStatus: "Online orders for the EVIGILA Tarot deck are not open yet.",
     physicalLink: "Shop physical editions",
+    printedCheckout: "Buy on Mercado Libre",
+    printedDelivery: "Protected purchase and free shipping through Mercado Libre.",
     paperback: "Print edition",
-    paperbackDetail: "The book in print.",
+    paperbackDetail: "The physical edition of the experience, with access to its interactive digital universe.",
     tarot: "EVIGILA Tarot",
     tarotDetail: "An illustrated deck from the Magia para Atrevidos universe.",
     curatedBrand: "Rocío’s selection",
@@ -114,7 +119,7 @@ const copy = {
     curatedStatus: "No recommendations have been published yet.",
     how: "How the shop works",
     howDigital: "If you buy a digital product through Hotmart, access is sent to the email address you used at checkout.",
-    howPhysical: "Once physical sales open, you’ll find shipping and payment options on Tiendanube.",
+    howPhysical: "The print edition of ¡Qué Embole! is sold through Mercado Libre, where you can check payment and delivery options.",
     howCurated: "I’ll tell you when a product takes you to another seller. If a link is an affiliate link and I may earn a commission, I’ll say so on the product page.",
   },
 };
@@ -256,9 +261,9 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                     : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
                 </> : <>
                   <p className={styles.bodyCopy}>{t.paperbackDetail}</p>
-                  {links.physicalStore
-                    ? <a href={links.physicalStore} className={styles.primary}>{t.physicalLink}<span aria-hidden="true">↗</span></a>
-                    : <p className={styles.status}><span aria-hidden="true" />{t.physicalStatus}</p>}
+                  <p className={styles.editionPrice}>ARS $49.900</p>
+                  <a href={printedBookCheckout} className={styles.primary}>{t.printedCheckout}<span aria-hidden="true">↗</span></a>
+                  <p className={styles.bodyCopy}>{t.printedDelivery}</p>
                 </>}
                 <a className={styles.secondary} href={bookPage}>{t.bookPageLabel}<span aria-hidden="true">↗</span></a>
               </div>
@@ -290,7 +295,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                 <div className={styles.productImage}>
                   <Image src="/book-cover.jpg" fill sizes="136px" alt="" />
                 </div>
-                <div><p className={styles.byline}>{t.paperback}</p><h3 lang="es">¡Qué Embole!</h3><p>{t.paperbackDetail}</p></div>
+                <div><p className={styles.byline}>{t.paperback}</p><h3 lang="es">¡Qué Embole!</h3><p>{t.paperbackDetail}</p><p>ARS $49.900</p><a href={printedBookCheckout} className={styles.secondary}>{t.printedCheckout}<span aria-hidden="true">↗</span></a></div>
               </article>
               <article className={styles.product} id="tarot-evigila">
                 <div className={styles.productImage}>
