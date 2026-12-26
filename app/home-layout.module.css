@@ -507,3 +507,21 @@
   .hero .intro :global(.rd-home-thought) > :is(p,strong),
   .hero .intro :global(.rd-home-thought) > .reconfigure {font-size:clamp(1.22rem,5.1vw,1.45rem)}
 }
+
+/* V10.2 desktop correction: the choices occupy the open space beneath the
+   question, alongside the existing portrait. Mobile and visual tokens stay intact. */
+@media(min-width:1001px){
+  .layout{grid-template-areas:"intro visual" "access visual" "presentation triad" "method method";row-gap:clamp(22px,2.2vw,34px)}
+  .hero .intro:not(.presentation){align-self:start}
+  .visual{align-self:stretch;height:100%;min-height:clamp(540px,48vw,680px)}
+  .hero .visual :global(.hero-portrait){inset:0 0 2% -8%}
+  .hero .visual :global(.hero-portrait) :global(.hero-signature){right:3%;bottom:3%;width:28%}
+  .hero .access{align-self:start;padding-top:14px}
+  .accessHeading{margin:0 0 14px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .choice{padding:12px;gap:8px;border-radius:18px}
+  .choice:first-child{grid-column:1/-1}
+  .choice :global(.button){min-height:54px;padding:10px 12px}
+  .whatsapp{padding-block:4px;min-height:32px}
+  .organizationLink{margin-top:12px}
+}
