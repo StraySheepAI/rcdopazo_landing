@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type PointerEvent } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
@@ -41,6 +41,8 @@ const copy = {
     courseDesc: "Los cursos que sumemos a la tienda se van a cursar en mi Campus. Todavía no hay inscripciones habilitadas desde acá.",
     featureStatus: "La compra digital todavía no está habilitada.",
     featureLink: "Comprar ebook en Hotmart",
+    ebookIncludes: "PDF en español · 123 páginas · 8 experiencias interactivas · Bitácora de Transmutación incluida.",
+    ebookDelivery: "Pago seguro por Hotmart. Recibís el acceso por email al confirmarse la compra.",
     bookLabel: "Portada de ¡Qué Embole!, de Rocío Dopazo",
     physicalLead: "Para leer en papel, barajar y volver a abrir.",
     physicalStatus: "La venta online de ediciones físicas todavía no está habilitada.",
@@ -92,6 +94,8 @@ const copy = {
     courseDesc: "Courses added to the shop will be taken in my Campus. Enrollment is not open here yet.",
     featureStatus: "The ebook is not available to buy here yet.",
     featureLink: "Buy the ebook on Hotmart",
+    ebookIncludes: "Spanish-language PDF · 123 pages · 8 interactive experiences · Transmutation Journal included.",
+    ebookDelivery: "Secure payment via Hotmart. Access arrives by email once payment is confirmed.",
     bookLabel: "Cover of ¡Qué Embole! by Rocío Dopazo",
     physicalLead: "To read on paper, shuffle and revisit.",
     physicalStatus: "Online sales for physical editions are not open yet.",
@@ -114,6 +118,13 @@ const copy = {
     howCurated: "I’ll tell you when a product takes you to another seller. If a link is an affiliate link and I may earn a commission, I’ll say so on the product page.",
   },
 };
+
+function checkoutLink(base: string | null, channel: string): string | null {
+  if (!base) return null;
+  const url = new URL(base);
+  url.searchParams.set("sck", channel === "direct" ? "rd-store" : "rd-store-" + channel);
+  return url.href;
+}
 
 function setBookTilt(event: PointerEvent<HTMLButtonElement>) {
   if (event.pointerType === "touch" || !window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
@@ -150,6 +161,12 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
   const t = copy[locale];
   const [rotated, setRotated] = useState(false);
   const [bookEdition, setBookEdition] = useState<"ebook" | "print">("ebook");
+  const [channel, setChannel] = useState("direct");
+  useEffect(() => {
+    const candidate = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase();
+    if (candidate && ["instagram", "linkedin", "whatsapp", "email", "facebook", "youtube"].includes(candidate)) setChannel(candidate);
+  }, []);
+  const ebookCheckout = checkoutLink(links.ebook, channel);
 
   return (
     <>
@@ -232,9 +249,10 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               </div>
               <div className={styles.featureActions} aria-live="polite">
                 {bookEdition === "ebook" ? <>
+                  <p className={styles.bodyCopy}>{t.ebookIncludes}</p>
                   <p className={styles.editionPrice}>ARS $33.000</p>
-                  {links.ebook
-                    ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
+                  {ebookCheckout
+                    ? <><a href={ebookCheckout} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a><p className={styles.bodyCopy}>{t.ebookDelivery}</p></>
                     : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
                 </> : <>
                   <p className={styles.bodyCopy}>{t.paperbackDetail}</p>
