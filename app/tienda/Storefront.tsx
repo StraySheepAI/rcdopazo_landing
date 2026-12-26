@@ -13,8 +13,8 @@ const bookPage = "https://queembolebook.magiaparaatrevidos.com/";
 const copy = {
   es: {
     nav: "Explorar la tienda",
-    eyebrow: "Tienda · Rocío Dopazo",
-    lead: "Tienda Rocío Dopazo",
+    eyebrow: "Creaciones y curaduría",
+    lead: "Rocío Dopazo Store",
     intro: "Libros, cartas y cursos. Encontrá mis creaciones y una selección de productos que recomiendo.",
     explore: "Ver catálogo",
     jumpBook: "Conocé el e-book",
@@ -24,6 +24,10 @@ const copy = {
     viewDetails: "Ver detalles",
     rotateBook: "Girar el libro",
     bookFormat: "Ebook",
+    bookWorkFormat: "Libro",
+    editionsLabel: "Elegí tu edición",
+    editionsList: "Ebook · Libro impreso",
+    viewEditions: "Ver ediciones",
     printedFormat: "Libro impreso",
     tarotFormat: "Mazo físico",
     ebookBadge: "Compra aún no habilitada",
@@ -46,9 +50,9 @@ const copy = {
     tarot: "Tarot EVIGILA",
     tarotDetail: "Un mazo ilustrado del universo Magia para Atrevidos.",
     curatedBrand: "Selección de Rocío",
-    curatedLead: "Por qué lo elegí",
+    curatedLead: "Mi top 3 de libros recomendados",
     curatedDesc: "Acá vas a encontrar obras de otras personas, elegidas por lo que me hicieron ver, pensar o probar. Algunas van a venir con un video en el que te cuente por qué las recomiendo.",
-    curatedSeller: "Ver en la tienda del vendedor",
+    curatedSeller: "Ver edición",
     curatedVideo: "Ver por qué lo elegí",
     affiliateNote: "Enlace de afiliación: puedo recibir una comisión si comprás.",
     courseInfo: "Conocer el curso",
@@ -60,8 +64,8 @@ const copy = {
   },
   en: {
     nav: "Browse the shop",
-    eyebrow: "Shop · Rocío Dopazo",
-    lead: "Rocío Dopazo Shop",
+    eyebrow: "Creations and curation",
+    lead: "Rocío Dopazo Store",
     intro: "Books, cards and courses. Find my own work and a selection of products I recommend.",
     explore: "Browse the catalog",
     jumpBook: "Explore the ebook",
@@ -71,6 +75,10 @@ const copy = {
     viewDetails: "View details",
     rotateBook: "Rotate the book",
     bookFormat: "Ebook",
+    bookWorkFormat: "Book",
+    editionsLabel: "Choose your edition",
+    editionsList: "Ebook · Print book",
+    viewEditions: "View editions",
     printedFormat: "Print book",
     tarotFormat: "Physical deck",
     ebookBadge: "Checkout not open yet",
@@ -93,9 +101,9 @@ const copy = {
     tarot: "EVIGILA Tarot",
     tarotDetail: "An illustrated deck from the Magia para Atrevidos universe.",
     curatedBrand: "Rocío’s selection",
-    curatedLead: "Why I chose it",
+    curatedLead: "My top 3 recommended books",
     curatedDesc: "Here I’ll share work by others that made me notice, think about or try something different. Some recommendations will come with a short video on why I picked them.",
-    curatedSeller: "View on the seller’s site",
+    curatedSeller: "View edition",
     curatedVideo: "Watch why I chose it",
     affiliateNote: "Affiliate link: I may earn a commission if you buy.",
     courseInfo: "Explore the course",
@@ -141,6 +149,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
   const { locale } = useLanguage();
   const t = copy[locale];
   const [rotated, setRotated] = useState(false);
+  const [bookEdition, setBookEdition] = useState<"ebook" | "print">("ebook");
 
   return (
     <>
@@ -150,12 +159,15 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
           <div className={styles.wrap}>
             <div className={styles.heroGrid}>
               <div className={styles.heroCopy}>
+                <h1 id="store-title" className={styles.storeBrandLockup} aria-label={t.lead}>
+                  <Image className={styles.storeBrand} src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized priority />
+                  <span>STORE</span>
+                </h1>
                 <p className={styles.eyebrow}><span aria-hidden="true" />{t.eyebrow}</p>
-                <h1 id="store-title">{t.lead}</h1>
                 <p className={styles.intro}>{t.intro}</p>
                 <div className={styles.heroActions}>
                   <a className={styles.primary} href="#catalogo">{t.explore}<span aria-hidden="true">↓</span></a>
-                  <a className={styles.textLink} href="#digitales">{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
+                  <a className={styles.textLink} href="#digitales" onClick={() => setBookEdition("ebook")}>{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
                 </div>
               </div>
               <div className={styles.art}>
@@ -184,7 +196,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               </div>
             </div>
             <nav className={styles.index} aria-label={t.nav}>
-              <a href="#digitales"><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
+              <a href="#digitales" onClick={() => setBookEdition("ebook")}><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
               <a href="#fisicos"><span aria-hidden="true">02</span><strong>{t.physical}</strong><span aria-hidden="true">↘</span></a>
               <a href="#recomendados"><span aria-hidden="true">03</span><strong>{t.curated}</strong><span aria-hidden="true">↘</span></a>
             </nav>
@@ -197,8 +209,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               <div><p className={styles.eyebrow}><span aria-hidden="true"/>{t.catalog}</p><h2 id="catalog-title">{t.featured}</h2></div>
             </div>
             <div className={styles.catalogGrid}>
-              <CatalogCard title="¡Qué Embole!" format={t.bookFormat} image="/book-cover.jpg" href="#digitales" view={t.viewDetails} status={links.ebook ? undefined : t.ebookBadge} />
-              <CatalogCard title="¡Qué Embole!" format={t.printedFormat} image="/book-cover.jpg" href="#edicion-impresa" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
+              <CatalogCard title="¡Qué Embole!" format={t.bookWorkFormat} image="/book-cover.jpg" href="#digitales" view={t.viewEditions} status={t.editionsList} />
               <CatalogCard title={t.tarot} format={t.tarotFormat} image="/portfolio-creativo/tarot-product-deck.png" href="#tarot-evigila" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
             </div>
           </section>
@@ -208,14 +219,29 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 54vw, 235px" alt={t.bookLabel} />
             </div>
             <div className={styles.featureContent}>
-              <p className={styles.eyebrow}><span aria-hidden="true"/>{t.featureLabel}</p>
+              <p className={styles.eyebrow}><span aria-hidden="true"/>{locale === "es" ? "01 / Obra propia" : "01 / Original work"}</p>
               <h2 id="feature-title" lang="es">¡Qué Embole!</h2>
               <p className={styles.byline}>Vol. I · Magia para Atrevidos</p>
               <p className={styles.bodyCopy}>{t.featureDesc}</p>
-              <div className={styles.featureActions}>
-              {links.ebook
-                ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
-                : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
+              <div className={styles.editionPicker} role="group" aria-label={t.editionsLabel}>
+                <p className={styles.byline}>{t.editionsLabel}</p>
+                <div>
+                  <button type="button" aria-pressed={bookEdition === "ebook"} onClick={() => setBookEdition("ebook")}>{t.bookFormat}</button>
+                  <button type="button" aria-pressed={bookEdition === "print"} onClick={() => setBookEdition("print")}>{t.printedFormat}</button>
+                </div>
+              </div>
+              <div className={styles.featureActions} aria-live="polite">
+                {bookEdition === "ebook" ? <>
+                  <p className={styles.editionPrice}>ARS $33.000</p>
+                  {links.ebook
+                    ? <a href={links.ebook} className={styles.primary}>{t.featureLink}<span aria-hidden="true">↗</span></a>
+                    : <p className={styles.status}><span aria-hidden="true" />{t.featureStatus}</p>}
+                </> : <>
+                  <p className={styles.bodyCopy}>{t.paperbackDetail}</p>
+                  {links.physicalStore
+                    ? <a href={links.physicalStore} className={styles.primary}>{t.physicalLink}<span aria-hidden="true">↗</span></a>
+                    : <p className={styles.status}><span aria-hidden="true" />{t.physicalStatus}</p>}
+                </>}
                 <a className={styles.secondary} href={bookPage}>{t.bookPageLabel}<span aria-hidden="true">↗</span></a>
               </div>
             </div>
@@ -279,8 +305,9 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
             </div>
           </section>
 
-          {catalog.curated.length > 0 && <div className={styles.editorialGrid}>
-            {catalog.curated.map((pick) => <article className={styles.editorialCard} key={pick.id}>
+          {catalog.curated.length > 0 && <div className={styles.picksGrid}>
+            {catalog.curated.map((pick) => <article className={`${styles.editorialCard} ${styles.pickCard}`} key={pick.id}>
+              {pick.coverUrl && <a className={styles.pickCover} href={pick.sellerUrl} rel={pick.affiliate ? "sponsored" : undefined} aria-label={t.curatedSeller+": "+pick.title}><img src={pick.coverUrl} alt={locale === "es" ? `Portada de ${pick.title}` : `Cover of ${pick.title}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" /></a>}
               <p className={styles.byline}>{pick.creator}</p>
               <h3>{pick.title}</h3>
               <p>{pick.reason[locale]}</p>

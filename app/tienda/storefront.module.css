@@ -206,3 +206,63 @@
 .featureActions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
 @media(max-width:540px){.featureActions{align-items:flex-start;flex-direction:column}}
 @media(forced-colors:active){.feature{background:Canvas}.store .primary,.format{border:1px solid ButtonText}}
+
+/* Personal storefront identity; gold and deep violet, rose only as light accents. */
+.store .hero h1.storeBrandLockup{display:flex;flex-direction:column;align-items:center;justify-content:center;width:max-content;max-width:100%;margin:0 0 1.25rem;line-height:1;letter-spacing:normal;text-align:center}
+.storeBrand{display:block;width:clamp(136px,17vw,218px);height:auto;object-fit:contain;margin:0;filter:drop-shadow(0 0 12px rgba(188,152,84,.2))}
+.storeBrandLockup span{display:block;font-family:var(--shop-serif);font-size:clamp(1.35rem,2.5vw,2.3rem);font-weight:600;letter-spacing:.31em;padding-left:.31em;color:#e9ca8e;text-shadow:0 2px 8px rgba(20,8,12,.45);margin-top:.12rem}
+.heroCopy .eyebrow+.intro{margin-top:.7rem}
+.store .primary,.store .catalogInfo .secondary{background:linear-gradient(135deg,#bc9854 0%,#e9ca8e 48%,#bc9854 76%,#967B45 100%);border-color:#e9ca8e;color:#160d06;box-shadow:inset 0 1px 0 #ffffff48,0 5px 18px #0005}
+.store .primary:hover,.store .catalogInfo .secondary:hover{background:linear-gradient(135deg,#bc9854,#efcb83 48%,#bc9854);box-shadow:0 0 0 2px rgba(188,152,84,.28)}
+
+.store{--shop-accent:#e9ca8e;--shop-metal-ink:#e9ca8e;--shop-line:rgba(188,152,84,.36);background:radial-gradient(ellipse at 65% 0%,rgba(72,34,100,.22),transparent 42%),radial-gradient(ellipse at 20% 22%,rgba(214,90,159,.12),transparent 42%),#100716}
+.hero{background:radial-gradient(ellipse at 78% 42%,rgba(102,44,100,.46),transparent 55%),radial-gradient(ellipse at 15% 95%,rgba(214,90,159,.16),transparent 44%),#100716}
+.store :is(.eyebrow,.byline,.index a span),.store .textLink,.rotateHint>span,.course span{color:#e9ca8e}
+.index a:hover,.index a:focus-visible{background:rgba(188,152,84,.10)}
+.catalogArt,.feature{background:radial-gradient(ellipse at 47% 25%,rgba(103,45,98,.40),#1b1024 81%)}
+.feature{border:1px solid var(--shop-line);border-top:2px solid #bc9854}
+.format{color:#e9ca8e;background:#1b1024;border-color:#bc9854}
+.curated{background:radial-gradient(ellipse at 81% 48%,rgba(79,38,102,.23),transparent 70%)}
+
+/* The site header is fixed at 82px. Leave actual space for it on all widths. */
+.store{padding-top:82px}
+.catalogGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editionPicker{display:grid;gap:.55rem;margin:1rem 0 1.1rem}
+.editionPicker>div{display:flex;gap:.65rem;flex-wrap:wrap}
+.editionPicker button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;border-radius:4px;border:1px solid rgba(188,152,84,.7);background:#211326;color:#e9ca8e;padding:.65rem 1.15rem;cursor:pointer}
+.editionPicker button[aria-pressed=true]{background:linear-gradient(135deg,#bc9854,#e9ca8e 48%,#bc9854);color:#160d06;border-color:#e9ca8e}
+.editionPicker button:focus-visible{outline:2px solid #e9ca8e;outline-offset:3px}
+.featureActions .editionPrice{width:100%;font-size:1.5rem;color:#e9ca8e;font-weight:700}
+.featureActions .bodyCopy{margin:0;width:100%}
+@media(max-width:540px){.catalogGrid{grid-template-columns:1fr}}
+
+/* Contrast by degree: reading and learning are light surfaces, the catalog is deep violet. */
+.feature{background:radial-gradient(ellipse at 16% 40%,#fffaf1 0%,#f3e8d8 60%,#e6d6c3 100%);border:1px solid #c5a370;border-top:2px solid #bc9854;color:#2b1931}
+.feature :is(h2,.bodyCopy,.status){color:#38273a}
+.store .feature :is(.eyebrow,.byline),.featureActions .editionPrice{color:#71542a}
+.feature .status span{background:#967b45}
+.feature .editionPicker button:not([aria-pressed=true]){background:#fbf5ec;color:#5b452c;border-color:#ab8953}
+.feature .editionPicker button:focus-visible{outline-color:#71542a}
+.store .feature .secondary{background:transparent;color:#493622;border-color:#a78953}
+.course{background:linear-gradient(110deg,#f5eddf,#eadfcd);color:#37243c;border-color:#ba9c6a}
+.course p{color:#594759}
+.course span{color:#967b45}
+.course .editorialCard{background:#f8f0e5;color:#38273a;border-color:#c8b18c}
+.course .editorialCard :is(h3,h4,p){color:#38273a}
+.store .course .secondary{color:#493622;background:#f9f0e1;border-color:#a78953}
+.curated{background:radial-gradient(ellipse at 85% 48%,rgba(219,185,112,.25),transparent 72%),linear-gradient(120deg,#36263b,#241728 68%,#483841);border:1px solid rgba(188,152,84,.60);border-radius:6px}
+.curated h2{color:#efcf91}
+.curatedArt{color:#dfbc7d}
+
+/* The first three recommended titles: actual cover images, never fabricated artwork. */
+.picksGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2vw,1.25rem);margin:1rem 0 2.5rem}
+.pickCard{display:flex;flex-direction:column;align-items:flex-start;padding:1rem;min-width:0;border-radius:5px;background:linear-gradient(155deg,#37283a,#241728 76%);border-color:#967b457d}
+.pickCard .pickCover{width:100%;height:clamp(10rem,19vw,16.2rem);display:grid;place-items:center;padding:.7rem;margin:0 0 .7rem;border-radius:3px;background:radial-gradient(ellipse at 50% 30%,#69534558,#170d1f 80%)}
+.pickCover img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .5rem .75rem #0008)}
+.pickCard .secondary{margin-top:auto;align-self:flex-start}
+.pickCard>p:not(.byline){margin-bottom:1rem}
+@media(max-width:740px){.picksGrid{grid-template-columns:1fr}.pickCard{display:grid;grid-template-columns:minmax(90px,.36fr) minmax(0,1fr);column-gap:1rem;align-items:start}.pickCard .pickCover{grid-row:1/span 4;height:9rem;margin:0}.pickCard .secondary{justify-self:start}.pickCard h3{margin-top:0}}
+
+/* Keep portrait-oriented publisher covers inside their fixed-size gallery slots. */
+.pickCard .pickCover{position:relative;overflow:hidden;min-height:0}
+.pickCard .pickCover img{position:absolute;inset:.7rem;width:calc(100% - 1.4rem);height:calc(100% - 1.4rem);min-height:0;max-height:calc(100% - 1.4rem);object-fit:contain}
