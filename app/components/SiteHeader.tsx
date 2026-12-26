@@ -14,6 +14,15 @@ type NavItem = {
   children?: NavItem[];
 };
 
+function StoreGlyph() {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 8h14l1.2 12H3.8L5 8Z" />
+      <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+    </svg>
+  );
+}
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
@@ -58,10 +67,10 @@ export function SiteHeader() {
       kind: "text",
       children: [
         { href: "/obras", label: locale === "es" ? "Ver obras" : "View works" },
-        { href: "/tienda", label: locale === "es" ? "Tienda" : "Shop" },
         { href: `https://portfolio.rociodopazo.com/creativo?lang=${locale}`, label: locale === "es" ? "Portfolio creativo" : "Creative portfolio" },
       ],
     },
+    { href: "/tienda", label: locale === "es" ? "Tienda" : "Shop" },
     { href: "/#sobre", label: t.nav.sobreRC },
     { href: "/#contacto", label: t.nav.contacto },
   ];
@@ -122,8 +131,8 @@ export function SiteHeader() {
                 </div>
               </div>
             ) : (
-              <Link className={link.logo ? "nav-direct-branded" : undefined} href={link.href}>
-                {link.href === "https://consulting.rociodopazo.com/" ? (
+              <Link className={link.href === "/tienda" ? "nav-store-entry" : link.logo ? "nav-direct-branded" : undefined} href={link.href}>
+                {link.href === "/tienda" ? <><StoreGlyph /><span>{link.label}</span></> : link.href === "https://consulting.rociodopazo.com/" ? (
                   <span>Consulting</span>
                 ) : <>{link.logo && <span className="nav-direct-frame"><Image className="nav-direct-mark" src={link.logo} alt="" width={54} height={54} unoptimized /></span>}{link.label}</>}
               </Link>
@@ -184,8 +193,8 @@ export function SiteHeader() {
               )}
             </div>
           ) : (
-            <Link className={link.logo ? "mobile-nav-branded-link" : undefined} href={link.href} onClick={closeMobileMenu}>
-              {link.href === "https://consulting.rociodopazo.com/" ? (
+            <Link className={link.href === "/tienda" ? "nav-store-entry" : link.logo ? "mobile-nav-branded-link" : undefined} href={link.href} onClick={closeMobileMenu}>
+              {link.href === "/tienda" ? <><StoreGlyph /><span>{link.label}</span></> : link.href === "https://consulting.rociodopazo.com/" ? (
                 <span>Consulting</span>
               ) : link.logo ? (
                 <span className="mobile-parent-label">
