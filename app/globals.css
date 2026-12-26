@@ -2440,3 +2440,10 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
  .nav-shell .rd-mobile-menu .rd-nav-brand{color:var(--gold-bright);font-size:1.15rem}
 }
 @media(max-width:340px){.nav-shell .brand{gap:4px}.nav-shell .nav-inner{width:calc(100% - 18px);gap:4px}.nav-shell .brand-name{font-size:.67rem;letter-spacing:.055em}.nav-shell .rd-mobile-shop{min-width:29px}.nav-shell .nav-mobile-tools{gap:3px}}
+
+/* V10.1 — Warm editorial neutral, scoped to the personal home.
+   Brand gold, rose, labels, titles, CTA colors and the original artwork stay intact. */
+.rd-personal-home { --rd-editorial-copy: #D8D0CE; }
+.rd-personal-home :is(.book-body, .contact-card strong, #notas .note-card p:not(.note-kicker), .rd-portal-peek p) {
+  color: var(--rd-editorial-copy);
+}

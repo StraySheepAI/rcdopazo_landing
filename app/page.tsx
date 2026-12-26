@@ -86,7 +86,7 @@ export default function Home() {
       <CosmicMotion />
       <SiteHeader />
 
-      <main id="top" ref={mainRef}>
+      <main id="top" className="rd-personal-home" ref={mainRef}>
         {/* HERO — ArchitectureField integrado como representación visual
             de "Hacer visible la configuración invisible." (id="universo"
             se mantiene porque el botón "Explorar el universo" ya apuntaba
