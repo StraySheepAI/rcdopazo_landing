@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" fill="none">
+ <defs><radialGradient id="bg"><stop stop-color="#4c2455"/><stop offset="1" stop-color="#13061f"/></radialGradient><linearGradient id="gold"><stop stop-color="#9b7442"/><stop offset=".48" stop-color="#f5d798"/><stop offset="1" stop-color="#9b7442"/></linearGradient></defs>
+ <rect width="720" height="500" rx="32" fill="url(#bg)"/><g transform="translate(360 250)">
+ <circle r="190" stroke="#b49169" stroke-opacity=".45" stroke-dasharray="3 7"/><circle r="144" stroke="#b59575" stroke-width="1.5"/><circle r="93" stroke="url(#gold)" stroke-width="2"/><circle r="42" stroke="#efc991" stroke-width="1.5"/>
+ <path d="M0 0V-190M0 0l164.5 95M0 0l-164.5 95" stroke="#e6c58b" stroke-opacity=".42"/><path d="M0 0L-133-66A149 149 0 0 1 35-144Z" fill="#ecba9b" fill-opacity=".07"/>
+ <circle cx="0" cy="-93" r="8" fill="#efcb83"/><circle cx="125" cy="72" r="7" fill="#d884bd"/><circle cx="-165" cy="95" r="6" fill="#a7a0d2"/>
+ <circle r="12" fill="#7f4f68" stroke="#e8c68b"/><circle r="4" fill="#fff3cc"/></g>
+ <path d="M52 56h35m-17.5-17.5v35M633 445h35m-17.5-17.5v35" stroke="#c59d67" stroke-opacity=".65"/></svg>

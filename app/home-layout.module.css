@@ -15,10 +15,10 @@
 .hero .visual :global(.hero-portrait)::after { background: linear-gradient(0deg,rgba(16,2,26,.65),transparent 54%); z-index: 1; }
 .hero .visual :global(.hero-portrait) :global(.hero-signature) { right: 2%; bottom: 0; width: 35%; }
 .hero .visual :global(.hero-field) { position: absolute; left: -7%; bottom: -1%; z-index: 2; width: 101%; height: 67%; margin: 0; transform: none; }
-.access { grid-area: access; min-width: 0; border-top: 1px solid rgba(179,143,88,.30); padding-top: clamp(22px, 3vw, 38px); }
+.access { grid-area: access; min-width: 0; border-top: 1px solid rgba(var(--rd-gold-rgb),.30); padding-top: clamp(22px, 3vw, 38px); }
 .accessHeading { margin: 0 0 24px; color: var(--gold-bright); font: 600 clamp(1.7rem, 3vw, 2.5rem)/1.2 var(--rd-editorial-face); }
 .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px, 2vw, 22px); align-items: stretch; }
-.choice { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; min-width: 0; padding: 22px 18px; border: 1px solid rgba(179,143,88,.25); border-radius: 18px; background: rgba(27,12,36,.48); }
+.choice { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 14px; min-width: 0; padding: 22px 18px; border: 1px solid rgba(var(--rd-gold-rgb),.25); border-radius: 18px; background: rgba(27,12,36,.48); }
 .choice:first-child { border-color: rgba(190,151,91,.6); background: linear-gradient(150deg,rgba(105,67,49,.15),rgba(28,13,42,.6)); }
 .invitation { font: 600 1.3rem/1.2 var(--rd-editorial-face); color: var(--gold-bright); margin: 0; text-align: center; }
 .choice :global(.button) { display: flex; flex-direction: column; gap: 5px; justify-content: center; min-height: 76px; min-width: 0; width: 100%; max-width: 100%; padding: 15px 15px; box-sizing: border-box; white-space: normal; overflow-wrap: break-word; text-align: center; letter-spacing: .065em; line-height: 1.45; font-size: .82rem; }
@@ -26,9 +26,9 @@
 .choice :global(.button) small { font-size: .74rem; font-weight: 600; text-transform: none; letter-spacing: .025em; }
 .whatsapp { align-self: center; padding: 10px 6px; min-height: 44px; display: inline-flex; align-items: center; color: var(--gold-bright); font-size: .86rem; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
 .otherLinks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 22px; }
-.otherLinks a { display: flex; align-items: center; justify-content: center; min-height: 50px; min-width: 0; padding: 12px 14px; color: var(--gold-bright); border-bottom: 1px solid rgba(179,143,88,.35); text-decoration: none; text-align: center; font-size: .8rem; letter-spacing: .04em; line-height: 1.4; overflow-wrap: break-word; }
+.otherLinks a { display: flex; align-items: center; justify-content: center; min-height: 50px; min-width: 0; padding: 12px 14px; color: var(--gold-bright); border-bottom: 1px solid rgba(var(--rd-gold-rgb),.35); text-decoration: none; text-align: center; font-size: .8rem; letter-spacing: .04em; line-height: 1.4; overflow-wrap: break-word; }
 .otherLinks a:hover, .whatsapp:hover { color: var(--text); }
-.method { grid-area: method; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 24px; border-top: 1px solid rgba(179,143,88,.23); padding-top: 30px; }
+.method { grid-area: method; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 24px; border-top: 1px solid rgba(var(--rd-gold-rgb),.23); padding-top: 30px; }
 .method h2 { color: var(--gold-bright); margin: 0; font: 600 clamp(1.65rem,3vw,2.45rem)/1.15 var(--rd-editorial-face); text-wrap: balance; }
 .method p { margin: 0; color: var(--rd-editorial-copy); font: 500 clamp(1.1rem,1.65vw,1.35rem)/1.55 var(--rd-editorial-face); }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0,1fr) minmax(0,.65fr); column-gap: 20px; } .cards { grid-template-columns: minmax(0,1fr); } .choice { padding: 14px; } .choice :global(.button) { min-height: 60px; } .method { grid-template-columns: minmax(0,1fr); gap: 16px; } }
@@ -37,7 +37,7 @@
 
 /* Responsive video player; keep the original editorial opening. */
 .videoFrame { margin: 24px 0 0; width: min(100%, 550px); min-width: 0; }
-.videoFrame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(179,143,88,.42); border-radius: 16px; background: #08050f; box-shadow: 0 12px 36px rgba(0,0,0,.19); }
+.videoFrame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(var(--rd-gold-rgb),.42); border-radius: 16px; background: #08050f; box-shadow: 0 12px 36px rgba(0,0,0,.19); }
 .videoFrame figcaption { margin-top: 8px; text-align: right; font-size: .72rem; line-height: 1.4; }
 .videoFrame figcaption a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 761px) and (max-width: 1000px) { .visual { height: clamp(420px, 65vw, 570px); } }
@@ -48,7 +48,7 @@
 }
 
 /* The triad is the practice; reconfiguration is its separate next moment. */
-.hero .intro :global(.rd-home-thought) .reconfigure { display: block; margin-top: .65rem; color: #efcb83; font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: normal; }
+.hero .intro :global(.rd-home-thought) .reconfigure { display: block; margin-top: .65rem; color: var(--rd-gold); font-size: clamp(1.35rem, 2.4vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: normal; }
 
 /* Mobile editorial layout: keep the face and living architecture visible,
    without reserving a desktop-sized visual block above the introduction. */
@@ -64,7 +64,7 @@
   .identity { gap: 10px; margin-bottom: 13px; align-items: center; }
   .identity .symbol { width: 56px; }
   .intro .identity :global(.eyebrow) { font-size: .66rem; letter-spacing: .075em; line-height: 1.5; color: #e47db5; }
-  .hero .intro h1 { font-size: clamp(1.95rem, 7.6vw, 3rem); line-height: 1.08; text-wrap: balance; margin: 0; background-image: linear-gradient(180deg, #e9ca8e, #bc9854); }
+  .hero .intro h1 { font-size: clamp(1.95rem, 7.6vw, 3rem); line-height: 1.08; text-wrap: balance; margin: 0; background-image: linear-gradient(180deg, var(--rd-gold), var(--rd-gold-shadow)); }
   .videoFrame { margin: 16px 0 0; width: 100%; }
   .videoFrame iframe { box-sizing: border-box; border-radius: 12px; }
   .hero .intro :global(.rd-home-thought) { margin-top: 14px; }
@@ -346,7 +346,7 @@
 .questionBubble h1 span{grid-area:1/1;align-self:center;min-width:0}
 .questionHidden{visibility:hidden;opacity:0;pointer-events:none}
 .questionCurrent{visibility:visible;opacity:1;transition:opacity .18s linear}
-.questionNav{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:10px;padding-top:7px;border-top:1px solid #d4a95038;color:#d5a6bf;font:600 .8rem/1.15 Rajdhani,sans-serif}
+.questionNav{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:10px;padding-top:7px;border-top:1px solid rgba(var(--rd-gold-rgb),.22);color:#d5a6bf;font:600 .8rem/1.15 Rajdhani,sans-serif}
 .questionNav button,.questionNav a{display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid #c18ba65c;border-radius:50%;background:#47305266;color:#e8cdda;font:600 1.5rem/1 Rajdhani,sans-serif;cursor:pointer;padding:0;text-decoration:none}
 .questionNav button:disabled{opacity:.35;cursor:default}
 .questionNav button:focus-visible,.questionNav a:focus-visible{outline:2px solid #e4a6c8;outline-offset:2px}
@@ -391,7 +391,119 @@
 @media(max-width:760px){.credentialSeparator{display:none}.credentialRole{display:block}}
 
 /* One direct, accessible entry to the open Radar experience after the reconfiguration message. */
-.radarGameLink{display:flex;align-items:center;justify-content:center;gap:.65rem;width:fit-content;max-width:100%;min-height:44px;margin:24px auto 12px;padding:10px 20px;border:1px solid rgba(227,192,124,.72);border-radius:999px;background:rgba(17,8,29,.72);color:#efcb83;font-size:clamp(.82rem,1.6vw,.98rem);font-weight:600;line-height:1.35;text-align:center;text-decoration:none;transition:background .2s,border-color .2s}
-.radarGameLink:hover,.radarGameLink:focus-visible{background:rgba(91,58,102,.48);border-color:#efcb83;color:#f7d99e;text-decoration:none}
-.radarGameLink:focus-visible{outline:2px solid #efcb83;outline-offset:3px}
+.radarGameLink{display:flex;align-items:center;justify-content:center;gap:.65rem;width:fit-content;max-width:100%;min-height:44px;margin:24px auto 12px;padding:10px 20px;border:1px solid rgba(var(--rd-gold-rgb),.72);border-radius:999px;background:rgba(17,8,29,.72);color:var(--rd-gold);font-size:clamp(.82rem,1.6vw,.98rem);font-weight:600;line-height:1.35;text-align:center;text-decoration:none;transition:background .2s,border-color .2s}
+.radarGameLink:hover,.radarGameLink:focus-visible{background:rgba(91,58,102,.48);border-color:var(--rd-gold);color:var(--rd-gold-highlight);text-decoration:none}
+.radarGameLink:focus-visible{outline:2px solid var(--rd-gold);outline-offset:3px}
 @media(max-width:760px){.hero .intro :global(.rd-home-thought){margin:10px 0 5px}.radarGameLink{margin:22px auto 14px;padding:11px 20px}}
+
+
+/* Approved home catalogue: three featured works, unchanged. */
+.featuredShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px)}
+.featuredShelf :global(.book-card){padding:20px;min-width:0;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,rgba(122,62,114,.22),transparent 64%),rgba(23,9,32,.55)}
+.featuredShelf :global(.book-layout),.featuredShelf :global(.book-card[data-obra-id="evigila-tarot"] .book-layout){display:flex;flex-direction:column;align-items:stretch;gap:16px;height:100%}
+.featuredShelf :global(.book-cover){width:100%;height:clamp(160px,16vw,225px);max-width:none;margin:0;border-radius:20px;background:radial-gradient(ellipse at 50% 45%,rgba(213,154,186,.13),transparent 70%);border:0;display:grid;place-items:center;box-shadow:none}
+.featuredShelf :global(.book-cover img),.featuredShelf :global(.book-cover video){width:100%!important;height:100%!important;max-height:100%;object-fit:contain!important;aspect-ratio:auto!important}
+.featuredShelf :global(.book-info){display:flex;flex-direction:column;flex:1}
+.featuredShelf :global(.book-info h3){font-size:clamp(1.65rem,2.5vw,2.15rem);line-height:1.07}
+.featuredShelf :global(.book-actions){margin-top:auto;gap:8px;margin-bottom:0}
+.featuredShelf :global(.book-actions .button){max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;font-size:.69rem;padding:9px 12px}
+.featuredShelf :global(.book-body){font-size:.95rem}
+.featuredShelf :global(.book-badge){font-size:.57rem;letter-spacing:.08em}
+.shelfActions{display:flex;flex-wrap:wrap;gap:15px 24px;align-items:center;margin-top:24px}
+
+@media(max-width:760px){
+ .featuredShelf{grid-template-columns:1fr}
+ .featuredShelf :global(.book-layout),.featuredShelf :global(.book-card[data-obra-id="evigila-tarot"] .book-layout){display:grid;grid-template-columns:minmax(85px,.4fr) minmax(0,1fr);gap:14px}
+ .featuredShelf :global(.book-cover){height:150px;align-self:center;border-radius:14px}
+ .featuredShelf :global(.book-card){padding:15px;}
+ .featuredShelf :global(.book-info h3){font-size:1.5rem}
+ .featuredShelf :global(.book-actions .button){font-size:.66rem}
+}
+@media(max-width:360px){.featuredShelf :global(.book-layout),.featuredShelf :global(.book-card[data-obra-id="evigila-tarot"] .book-layout){grid-template-columns:1fr}.featuredShelf :global(.book-cover){height:140px}}
+/* V7: actual original ArchitectureField scaled down as a whole, no drawing
+   reinterpretation, no changed colour or orientation. LEFT of the original
+   hero-signature, which retains all its production rules. */
+.miniTriad{position:absolute;z-index:6;right:31%;bottom:8%;width:13%;aspect-ratio:1;overflow:visible;pointer-events:none}
+.miniTriadScale{position:absolute;inset:0 auto auto 0;width:400%;height:400%;transform:scale(.25);transform-origin:top left}
+.miniTriadScale :global(.architecture-field){position:relative;width:100%!important;height:100%!important;min-height:0!important;overflow:visible}
+.miniTriadScale :global(.architecture-field canvas){width:100%!important;height:100%!important}
+.organizationLink{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto}
+@media(max-width:760px){
+ .miniTriad{right:44%;bottom:7%;width:30%;aspect-ratio:1}
+ .organizationLink{max-width:none;margin-inline:0}
+}
+
+/* V8: the original access cards precede both experiences.
+   Existing controls, question, portrait, typography, colours and artwork are untouched. */
+@media(min-width:761px){
+ .layout{grid-template-areas:"intro visual" "access access" "presentation triad" "method method"}
+ .presentation{grid-area:presentation;align-self:start;min-width:0}
+ .presentation .videoFrame{margin-top:0}
+ .hero .layout > :global(.hero-field){grid-area:triad;align-self:center;justify-self:center;margin:0}
+ .miniTriad{right:35%;bottom:8%;width:16%}
+}
+@media(max-width:760px){
+ .layout{grid-template-areas:"question visual" "identity identity" "access access" "triad triad" "video video" "thought thought" "method method"}
+ .miniTriad{right:49%;bottom:7%;width:35%}
+ .presentation{display:contents}
+}
+
+/* V10 — one editorial voice; the same sculpted gold across home access CTAs.
+   Keep the rose/champagne language and original body grain; no layout or copy changes. */
+.hero {
+  --home-cta-foil: linear-gradient(180deg,rgba(255,248,223,.16) 0%,transparent 36%,rgba(83,45,13,.12) 100%),linear-gradient(112deg,#b68d4d 0%,#e1bf7b 23%,#f5dda4 43%,#d7b16b 66%,#ba914f 100%);
+  --home-cta-edge:#d9bf8a;
+  --home-cta-ink:#251409;
+  --home-cta-depth:inset 0 1px 0 rgba(255,245,209,.8),inset 0 -2px 3px rgba(93,52,15,.28),0 3px 0 rgba(94,52,21,.42),0 12px 30px -12px rgba(217,191,138,.46);
+}
+.hero .intro :global(.rd-home-thought) > :is(p,strong),
+.hero .intro :global(.rd-home-thought) > .reconfigure {
+  display:block;
+  font-family:var(--rd-editorial-face);
+  font-size:clamp(1.24rem, 2vw, 1.6rem);
+  font-weight:600;
+  font-style:normal;
+  line-height:1.36;
+  letter-spacing:normal;
+  text-wrap:pretty;
+  margin:0;
+}
+.hero .intro :global(.rd-home-thought) > p {color:var(--rd-editorial-copy)}
+.hero .intro :global(.rd-home-thought) > strong {color:var(--rd-editorial-rose);margin-top:.35em}
+.hero .intro :global(.rd-home-thought) > .reconfigure {
+  color:var(--rd-gold);
+  margin-top:.22em;
+  text-shadow:0 1px 12px rgba(217,191,138,.15)
+}
+.hero .choice :global(.button.primary),
+.hero .intro .radarGameLink {
+  background:var(--home-cta-foil);
+  border:1px solid var(--home-cta-edge);
+  color:var(--home-cta-ink);
+  box-shadow:var(--home-cta-depth);
+  text-shadow:0 1px 0 rgba(255,245,207,.35);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.hero .intro .radarGameLink {
+  font-family:'Rajdhani',sans-serif;
+  font-weight:700;
+  font-size:clamp(.9rem,1.65vw,1.05rem);
+  letter-spacing:.045em;
+  min-height:46px;
+  padding:12px 23px;
+}
+.hero .choice :global(.button.primary):hover,
+.hero .choice :global(.button.primary):focus-visible,
+.hero .intro .radarGameLink:hover,
+.hero .intro .radarGameLink:focus-visible {
+  background:var(--home-cta-foil);
+  border-color:#f5dda4;
+  color:var(--home-cta-ink);
+  box-shadow:var(--home-cta-depth),0 0 18px rgba(217,191,138,.25);
+  transform:translateY(-1px);
+}
+.hero .intro .radarGameLink:focus-visible {outline:2px solid #f5dda4;outline-offset:4px}
+@media(max-width:760px){
+  .hero .intro :global(.rd-home-thought) > :is(p,strong),
+  .hero .intro :global(.rd-home-thought) > .reconfigure {font-size:clamp(1.22rem,5.1vw,1.45rem)}
+}

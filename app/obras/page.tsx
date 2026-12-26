@@ -31,8 +31,8 @@ interface FilterOption {
 }
 
 export default function ObrasPage() {
-  const { t } = useLanguage();
-  const [filter, setFilter] = useState<FilterId>("destacadas");
+  const { t, locale } = useLanguage();
+  const [filter, setFilter] = useState<FilterId>("todas");
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("filtro");
@@ -82,16 +82,25 @@ export default function ObrasPage() {
         <section className="page-body">
           <div className="container">
             <p>{t.obrasPage.intro}</p>
+            <div className="obras-extra-paths">
+              <Link href="/tienda">{locale === "es" ? "Tienda · creaciones y curaduría" : "Shop · creations & curation"} →</Link>
+              <a href={`https://portfolio.rociodopazo.com/creativo?lang=${locale}`}>{locale === "es" ? "Portfolio creativo" : "Creative portfolio"} ↗</a>
+              <Link href="/mpa/publishing-house">RD Publishing House →</Link>
+            </div>
 
-            <div className="obras-filters" role="tablist" aria-label={t.nav.obras}>
+            <div className="obras-filters" role="group" aria-label={t.nav.obras}>
               {filters.map((f) => (
                 <button
                   key={f.id}
                   type="button"
-                  role="tab"
-                  aria-selected={filter === f.id}
+                  aria-pressed={filter === f.id}
                   className={`filter-chip${filter === f.id ? " active" : ""}`}
-                  onClick={() => setFilter(f.id)}
+                  onClick={() => {
+                    setFilter(f.id);
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("filtro", f.id);
+                    window.history.replaceState(window.history.state, "", url);
+                  }}
                 >
                   <span className="filter-glyph" aria-hidden="true">
                     {f.glyph}
@@ -106,7 +115,7 @@ export default function ObrasPage() {
             )}
 
             {obras.length > 0 ? (
-              <div className="obras-catalog">
+              <div className="obras-catalog obras-catalog-preview">
                 {obras.map((obra) => (
                   <ObraCard key={obra.id} obra={obra} variant={filter === "destacadas" ? "featured" : "catalog"} />
                 ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type CSSProperties } from "react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
@@ -131,52 +131,71 @@ function checkoutLink(base: string | null, channel: string): string | null {
   return url.href;
 }
 
-function setBookTilt(event: PointerEvent<HTMLButtonElement>) {
-  if (event.pointerType === "touch" || !window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-  const x = (event.clientX - left) / width - .5;
-  const y = (event.clientY - top) / height - .5;
-  event.currentTarget.style.setProperty("--book-rx", (-y * 16) + "deg");
-  event.currentTarget.style.setProperty("--book-ry", (x * 32) + "deg");
-}
-
-function clearBookTilt(event: { currentTarget: HTMLButtonElement }) {
-  event.currentTarget.style.removeProperty("--book-rx");
-  event.currentTarget.style.removeProperty("--book-ry");
-}
-
-function CatalogCard({ title, format, image, href, view, status }: { title: string; format: string; image: string; href: string; view: string; status?: string }) {
-  return (
-    <article className={styles.catalogCard}>
-      <div className={styles.catalogArt}>
-        <span className={styles.format}>{format}</span>
-        <Image src={image} fill sizes="(max-width: 510px) 120px, (max-width: 740px) 36vw, 240px" alt="" />
-      </div>
-      <div className={styles.catalogInfo}>
-        <h3>{title}</h3>
-        {status && <p className={styles.catalogStatus}>{status}</p>}
-        <a className={styles.secondary} href={href} aria-label={view+": "+title+" · "+format}>{view}<span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-  );
+function BookModel({ locale }: { locale: "es" | "en" }) {
+  const [angle, setAngle] = useState(-24);
+  const [dragging, setDragging] = useState(false);
+  const gesture = useRef<{x: number; angle: number; moved: boolean} | null>(null);
+  const suppressClick = useRef(false);
+  const es = locale === "es";
+  const turn = (delta: number) => setAngle(value => value + delta);
+  const start = (e: PointerEvent<HTMLButtonElement>) => {
+    if(e.button !== 0) return;
+    suppressClick.current=false;
+    gesture.current = { x:e.clientX, angle, moved:false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const move = (e: PointerEvent<HTMLButtonElement>) => {
+    if(!gesture.current) return;
+    const offset = e.clientX - gesture.current.x;
+    if(Math.abs(offset)>5) { gesture.current.moved=true; setDragging(true); }
+    if(gesture.current.moved) setAngle(gesture.current.angle + offset*1.65);
+  };
+  const stop = () => { if(gesture.current?.moved) suppressClick.current=true; gesture.current=null; setDragging(false); };
+  return <div className={styles.bookViewer}>
+    <button type="button" className={styles.bookScene} aria-label={es?"Girar el libro de ¡Qué Embole! 180 grados. Arrastrá o usá las flechas.":"Rotate the ¡Qué Embole! book 180 degrees. Drag or use the arrow keys."}
+      data-dragging={dragging} style={{"--book-angle":`${angle}deg`} as CSSProperties}
+      onPointerDown={start} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}
+      onClick={()=>{ if(suppressClick.current){suppressClick.current=false;return;}turn(180); }}
+      onKeyDown={e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();turn(e.key==="ArrowRight"?45:-45)}else if(e.key==="Home"){e.preventDefault();setAngle(-24)}}}>
+      <span className={styles.heroBook} aria-hidden="true">
+        <span className={styles.bookFace}><Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 43vw, 220px" alt="" priority/></span>
+        <span className={styles.bookBack}><Image src="/book-back-preview.webp" fill sizes="(max-width: 620px) 43vw, 220px" alt=""/></span>
+        <span className={styles.bookSpine}><Image src="/book-spine-preview.webp" fill sizes="18px" alt=""/></span>
+        <span className={styles.bookPages}/><span className={styles.bookTop}/><span className={styles.bookBottom}/>
+      </span>
+    </button>
+    <div className={styles.bookControls}>
+      <button type="button" onClick={()=>turn(-45)} aria-label={es?"Girar a la izquierda":"Rotate left"}>‹</button>
+      <button type="button" onClick={()=>turn(180)} aria-label={es?"Girar 180 grados":"Rotate 180 degrees"}>↻ <span>{es?"Girar":"Rotate"}</span></button>
+      <button type="button" onClick={()=>turn(45)} aria-label={es?"Girar a la derecha":"Rotate right"}>›</button>
+    </div>
+    <p className={styles.bookHint}>{es?"Arrastrá el libro para ver la portada, el lomo y la contratapa.":"Drag the book to see its cover, spine and back."}</p>
+  </div>;
 }
 
 export default function Storefront({ links, catalog }: { links: StorefrontLinks; catalog: StorefrontCatalog }) {
   const { locale } = useLanguage();
   const t = copy[locale];
-  const [rotated, setRotated] = useState(false);
   const [bookEdition, setBookEdition] = useState<"ebook" | "print">("ebook");
   const [channel, setChannel] = useState("direct");
   useEffect(() => {
     const candidate = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase();
     if (candidate && ["instagram", "linkedin", "whatsapp", "email", "facebook", "youtube"].includes(candidate)) setChannel(candidate);
+    const syncEdition = () => {
+      const destination = window.location.hash;
+      if (destination === "#fisicos" || destination === "#edicion-impresa") setBookEdition("print");
+      if (destination === "#digitales") setBookEdition("ebook");
+    };
+    syncEdition();
+    window.addEventListener("hashchange", syncEdition);
+    return () => window.removeEventListener("hashchange", syncEdition);
   }, []);
   const ebookCheckout = checkoutLink(links.ebook, channel);
 
   return (
     <>
       <SiteHeader />
-      <main className={styles.store} id="top" data-store-revision="3">
+      <main className={styles.store} id="top" data-store-revision="5-local-preview">
         <section className={styles.hero} aria-labelledby="store-title">
           <div className={styles.wrap}>
             <div className={styles.heroGrid}>
@@ -192,7 +211,27 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                   <a className={styles.textLink} href="#digitales" onClick={() => setBookEdition("ebook")}>{t.jumpBook}<span aria-hidden="true"> ↘</span></a>
                 </div>
               </div>
-              <div className={styles.art}>
+              <div className={styles.heroInvitation}>
+                <div aria-hidden="true" className={styles.heroOrbit}><span>✧</span><i /><i /></div>
+                <p>{locale === "es" ? "Creaciones con las que vivir una experiencia. Lecturas que elegí compartir." : "Creations to experience. Readings I chose to share."}</p>
+              </div>
+            </div>
+            <nav className={styles.index} aria-label={t.nav}>
+              <a href="#digitales" onClick={() => setBookEdition("ebook")}><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
+              <a href="#fisicos" onClick={() => setBookEdition("print")}><span aria-hidden="true">02</span><strong>{t.physical}</strong><span aria-hidden="true">↘</span></a>
+              <a href="#recomendados"><span aria-hidden="true">03</span><strong>{t.curated}</strong><span aria-hidden="true">↘</span></a>
+            </nav>
+          </div>
+        </section>
+
+        <div className={styles.wrap}>
+          <div className={styles.catalogAnchor} id="catalogo">
+            <p className={styles.eyebrow}><span aria-hidden="true"/>{locale === "es" ? "Mis creaciones" : "My creations"}</p>
+          </div>
+          <section className={styles.feature} id="digitales" aria-labelledby="feature-title">
+            <span className={styles.editionAnchor} id="fisicos" aria-hidden="true" />
+            <span className={styles.editionAnchor} id="edicion-impresa" aria-hidden="true" />
+              <div className={`${styles.art} ${styles.featureCover}`}>
                 <svg className={styles.orbits} viewBox="0 0 540 470" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="rd-store-orbit" x1="50" y1="15" x2="490" y2="460" gradientUnits="userSpaceOnUse">
@@ -204,42 +243,8 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
                   <circle cx="412" cy="97" r="5" fill="var(--gold)"/><circle cx="113" cy="350" r="3" fill="var(--fuchsia)"/>
                   <path d="M444 262h26m-13-13v26M111 131h16m-8-8v16M379 368h20m-10-10v20" stroke="var(--gold)" strokeOpacity=".82" />
                 </svg>
-                <button type="button" className={styles.bookScene} aria-label={t.rotateBook} aria-pressed={rotated}
-                  onClick={() => setRotated((value) => !value)} onPointerMove={setBookTilt} onPointerLeave={clearBookTilt} onBlur={clearBookTilt}>
-                  <span className={styles.heroBook} aria-hidden="true">
-                    <span className={styles.bookPages} />
-                    <span className={styles.bookSpine} />
-                    <span className={styles.bookFace}>
-                      <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 43vw, 215px" alt="" priority />
-                    </span>
-                  </span>
-                  <span className={styles.rotateHint}><span aria-hidden="true">↻</span> {t.rotateBook}</span>
-                </button>
+                <BookModel locale={locale}/>
               </div>
-            </div>
-            <nav className={styles.index} aria-label={t.nav}>
-              <a href="#digitales" onClick={() => setBookEdition("ebook")}><span aria-hidden="true">01</span><strong>{t.digital}</strong><span aria-hidden="true">↘</span></a>
-              <a href="#fisicos"><span aria-hidden="true">02</span><strong>{t.physical}</strong><span aria-hidden="true">↘</span></a>
-              <a href="#recomendados"><span aria-hidden="true">03</span><strong>{t.curated}</strong><span aria-hidden="true">↘</span></a>
-            </nav>
-          </div>
-        </section>
-
-        <div className={styles.wrap}>
-          <section className={styles.catalog} id="catalogo" aria-labelledby="catalog-title">
-            <div className={styles.catalogHeader}>
-              <div><p className={styles.eyebrow}><span aria-hidden="true"/>{t.catalog}</p><h2 id="catalog-title">{t.featured}</h2></div>
-            </div>
-            <div className={styles.catalogGrid}>
-              <CatalogCard title="¡Qué Embole!" format={t.bookWorkFormat} image="/book-cover.jpg" href="#digitales" view={t.viewEditions} status={t.editionsList} />
-              <CatalogCard title={t.tarot} format={t.tarotFormat} image="/portfolio-creativo/tarot-product-deck.png" href="#tarot-evigila" view={t.viewDetails} status={links.physicalStore ? undefined : t.physicalBadge} />
-            </div>
-          </section>
-
-          <section className={styles.feature} id="digitales" aria-labelledby="feature-title">
-            <div className={styles.bookImage}>
-              <Image src="/book-cover.jpg" fill sizes="(max-width: 620px) 54vw, 235px" alt={t.bookLabel} />
-            </div>
             <div className={styles.featureContent}>
               <p className={styles.eyebrow}><span aria-hidden="true"/>{locale === "es" ? "01 / Obra propia" : "01 / Original work"}</p>
               <h2 id="feature-title" lang="es">¡Qué Embole!</h2>
@@ -274,7 +279,7 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
             <span aria-hidden="true">✧</span>
             <div>
               <h3 id="campus-title">{t.courseTitle}</h3>
-              {catalog.campus.length === 0 ? <p>{t.courseDesc}</p> : (
+              {catalog.campus.length === 0 ? <><p>{t.courseDesc}</p><a className={styles.secondary} href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Conocer la Escuela" : "Explore the School"}<span aria-hidden="true">→</span></a></> : (
                 <div className={styles.editorialGrid}>
                   {catalog.campus.map((course) => <article key={course.id} className={styles.editorialCard}>
                     <h4>{course.title[locale]}</h4>
@@ -286,27 +291,18 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
             </div>
           </aside>
 
-          <section className={styles.physical} id="fisicos" aria-labelledby="physical-title">
-            <p className={styles.eyebrow}><span aria-hidden="true"/>02 / {t.physical}</p>
-            <h2 id="physical-title">{t.physical}</h2>
-            <p className={styles.bodyCopy}>{t.physicalLead}</p>
-            <div className={styles.physicalGrid}>
-              <article className={styles.product} id="edicion-impresa">
-                <div className={styles.productImage}>
-                  <Image src="/book-cover.jpg" fill sizes="136px" alt="" />
-                </div>
-                <div><p className={styles.byline}>{t.paperback}</p><h3 lang="es">¡Qué Embole!</h3><p>{t.paperbackDetail}</p><p>ARS $49.900</p><a href={printedBookCheckout} className={styles.secondary}>{t.printedCheckout}<span aria-hidden="true">↗</span></a></div>
-              </article>
-              <article className={styles.product} id="tarot-evigila">
-                <div className={styles.productImage}>
-                  <Image src="/portfolio-creativo/tarot-product-deck.png" fill sizes="160px" alt="" />
-                </div>
-                <div><p className={styles.byline}>Magia para Atrevidos</p><h3>{t.tarot}</h3><p>{t.tarotDetail}</p></div>
-              </article>
+          <section className={styles.tarotShelf} id="tarot-evigila" aria-labelledby="tarot-title">
+            <div className={styles.tarotArt}>
+              <Image src="/portfolio-creativo/tarot-product-deck.png" fill sizes="(max-width: 620px) 58vw, 270px" alt={locale === "es" ? "Mazo Tarot EVIGILA" : "EVIGILA Tarot deck"} />
             </div>
-            {links.physicalStore
-              ? <a href={links.physicalStore} className={styles.secondary}>{t.physicalLink}<span aria-hidden="true">↗</span></a>
-              : <p className={styles.status}><span aria-hidden="true" />{t.physicalStatus}</p>}
+            <div className={styles.tarotCopy}>
+              <p className={styles.eyebrow}><span aria-hidden="true"/>02 / {locale === "es" ? "Obra propia · próxima disponibilidad" : "Original work · future availability"}</p>
+              <h2 id="tarot-title">{t.tarot}</h2>
+              <p className={styles.bodyCopy}>{t.tarotDetail}</p>
+              <p className={styles.status}><span aria-hidden="true" />{t.physicalStatus}</p>
+              {links.physicalStore && <a href={links.physicalStore} className={styles.secondary}>{t.physicalLink}<span aria-hidden="true">↗</span></a>}
+              <a className={styles.secondary} href="https://evigilatarot.rociodopazo.com/tarot">{locale === "es" ? "Conocer el universo EVIGILA" : "Explore EVIGILA"}<span aria-hidden="true">↗</span></a>
+            </div>
           </section>
 
           <section className={styles.curated} id="recomendados" aria-labelledby="curated-title">

@@ -25,13 +25,17 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
     event.preventDefault();
     setStatus("sending");
     const form = event.currentTarget;
-    const response = await fetch("https://formspree.io/f/mwvyapvb", {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
-    });
-    setStatus(response.ok ? "success" : "error");
-    if (response.ok) form.reset();
+    try {
+      const response = await fetch("https://formspree.io/f/mwvyapvb", {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      setStatus(response.ok ? "success" : "error");
+      if (response.ok) form.reset();
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -58,7 +62,7 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
             <span>{copy.message}</span>
             <textarea name="mensaje" placeholder={copy.messagePlaceholder} required />
           </label>
-          {status === "error" && <p className="contact-form-error">{copy.error}</p>}
+          {status === "error" && <p className="contact-form-error" role="alert">{copy.error}</p>}
           <button type="submit" disabled={status === "sending"}>
             {status === "sending" ? copy.sending : `${copy.send} →`}
           </button>

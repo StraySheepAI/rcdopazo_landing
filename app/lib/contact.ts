@@ -32,7 +32,7 @@ export interface ContactChannel {
 
 // Único correo público de la página personal. Centralizado acá para no
 // repetirlo hardcodeado en ningún componente.
-export const PERSONAL_EMAIL = "egosumrcdopazo@gmail.com";
+export const PERSONAL_EMAIL = "rc@rociodopazo.com";
 
 // WhatsApp público autorizado por Rocío para consultas personales de Metalkimia 1:1.
 export const PERSONAL_WHATSAPP_URL = "https://wa.me/5491178898259";
@@ -52,12 +52,22 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     href: `mailto:${PERSONAL_EMAIL}`,
   },
   {
-    id: "redes",
-    type: "coming-soon",
+    id: "egosum-instagram",
+    type: "instagram",
     enabled: true,
     order: 2,
-    label: "Redes",
-    value: "Próximamente",
+    label: "Instagram · EgoSUM",
+    value: "@egosumrocio",
+    href: "https://www.instagram.com/egosumrocio/",
+  },
+  {
+    id: "mpa-instagram",
+    type: "instagram",
+    enabled: true,
+    order: 3,
+    label: "Instagram · Magia para Atrevidos",
+    value: "@magiaparaatrevidos",
+    href: "https://www.instagram.com/magiaparaatrevidos/",
   },
 ];
 

@@ -46,7 +46,7 @@ export default function MpaPage() {
                 <Link className="pillar-link-card" href={child.href} key={child.href}>
                   <b>{String(i + 1).padStart(2, "0")}</b>
                   <Image className="pillar-link-symbol" src={child.symbol} alt="" width={240} height={240} sizes="(max-width: 700px) 100px, 130px" unoptimized={child.symbol.startsWith("https:")} />
-                  <div className="pillar-link-copy"><h3>{child.label}</h3><small>{t.mpa.enterTerritory}</small></div>
+                  <div className="pillar-link-copy"><h3>{child.label}</h3><small>{child.href === "/mpa/universe" ? (locale === "es" ? "Tengo una llave · acceso al universo" : "I have a key · universe access") : t.mpa.enterTerritory}</small></div>
                   <span className="arrow" aria-hidden="true">
                     →
                   </span>
@@ -54,8 +54,14 @@ export default function MpaPage() {
               ))}
             </div>
 
-            <p className="mpa-capabilities-label">{locale === "es" ? "Experiencias de Magia para Atrevidos" : "Magia para Atrevidos experiences"}</p>
+            <p id="experiencias" style={{scrollMarginTop:112}} className="mpa-capabilities-label">{locale === "es" ? "Juegos y experiencias de Magia para Atrevidos" : "Magia para Atrevidos games & experiences"}</p>
             <div className="pillar-links mpa-brand-grid">
+              <a className="pillar-link-card" href="https://radar-agencia.rociodopazo.com/" target="_blank" rel="noopener noreferrer">
+                <b aria-hidden="true">◉</b>
+                <Image className="pillar-link-symbol" src="/radar-agencia-simbolo-preview.svg" alt="" width={240} height={240} sizes="(max-width: 700px) 100px, 130px" unoptimized />
+                <div className="pillar-link-copy"><h3>Radar de Agencia</h3><small>{locale === "es" ? "Jugar · presencia y campo de intervención" : "Play · presence and sphere of action"}</small></div>
+                <span className="arrow" aria-hidden="true">↗</span>
+              </a>
               <Link className="pillar-link-card" href="/mpa/enciende-tu-voz">
                 <b aria-hidden="true">✦</b>
                 <Image className="pillar-link-symbol mpa-voice-cover" src="/etv/assets/etv-luz-interior.jpg" alt="" width={240} height={240} sizes="(max-width: 700px) 100px, 130px" />

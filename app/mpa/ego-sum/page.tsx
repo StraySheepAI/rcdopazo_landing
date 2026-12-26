@@ -142,11 +142,11 @@ export default function PrimerDestelloPage() {
               height={1254}
             />
             <p className="ego-sum-overline">{tx("El movimiento del laboratorio", "The laboratory movement")}</p>
-            <h2>Fragmentum · Amatur · Integratuum</h2>
+            <h2>FRAGMENTUM AMATUR INTEGRATUM</h2>
             <div className="ego-sum-sequence-grid">
               <article><span>01</span><h3>Fragmentum</h3><p>{tx("Reconocer la configuración que hoy ocupa el centro de la escena.", "Recognize the configuration currently occupying center stage.")}</p></article>
               <article><span>02</span><h3>Amatur</h3><p>{tx("Escuchar su función sin combatirla, juzgarla ni convertirla en enemiga.", "Listen to its function without fighting, judging or turning it into an enemy.")}</p></article>
-              <article><span>03</span><h3>Integratuum</h3><p>{tx("Recuperar margen de elección: integrar la forma sin quedar reducido a ella.", "Recover room for choice: integrate the form without being reduced to it.")}</p></article>
+              <article><span>03</span><h3>Integratum</h3><p>{tx("Recuperar margen de elección: integrar la forma sin quedar reducido a ella.", "Recover room for choice: integrate the form without being reduced to it.")}</p></article>
             </div>
           </section>
 

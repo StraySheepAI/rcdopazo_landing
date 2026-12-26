@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Miniatura } from "./Miniatura";
+import { SchoolJourney } from "./SchoolJourney";
 import CampusArchitectTools from "@/app/components/CampusArchitectTools";
 
 const RETO_HREF = "/mpa/transmuta/pulsus-fractum/agora/desafios-atrevidos";
@@ -167,6 +168,7 @@ export default function PulsusFractumPage() {
           <span>Una escuela para aprender a distinguir configuraciones, ampliar agencia y transformar experiencia en práctica.</span>
           <div>
             <button type="button" onClick={() => setView("agora")}>Visitar el Ágora</button>
+            <a href="#recorrido-formativo">Conocer el recorrido formativo ↓</a>
             {mpaEntry ? <button className="school-campus-access-button" type="button" onClick={requestCampusAccess}>Acceso de cursantes</button> : <a href="#vigilia-abierta">Conocer la primera experiencia ↓</a>}
             <a className="school-mobile-board-shortcut" href="#cartelera">Ver cartelera de retos y talleres →</a>
           </div>
@@ -180,6 +182,8 @@ export default function PulsusFractumPage() {
           {mpaEntry && <div className="school-arrival-resources"><a href="/mapa-inicial-pulsus-fractum.svg" download>↓ Descargar mapa inicial</a><button type="button" onClick={() => { setView("agora"); openVigilia(); }}>Abrir Vigilia I</button></div>}
         </div>
       </section>
+
+      <SchoolJourney onEnterAgora={() => setView("agora")} />
 
       <section className="school-open-ludus" id="vigilia-abierta">
         <div>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import styles from "./home-layout.module.css";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Cosmos } from "./components/Cosmos";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -12,7 +12,7 @@ import { ObraCard } from "./components/ObraCard";
 import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { useLanguage } from "./lib/i18n/LanguageContext";
-import { OBRA_CATEGORIES, getFeaturedObras, getObrasByCategory, getPublishedObras } from "./lib/obras";
+import { getFeaturedObras } from "./lib/obras";
 import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
 
 function directPortalLight(event: PointerEvent<HTMLElement>) {
@@ -48,7 +48,6 @@ export default function Home() {
     "What would you choose today if you could look from another place?",
   ];
   const [openPanel, setOpenPanel] = useState<"revelation" | "polaris" | "about" | null>(null);
-  const [obraFilter, setObraFilter] = useState<"destacadas" | "todas" | string>("destacadas");
 
   const togglePanel = (panel: "revelation" | "polaris" | "about", id: string) => {
     if (openPanel === panel) {
@@ -59,22 +58,7 @@ export default function Home() {
     window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   };
 
-  const obraFilters = useMemo(
-    () => [
-      { id: "destacadas", label: t.obrasPage.filtroDestacadas, glyph: "★" },
-      { id: "todas", label: t.obrasPage.filtroTodas, glyph: "◆" },
-      ...OBRA_CATEGORIES.map((category) => ({ id: category.id, label: category.label, glyph: category.glyph, description: category.description })),
-    ],
-    [t]
-  );
-
-  const visibleObras = useMemo(() => {
-    if (obraFilter === "destacadas") return getFeaturedObras();
-    if (obraFilter === "todas") return getPublishedObras();
-    return getObrasByCategory(obraFilter);
-  }, [obraFilter]);
-
-  const activeObraFilter = obraFilters.find((filter) => filter.id === obraFilter);
+  const visibleObras = getFeaturedObras().slice(0, 3);
 
   useEffect(() => {
     const targets = mainRef.current?.querySelectorAll(".reveal");
@@ -126,11 +110,11 @@ export default function Home() {
                   <div className={styles.mobilePortraitCutout} aria-hidden="true">
                     <Image src="/rc-hero-retrato-luz.png" alt="" fill loading="eager" sizes="(max-width:760px) 84vw, 1px" className={styles.mobilePortraitPixels} />
                   </div>
+                  <div className={styles.miniTriad} aria-hidden="true"><div className={styles.miniTriadScale}><ArchitectureField /></div></div>
                   <Image className="hero-signature" src="/rc-dopazo-signature.png" alt="Firma de R.C. Dopazo" width={688} height={688} loading="eager" />
                   <div className="hero-portrait-caption"><small>Una configuración situada</small></div>
                 </div>
               </div>
-              <div className="hero-field"><ArchitectureField /></div>
 
               <div className={`hero-copy rd-home-welcome ${styles.intro}`}>
                 <div className={styles.identity}>
@@ -146,25 +130,6 @@ export default function Home() {
                     <span aria-label={locale==="es"?`Pregunta ${questionIndex+1} de 3`:`Question ${questionIndex+1} of 3`}>{questionIndex+1} / 3</span>
                     {questionIndex<2?<button type="button" aria-label={locale==="es"?"Siguiente pregunta":"Next question"} onClick={()=>setQuestionIndex(i=>Math.min(2,i+1))}>›</button>:<a className={styles.questionVideo} href="#video-metalkimia" aria-label={locale==="es"?"Mirar el video":"Watch the video"}>{locale==="es"?"Ver video":"Watch"} ↓</a>}
                   </div>
-                </div>
-                <figure id="video-metalkimia" className={styles.videoFrame} aria-label={locale === "es" ? "Video de presentación de Metalkimia" : "Metalkimia introductory video"}>
-                  <iframe
-                    src="https://www.youtube-nocookie.com/embed/UPH-fCarrPE?rel=0&playsinline=1"
-                    title={locale === "es" ? "EgoSUM · Metalkimia" : "EgoSUM · Metalkimia introductory video"}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                  <figcaption><a href="https://www.youtube.com/watch?v=UPH-fCarrPE" target="_blank" rel="noopener noreferrer">{locale === "es" ? "Ver en YouTube" : "Watch on YouTube"} ↗</a></figcaption>
-                </figure>
-                <div className="rd-home-thought">
-                  <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
-                  <strong>{locale === "es" ? "Observá. Discerní. Elegí." : "Observe. Discern. Choose."}</strong>
-                  <span className={styles.reconfigure}>{locale === "es" ? "Reconfigurá." : "Reconfigure."}</span>
-                  <a className={styles.radarGameLink} href="https://radar-agencia.rociodopazo.com/" target="_blank" rel="noopener noreferrer">
-                    <span>{locale === "es" ? "Jugá al Radar de Agencia" : "Play the Agency Radar"}</span><span aria-hidden="true">↗</span>
-                  </a>
                 </div>
               </div>
 
@@ -189,12 +154,33 @@ export default function Home() {
                     <Link className="button primary" href="/mpa/transmuta/pulsus-fractum?entry=mpa">{locale === "es" ? "Escuela de Metalkimia · EgoSUM" : "School of Metalkimia · EgoSUM"}</Link>
                   </div>
                 </div>
-                <div className={styles.otherLinks}>
-                  <a href="https://queembolebook.magiaparaatrevidos.com">¡Qué Embole! ↗</a>
+                <div className={`${styles.otherLinks} ${styles.organizationLink}`}>
                   <a href="https://consulting.rociodopazo.com/">{locale === "es" ? "Para tu organización · RD Consulting ↗" : "For your organization · RD Consulting ↗"}</a>
-                  <a href="#dimensiones">{locale === "es" ? "Explorá mi universo ↓" : "Explore my universe ↓"}</a>
                 </div>
               </nav>
+
+              <div className="hero-field"><ArchitectureField /></div>
+              <div className={`hero-copy rd-home-welcome ${styles.intro} ${styles.presentation}`}>
+                <figure id="video-metalkimia" className={styles.videoFrame} aria-label={locale === "es" ? "Video de presentación de Metalkimia" : "Metalkimia introductory video"}>
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/UPH-fCarrPE?rel=0&playsinline=1"
+                    title={locale === "es" ? "EgoSUM · Metalkimia" : "EgoSUM · Metalkimia introductory video"}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                  <figcaption><a href="https://www.youtube.com/watch?v=UPH-fCarrPE" target="_blank" rel="noopener noreferrer">{locale === "es" ? "Ver en YouTube" : "Watch on YouTube"} ↗</a></figcaption>
+                </figure>
+                <div className="rd-home-thought">
+                  <p>{locale === "es" ? "Ampliá tu libertad de elección. Transformá tu realidad." : "Expand your freedom to choose. Transform your reality."}</p>
+                  <strong>{locale === "es" ? "Observá. Discerní. Elegí." : "Observe. Discern. Choose."}</strong>
+                  <span className={styles.reconfigure}>{locale === "es" ? "Reconfigurá." : "Reconfigure."}</span>
+                  <a className={styles.radarGameLink} href="https://radar-agencia.rociodopazo.com/" target="_blank" rel="noopener noreferrer">
+                    <span>{locale === "es" ? "Jugá al Radar de Agencia" : "Play the Agency Radar"}</span><span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
 
 
               <div className={styles.method}>
@@ -220,8 +206,6 @@ export default function Home() {
                 <h3>EgoSUM</h3>
                 <p>{locale === "es" ? "Explorá la forma que llamás «yo» sin confundirla con todo lo que sos. Filosofía, experiencias de desidentificación y formación en Metalkimia." : "Explore the form you call “I” without confusing it with all that you are. Philosophy, experiences of disidentification, and Metalkimia education."}</p>
                 <Link href="/mpa/ego-sum" className="home-section-link">{locale === "es" ? "Explorar EgoSUM" : "Explore EgoSUM"} →</Link>
-                <Link href="/mpa/ego-sum#intervencion-1a1" className="home-section-link">{locale === "es" ? "Redirección metacognitiva y reconfiguración sistémica 1:1" : "1:1 metacognitive redirection and systemic reconfiguration"} →</Link>
-                <Link href="/mpa/transmuta/pulsus-fractum?entry=mpa" className="home-section-link">Pulsus Fractum · {locale === "es" ? "Escuela de Metalkimia" : "School of Metalkimia"} →</Link>
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
                   <p>{locale === "es" ? "En el Primer Destello, tomás una frase con la que te definís y separás lo que pasó de la forma en que aprendiste a nombrarte." : "In the First Flash, you take a phrase you use to define yourself and separate what happened from the way you learned to name yourself."}</p>
@@ -233,9 +217,6 @@ export default function Home() {
                 <h3>Magia para Atrevidos</h3>
                 <p>{locale === "es" ? "Transformación personal a través del juego, la narrativa y las experiencias compartidas." : "Personal transformation through play, storytelling and shared experiences."}</p>
                 <Link href="/mpa" className="home-section-link">{locale === "es" ? "Explorar MPA" : "Explore MPA"} →</Link>
-                <Link href="/mpa/enciende-tu-voz" className="home-section-link">Enciende tu Voz · ETV FLOW →</Link>
-                <a href="https://evigilatarot.rociodopazo.com/tarot" className="home-section-link">Tarot Evigila ↗</a>
-                <Link href="/stray-sheep" className="home-section-link">Stray Sheep →</Link>
                 <details className="rd-portal-peek">
                   <summary>{locale === "es" ? "Ver un ejemplo" : "See an example"}</summary>
                   <p>{locale === "es" ? "En Dale la espalda a tu realidad, imaginás algo que querés vivir y elegís un gesto chiquito que podés hacer hoy." : "In Turn Your Back on Your Reality, you picture something you want to experience and choose one small action you can take today."}</p>
@@ -253,30 +234,13 @@ export default function Home() {
             <p className="section-kicker">Novedades</p>
             <p className="novedades-tag"><span className="pulse-dot" /> {t.obrasDestacadas.kicker}</p>
 
-            <div className="obras-filters home-obras-filters" role="tablist" aria-label={t.nav.obras}>
-              {obraFilters.map((filter) => (
-                <button
-                  key={filter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={obraFilter === filter.id}
-                  className={`filter-chip${obraFilter === filter.id ? " active" : ""}`}
-                  onClick={() => setObraFilter(filter.id)}
-                >
-                  <span className="filter-glyph" aria-hidden="true">{filter.glyph}</span>
-                  <span className="filter-label">{filter.label}</span>
-                </button>
-              ))}
+            <div className={styles.featuredShelf}>
+              {visibleObras.map((obra) => <ObraCard key={obra.id} obra={obra} variant="featured" />)}
             </div>
-            {activeObraFilter && "description" in activeObraFilter && <p className="filter-description">{activeObraFilter.description}</p>}
-            {visibleObras.map((obra) => (
-              <ObraCard key={obra.id} obra={obra} variant={obraFilter === "destacadas" ? "featured" : "catalog"} />
-            ))}
-            <Link href="/obras" className="home-section-link">
-              {t.obrasDestacadas.verTodas} <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/tienda" className="home-section-link">{locale === "es" ? "Explorá la tienda" : "Explore the shop"} →</Link>
-            <Link href="/mpa/publishing-house" className="home-section-link">RD Publishing House →</Link>
+            <div className={styles.shelfActions}>
+              <Link href="/obras" className="button primary">{t.obrasDestacadas.verTodas} <span aria-hidden="true">→</span></Link>
+              <Link href="/tienda" className="home-section-link">{locale === "es" ? "Explorá la tienda" : "Explore the shop"} →</Link>
+            </div>
           </div>
         </section>
 
@@ -327,7 +291,7 @@ export default function Home() {
                 <p className="fragment-closing">{t.revelacion.integrationQuote}</p>
                 <div className="ego-sum-entry">
                   <Link className="ego-sum-motto" href="/mpa/ego-sum">
-                    <span>Fragmentum · Amatur · Integratum</span>
+                    <span>FRAGMENTUM AMATUR INTEGRATUM</span>
                     <small>Entrar al laboratorio · Experimento 01 en curso</small>
                   </Link>
                 </div>
