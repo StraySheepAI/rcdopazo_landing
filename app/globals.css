@@ -2320,3 +2320,19 @@ footer .copy{font-size:.8rem;letter-spacing:.06em}
  body:has(#universo) .nav-shell .nav-links{gap:24px}
  body:has(#universo) .nav-shell :is(.nav-links>a,.nav-text-trigger){letter-spacing:.115em}
 }
+
+/* Direct shop navigation: a compact gold entry, not a second main brand. */
+.nav-links > a.nav-store-entry,.mobile-menu > a.nav-store-entry {
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  color:var(--gold-bright);background:none;text-shadow:none;
+}
+.nav-store-entry svg {flex:none;}
+.nav-links > a.nav-store-entry:hover,.nav-links > a.nav-store-entry:focus-visible,
+.mobile-menu > a.nav-store-entry:hover,.mobile-menu > a.nav-store-entry:focus-visible {
+  color:var(--gold-bright);filter:brightness(1.15);
+}
+@media(min-width:861px) and (max-width:1100px) {
+  .nav-shell .nav-inner {gap:12px;}
+  .nav-shell .nav-links,body:has(#universo) .nav-shell .nav-links {gap:14px;}
+  .nav-shell :is(.nav-links>a,.nav-text-trigger),body:has(#universo) .nav-shell :is(.nav-links>a,.nav-text-trigger) {letter-spacing:.08em;}
+}
