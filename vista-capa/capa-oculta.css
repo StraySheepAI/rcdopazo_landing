@@ -3,8 +3,8 @@
    deja ver la configuración que ya estaba ahí: las tres triadas y su trama. */
 .rdco-layer, .rdco-halo { position: absolute; inset: 0 0 auto 0; height: min(100%, 100svh); pointer-events: none; }
 .rdco-layer {
-  z-index: -1;
-  --x: -40%; --y: -40%; --r: 260px;
+  z-index: 8; mix-blend-mode: screen;
+  --x: -40%; --y: -40%; --r: 320px;
   -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0,0,0,.82) 32%, rgba(0,0,0,.35) 62%, transparent 100%);
           mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0,0,0,.82) 32%, rgba(0,0,0,.35) 62%, transparent 100%);
   opacity: 0; transition: opacity .9s ease;
@@ -15,7 +15,7 @@
 .rdco-glow {
   position: absolute; left: 0; top: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(246,221,164,.20) 0%, rgba(217,191,138,.10) 28%, rgba(190,120,170,.05) 50%, transparent 68%);
+  background: radial-gradient(circle, rgba(246,221,164,.26) 0%, rgba(217,191,138,.13) 28%, rgba(190,120,170,.06) 50%, transparent 68%);
   mix-blend-mode: screen; will-change: transform; opacity: 0; transition: opacity .9s ease;
 }
 .rdco-on .rdco-glow { opacity: 1; }

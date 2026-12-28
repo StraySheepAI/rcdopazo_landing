@@ -75,7 +75,7 @@
 
   /* 3 · Movimiento: posición objetivo + seguimiento suave */
   var cur = { x: -999, y: -999 }, tgt = { x: -999, y: -999 }, mode = 'idle', t0 = 0, lastInput = 0, raf = 0;
-  var R = function () { return Math.max(190, Math.min(300, hero.clientWidth * 0.19)); };
+  var R = function () { return Math.max(210, Math.min(340, hero.clientWidth * 0.22)); };
   var setVars = function () {
     layer.style.setProperty('--x', cur.x.toFixed(1) + 'px');
     layer.style.setProperty('--y', cur.y.toFixed(1) + 'px');
