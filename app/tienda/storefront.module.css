@@ -382,3 +382,27 @@
 /* The cream reading surface uses the same metal family with darker ink for accessibility. */
 .store .feature :is(.rotateHint,.rotateHint>span,.bookHint,.byline,.eyebrow,.editionPrice),.store .bookControls>button,.store .course :is(h3,span){color:var(--rd-gold-ink)}
 .store .feature .editionPicker button:not([aria-pressed=true]),.store .feature .secondary,.store .course .secondary{color:var(--rd-gold-ink);border-color:var(--rd-gold-shadow)}
+
+/* Imprimibles: independent shelf, using the approved Store palette and rounded geometry. */
+.plannerShelf{scroll-margin-top:102px;margin:clamp(1.6rem,4vw,3.2rem) 0 1.4rem;padding:clamp(1.15rem,3.8vw,3rem);border:1px solid var(--gold-dim);border-radius:clamp(24px,4vw,44px);background:radial-gradient(ellipse at 70% 8%,rgba(139,91,126,.20),transparent 65%);min-width:0}
+.plannerHeader h2{font-size:clamp(2.4rem,4.9vw,4rem);line-height:1.04;color:var(--gold);margin:.55rem 0 .6rem}
+.plannerHeader .bodyCopy{max-width:65ch}
+.plannerSelector{margin-top:1.3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem}
+.plannerOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;min-width:0;max-width:100%;width:min(100%,32rem)}
+.plannerOptions button{min-width:0;min-height:44px;padding:.55rem .4rem;border:1px solid var(--gold-dim);border-radius:999px;background:transparent;color:var(--gold);font-size:clamp(.75rem,2.9vw,.97rem);font-weight:700;line-height:1.13;cursor:pointer}
+.plannerOptions button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold-dim),var(--gold-bright));color:#160d06;border-color:transparent;box-shadow:var(--shadow-glow-gold)}
+.plannerOptions button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.plannerDescription{font-size:1rem;line-height:1.4;color:var(--shop-soft);margin:.75rem 0 1.2rem!important}
+.plannerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,2.1vw,1.25rem)}
+.plannerCard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--gold-dim);border-radius:24px;background:var(--bg-soft);overflow:hidden}
+.plannerArt{aspect-ratio:1.36;display:flex;align-items:center;justify-content:center;gap:0;padding:.75rem;min-width:0;background:radial-gradient(ellipse at 58% 45%,rgba(139,91,126,.23),transparent 76%)}
+.plannerArt img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:9px;min-width:0;box-shadow:0 8px 16px #0005}
+.plannerArt[data-pair=true] img{width:54%;flex:0 0 54%;transform:rotate(-4deg)}
+.plannerArt[data-pair=true] img+img{margin-left:-8%;transform:rotate(4deg);translate:0 7%}
+.plannerInformation{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:.5rem;padding:.95rem 1rem 1.1rem;min-width:0}
+.plannerInformation h3{font-size:clamp(1.65rem,2.8vw,2.25rem);line-height:1.05;color:var(--gold)}
+.plannerInformation p:not(.byline){font-size:1rem;line-height:1.36;color:var(--shop-soft)}
+.plannerComing{margin-top:auto;min-height:44px;padding:.65rem 1rem;color:var(--shop-soft);border:1px solid var(--gold-dim);border-radius:999px;background:transparent;font-size:.92rem;font-weight:700;cursor:default;opacity:.75}
+.plannerNotice{margin-top:1.1rem!important;color:var(--shop-soft);font-size:.92rem;line-height:1.35}
+@media(max-width:740px){.plannerGrid{grid-template-columns:1fr}.plannerArt{aspect-ratio:1.68;max-height:260px}.plannerArt img{width:auto;max-width:100%}.plannerArt[data-pair=true] img{width:52%;flex:0 1 52%}.plannerInformation{padding:1rem}.plannerHeader h2{font-size:clamp(2.15rem,8vw,3rem)}}
+@media(max-width:360px){.plannerOptions{gap:.25rem}.plannerOptions button{font-size:.72rem;padding-inline:.15rem}}
