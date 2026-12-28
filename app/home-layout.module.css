@@ -224,7 +224,7 @@
  .hero .visual :global(.hero-portrait) .mobilePortraitPixels{
    object-fit:fill;object-position:center;filter:saturate(.94) contrast(1.02) brightness(.98);
    border:0;border-radius:0;
-   -webkit-mask-image:url('/rc-hero-mobile-cutout.webp');mask-image:url('/rc-hero-mobile-cutout.webp');
+   -webkit-mask-image:url('/rc-hero-mobile-alpha-only-v1.webp');mask-image:url('/rc-hero-mobile-alpha-only-v1.webp');
    -webkit-mask-size:100% 100%;mask-size:100% 100%;mask-mode:alpha;
    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
  }

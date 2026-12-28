@@ -59,7 +59,7 @@ export function SiteHeader() {
   return <header ref={header} className="nav-shell">
     <div className="nav-inner">
       <Link className="brand" href="/" aria-label={`${t.nav.inicio} — R.C. Dopazo`} onClick={closeAll}>
-        <span style={{display:"block",flexShrink:0,overflow:"hidden",width:"clamp(42px, calc(20vw - 22px), 72px)",aspectRatio:"1600 / 1080"}}><Image className="brand-mark" src="/RD_Brillante_Web.webp" alt="" width={1600} height={1293} unoptimized priority/></span><span className="brand-name">R.C. Dopazo</span>
+        <span style={{display:"block",flexShrink:0,overflow:"hidden",width:"clamp(42px, calc(20vw - 22px), 72px)",aspectRatio:"1600 / 1080"}}><Image className="brand-mark" src="/rd-brand-web-640-v1.webp" alt="" width={1600} height={1293} unoptimized priority/></span><span className="brand-name">R.C. Dopazo</span>
       </Link>
       <nav className="nav-links" aria-label={es?"Navegación principal":"Main navigation"}>
         {entries.map(entry=>entry.groups?<div className="nav-item rd-nav-parent" data-open={desktopSection===entry.id} key={entry.id} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node))setDesktopSection(null)}}>

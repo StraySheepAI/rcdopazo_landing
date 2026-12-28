@@ -297,7 +297,7 @@ export function ArchitectureField() {
     <div className="architecture-field" ref={wrapRef}>
       <canvas ref={canvasRef} aria-hidden="true" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={logoRef} src="/RD_Brillante_Web.webp" alt="" style={{ display: "none" }} />
+      <img ref={logoRef} src="/rd-brand-web-640-v1.webp" alt="" style={{ display: "none" }} />
     </div>
   );
 }
