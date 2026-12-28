@@ -11,6 +11,7 @@ import { ArchitectureField } from "./components/ArchitectureField";
 import { ObraCard } from "./components/ObraCard";
 import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
+import { FlashlightVeil } from "./components/FlashlightVeil";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { getFeaturedObras } from "./lib/obras";
 import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
@@ -93,6 +94,7 @@ export default function Home() {
             a esa ancla; el destino definitivo del CTA todavía no está
             confirmado, ver lib/site-config.ts). */}
         <section className={`hero ${styles.hero}`} id="universo">
+          <FlashlightVeil />
           <div className="hero-photo">
             <Image
               src="/hero-cosmic-bg.jpg"
