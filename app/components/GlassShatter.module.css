@@ -23,7 +23,8 @@
 }
 @keyframes crackOut { to { opacity: 0; } }
 
+/* Con "reducir movimiento": el vidrio se agrieta y se esfuma, sin volar. */
 @media (prefers-reduced-motion: reduce) {
-  .pane { display: none; }
-  .textFrosted { filter: none; opacity: 1; transform: none; }
+  .breaking .shard { transform: none; transition: opacity .9s ease .35s; }
+  .textFrosted { transform: none; }
 }

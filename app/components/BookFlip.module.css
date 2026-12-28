@@ -23,6 +23,8 @@
   }
 }
 
+/* Con "reducir movimiento": aparecen con un fundido, sin girar. */
 @media (prefers-reduced-motion: reduce) {
-  .shelf :global(.book-cover img) { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .shelf :global(.book-cover img) { transform: none !important; }
+  .open :global(.book-cover img) { transition: opacity .9s ease; }
 }

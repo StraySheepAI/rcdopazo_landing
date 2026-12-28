@@ -5,7 +5,7 @@
 // pasar el mouse / tocarla), el vidrio se quiebra y la frase queda nítida.
 // Romper la identidad con la que te mirás, literal.
 // - Una sola vez por visita (sessionStorage).
-// - Con "reducir movimiento" activado no aparece: la frase se ve directa.
+// - Con "reducir movimiento" activado el vidrio no vuela: se esfuma suave.
 // - Sin JavaScript se ve la frase tal cual. No toca el botón ni el resto.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -65,7 +65,7 @@ export function GlassShatter({ className, children }: { className?: string; chil
   useEffect(() => {
     let seen = false;
     try { seen = window.sessionStorage.getItem(SEEN_KEY) === "1"; } catch {}
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (seen) return;
     setState("frosted");
   }, []);
 

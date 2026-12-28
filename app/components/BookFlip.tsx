@@ -4,7 +4,8 @@
 // estante entra en pantalla, cada tapa se abre como una página que gira
 // sobre su lomo, una detrás de otra. Al pasar el mouse, la tapa se levanta
 // apenas, como un libro que se entreabre.
-// - Sin JavaScript o con "reducir movimiento" las tapas se ven quietas.
+// - Sin JavaScript las tapas se ven quietas; con "reducir movimiento"
+//   aparecen con un fundido, sin girar.
 // - Solo mueve las tapas; el texto y los botones quedan igual.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -15,7 +16,6 @@ export function BookFlip({ className, children }: { className?: string; children
   const [state, setState] = useState<"still" | "closed" | "open">("still");
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     if (!el) return;
     // Si el estante ya está a la vista al cargar, no lo cerramos de golpe.
