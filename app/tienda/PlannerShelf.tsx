@@ -8,6 +8,35 @@ const editions = ["elegante", "equilibrado", "atrevido"] as const;
 type Edition = typeof editions[number];
 type Locale = "es" | "en";
 
+const approvedCollection = {
+  es: {
+    title: "Más formas de elegir.",
+    intro: "Cuatro recursos imprimibles. Elegí el grado de diseño y conocé la propuesta de cada uno.",
+    personal: "Desarrollo personal",
+    organizations: "Organizaciones",
+    status: "Compra aún no habilitada",
+    items: [
+      {key:"mapa", title:"Mapa de Elección 2027", sub:"Desarrollo personal · A3 y A4", detail:"Tablero anual de elección con imágenes y palabras recortables. Organizá lo que querés construir.", plus:"Tablero digital para registrar elecciones, fotografías y movimientos."},
+      {key:"pulsus", title:"Pulsus · 30 días", sub:"Desarrollo personal · A4 y Carta", detail:"Tres acciones, 30 días y cuatro momentos de revisión. Observá el movimiento sin convertirlo en una exigencia.", plus:"Registro digital de acciones y revisiones."},
+      {key:"vigilia", title:"Cartas de Vigilia", sub:"Desarrollo personal · A4 y Carta", detail:"27 escenas ilustradas y preguntas para descubrir perspectivas. Incluye guía, reverso y bitácora; no es tarot.", plus:"Mazo digital con revelación gradual y bitácora."},
+      {key:"editorial", title:"Vision Editorial Lite", sub:"Organizaciones · A4 y Carta", detail:"Nueve hojas para conectar estrategia, calendario, guiones, producción, feed, métricas y decisiones.", plus:"Tablero digital integrado por pieza."},
+    ],
+  },
+  en: {
+    title: "More ways to choose.",
+    intro: "Four printable resources. Choose the design configuration and explore each one.",
+    personal: "Personal development",
+    organizations: "Organizations",
+    status: "Purchases not yet enabled",
+    items: [
+      {key:"mapa", title:"Mapa de Elección 2027", sub:"Personal development · A3 and A4", detail:"Annual choice board with cut-out images and words. Organize what you want to build.", plus:"Digital board to record choices, photographs and moves."},
+      {key:"pulsus", title:"Pulsus · 30 días", sub:"Personal development · A4 and US Letter", detail:"Three actions, 30 days and four check-ins. Observe movement without turning it into a demand.", plus:"Digital action and reflection log."},
+      {key:"vigilia", title:"Cartas de Vigilia", sub:"Personal development · A4 and US Letter", detail:"27 illustrated scenes and questions for discovering perspectives. Includes guide, card backs and journal; not tarot.", plus:"Digital deck with gradual reveal and journal."},
+      {key:"editorial", title:"Vision Editorial Lite", sub:"Organizations · A4 and US Letter", detail:"Nine sheets connecting strategy, calendar, scripts, production, feed, metrics and decisions.", plus:"Digital board organized by content item."},
+    ],
+  }
+} as const;
+
 const copy = {
   es: {
     eyebrow: "Imprimibles · Magia para Atrevidos",
@@ -72,6 +101,7 @@ const copy = {
 export function PlannerShelf({locale}: {locale: Locale}) {
   const [edition, setEdition] = useState<Edition>("elegante");
   const t = copy[locale];
+  const collection = approvedCollection[locale];
   const details = edition === "elegante" ? [] : edition === "equilibrado" ? [t.annualPlus, t.weeklyPlus, t.comboPlus] : [t.annualFull, t.weeklyFull, t.comboFull];
   const cards = [
     {key:"annual", title:t.annual, sub:t.annualSub, detail:t.annualBase, image:["annual"]},
@@ -106,6 +136,27 @@ export function PlannerShelf({locale}: {locale: Locale}) {
           </div>
         </article>)}
       </div>
+      <section className={styles.approvedCollection} aria-labelledby="approved-collection-title">
+        <div className={styles.plannerHeader}>
+          <p className={styles.eyebrow}><span aria-hidden="true"/>RD Store · MPA</p>
+          <h2 id="approved-collection-title">{collection.title}</h2>
+          <p className={styles.bodyCopy}>{collection.intro}</p>
+        </div>
+        <div className={styles.approvedCollectionGrid} aria-live="polite">
+          {collection.items.map(item => <article key={item.key} className={styles.plannerCard} data-product={item.key}>
+            <div className={styles.plannerArt}>
+              <Image src={`/imprimibles/${item.key}-${edition}.webp`} width={660} height={485} unoptimized alt={`${t.preview}: ${item.title} · ${edition}`} />
+            </div>
+            <div className={styles.plannerInformation}>
+              <p className={styles.byline}>{item.sub}</p>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              {edition === "atrevido" && <p>{item.plus}</p>}
+              <p className={styles.approvedCollectionStatus}>{collection.status}</p>
+            </div>
+          </article>)}
+        </div>
+      </section>
       <p className={styles.plannerNotice}>{t.notice}</p>
     </section>
   );
