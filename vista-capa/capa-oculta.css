@@ -11,26 +11,26 @@
 }
 .rdco-on .rdco-layer { opacity: 1; }
 .rdco-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.rdco-halo { z-index: -1; overflow: hidden; }
+.rdco-halo { z-index: 7; overflow: hidden; mix-blend-mode: screen; }
 .rdco-glow {
   position: absolute; left: 0; top: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(246,221,164,.26) 0%, rgba(217,191,138,.13) 28%, rgba(190,120,170,.06) 50%, transparent 68%);
+  background: radial-gradient(circle, rgba(246,221,164,.16) 0%, rgba(217,191,138,.08) 26%, rgba(190,120,170,.04) 48%, transparent 68%);
   mix-blend-mode: screen; will-change: transform; opacity: 0; transition: opacity .9s ease;
 }
 .rdco-on .rdco-glow { opacity: 1; }
 /* Trazos: finos, dorados, con brillo leve */
-.rdco-grid line, .rdco-grid circle, .rdco-grid path { fill: none; stroke: rgba(217,191,138,.34); stroke-width: .7; vector-effect: non-scaling-stroke; }
-.rdco-main .edge { fill: none; stroke: rgba(236,213,160,.85); stroke-width: 1.2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(236,213,160,.45)); }
-.rdco-main .inner { fill: none; stroke: rgba(228,125,181,.55); stroke-width: .9; vector-effect: non-scaling-stroke; }
-.rdco-main .orbit { fill: none; stroke: rgba(236,213,160,.42); stroke-width: .8; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
+.rdco-grid line, .rdco-grid circle, .rdco-grid path { fill: none; stroke: rgba(217,191,138,.5); stroke-width: .75; vector-effect: non-scaling-stroke; }
+.rdco-main .edge { fill: none; stroke: rgba(246,221,164,1); stroke-width: 1.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(236,213,160,.45)); }
+.rdco-main .inner { fill: none; stroke: rgba(238,140,195,.8); stroke-width: .9; vector-effect: non-scaling-stroke; }
+.rdco-main .orbit { fill: none; stroke: rgba(246,221,164,.6); stroke-width: .8; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
 .rdco-main .node { fill: #10021a; stroke: rgba(246,221,164,.95); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .rdco-main .core { fill: rgba(246,221,164,.95); }
-.rdco-main .thread { fill: none; stroke: rgba(236,213,160,.5); stroke-width: .8; vector-effect: non-scaling-stroke; }
+.rdco-main .thread { fill: none; stroke: rgba(246,221,164,.7); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .rdco-main text { font-family: 'Cormorant Garamond', Georgia, serif; }
-.rdco-main .vname { fill: #f5dda4; font-size: 30px; font-weight: 600; letter-spacing: .32em; }
-.rdco-main .triad { fill: rgba(246,214,228,.9); font-size: 19px; font-style: italic; letter-spacing: .06em; }
-.rdco-main .motto { fill: rgba(236,213,160,.8); font-size: 17px; font-style: italic; letter-spacing: .14em; }
+.rdco-main .vname { fill: #ffe9b8; font-size: 30px; font-weight: 600; letter-spacing: .32em; }
+.rdco-main .triad { fill: rgba(255,222,238,1); font-size: 19px; font-style: italic; letter-spacing: .06em; }
+.rdco-main .motto { fill: rgba(255,233,184,.95); font-size: 17px; font-style: italic; letter-spacing: .14em; }
 .rdco-dots circle { fill: rgba(246,221,164,.85); }
 /* Botón de la maqueta */
 .rdco-replay { position: fixed; left: 14px; bottom: 14px; z-index: 9999; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(217,191,138,.55); background: rgba(16,2,26,.82); color: #ecd5a0; font: 600 13px/1 Rajdhani, system-ui, sans-serif; letter-spacing: .04em; cursor: pointer; backdrop-filter: blur(6px); }

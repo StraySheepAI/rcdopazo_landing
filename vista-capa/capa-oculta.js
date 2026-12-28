@@ -101,7 +101,7 @@
     if (mode === 'sweep') sweep(now);
     else if (mode === 'wander') wander(now);
     else if (mode === 'touch' && now - lastInput > 3500 && !calm) { mode = 'wander'; t0 = now; }
-    var k = mode === 'sweep' ? 0.16 : (calm ? 0.35 : 0.09);
+    var k = mode === 'sweep' ? 0.16 : (calm ? 0.35 : 0.14);
     if (cur.x < -900) { cur.x = tgt.x; cur.y = tgt.y; }
     cur.x += (tgt.x - cur.x) * k; cur.y += (tgt.y - cur.y) * k;
     setVars();
