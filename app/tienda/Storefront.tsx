@@ -7,7 +7,6 @@ import { SiteFooter } from "../components/SiteFooter";
 import { useLanguage } from "../lib/i18n/LanguageContext";
 import type { StorefrontLinks, StorefrontCatalog } from "./storefront-data";
 import styles from "./storefront.module.css";
-import { PlannerShelf } from "./PlannerShelf";
 
 const bookPage = "https://queembolebook.magiaparaatrevidos.com/";
 const printedBookCheckout = "https://www.mercadolibre.com.ar/que-embole-rc-dopazo/up/MLAU5280073228";
@@ -275,8 +274,6 @@ export default function Storefront({ links, catalog }: { links: StorefrontLinks;
               </div>
             </div>
           </section>
-
-          <PlannerShelf locale={locale} />
 
           <aside className={styles.course} aria-labelledby="campus-title">
             <span aria-hidden="true">✧</span>
