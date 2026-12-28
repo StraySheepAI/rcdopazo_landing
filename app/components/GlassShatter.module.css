@@ -1,0 +1,29 @@
+/* Vidrio que se rompe sobre «Desidentificate ahora». Solo transform y
+   opacity en la animación, para que sea liviano también en el celular. */
+.wrap { position: relative; }
+.text, .textFrosted { display: inline-block; transition: filter .7s ease .25s, opacity .7s ease .25s, transform .7s ease .25s; }
+.textFrosted { filter: blur(3.5px); opacity: .55; transform: scale(.985); }
+
+.pane { position: absolute; inset: -8px -12px; pointer-events: none; z-index: 2; }
+.shard {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(125deg, rgba(255,250,240,.20), rgba(255,250,240,.05) 42%, rgba(217,191,138,.16) 58%, rgba(255,250,240,.04));
+  transform: translate3d(0,0,0) rotate(0);
+  transition: transform .95s cubic-bezier(.2,.65,.3,1) var(--delay), opacity .8s ease calc(var(--delay) + .15s);
+}
+.cracks { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .12s ease; }
+.cracks polyline { fill: none; stroke: rgba(255,246,220,.75); stroke-width: .35; vector-effect: non-scaling-stroke; }
+
+.breaking .cracks { opacity: 1; animation: crackOut .5s ease .2s forwards; }
+.breaking .shard {
+  transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot));
+  opacity: 0;
+  transition-delay: calc(var(--delay) + .22s), calc(var(--delay) + .32s);
+}
+@keyframes crackOut { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pane { display: none; }
+  .textFrosted { filter: none; opacity: 1; transform: none; }
+}

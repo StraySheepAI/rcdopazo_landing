@@ -1,0 +1,28 @@
+/* Libro que se da vuelta: la tapa gira sobre su lomo (borde izquierdo).
+   Solo transform y opacity, para que no pese. */
+.shelf :global(.book-cover) { perspective: 1100px; }
+.shelf :global(.book-cover img) {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform .45s ease, filter .45s ease;
+}
+.closed :global(.book-cover img) { transform: rotateY(-96deg); opacity: 0; }
+.open :global(.book-cover img) {
+  transform: rotateY(0deg); opacity: 1;
+  transition: transform 1.15s cubic-bezier(.22,.8,.26,1), opacity .5s ease, filter .45s ease;
+}
+.open :global(.book-card:nth-child(2) .book-cover img) { transition-delay: .18s, .18s, 0s; }
+.open :global(.book-card:nth-child(3) .book-cover img) { transition-delay: .36s, .36s, 0s; }
+
+/* Al pasar el mouse, la tapa se entreabre. */
+@media (hover: hover) and (pointer: fine) {
+  .shelf :global(.book-card:hover .book-cover img) {
+    transform: rotateY(-14deg);
+    filter: drop-shadow(14px 10px 18px rgba(0,0,0,.45));
+    transition-delay: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf :global(.book-cover img) { transform: none !important; opacity: 1 !important; transition: none !important; }
+}

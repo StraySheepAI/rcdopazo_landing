@@ -12,6 +12,8 @@ import { ObraCard } from "./components/ObraCard";
 import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { FlashlightVeil } from "./components/FlashlightVeil";
+import { GlassShatter } from "./components/GlassShatter";
+import { BookFlip } from "./components/BookFlip";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { getFeaturedObras } from "./lib/obras";
 import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
@@ -139,7 +141,7 @@ export default function Home() {
                 <h2 className={styles.accessHeading}>{locale === "es" ? "¿Qué querés explorar?" : "What would you like to explore?"}</h2>
                 <div className={styles.cards}>
                   <div className={styles.choice}>
-                    <p className={styles.invitation}>{locale === "es" ? "Desidentificate ahora" : "Disidentify now"}</p>
+                    <GlassShatter className={styles.invitation}>{locale === "es" ? "Desidentificate ahora" : "Disidentify now"}</GlassShatter>
                     <Link className="button primary" href="/mpa/ego-sum#intervencion-1a1">
                       <span>{locale === "es" ? "Redirección metacognitiva" : "Metacognitive redirection"}</span>
                       <span>{locale === "es" ? "y reconfiguración sistémica 1:1" : "and systemic reconfiguration 1:1"}</span>
@@ -236,9 +238,9 @@ export default function Home() {
             <p className="section-kicker">Novedades</p>
             <p className="novedades-tag"><span className="pulse-dot" /> {t.obrasDestacadas.kicker}</p>
 
-            <div className={styles.featuredShelf}>
+            <BookFlip className={styles.featuredShelf}>
               {visibleObras.map((obra) => <ObraCard key={obra.id} obra={obra} variant="featured" />)}
-            </div>
+            </BookFlip>
             <div className={styles.shelfActions}>
               <Link href="/obras" className="button primary">{t.obrasDestacadas.verTodas} <span aria-hidden="true">→</span></Link>
               <Link href="/tienda" className="home-section-link">{locale === "es" ? "Explorá la tienda" : "Explore the shop"} →</Link>
