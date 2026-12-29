@@ -20,13 +20,13 @@
 }
 .on .glow { opacity: 1; }
 /* Trazos: finos, dorados, con brillo leve */
-.grid :global(line), .grid :global(circle), .grid :global(path) { fill: none; stroke: rgba(217,191,138,.5); stroke-width: .75; vector-effect: non-scaling-stroke; }
-.main :global(.edge) { fill: none; stroke: rgba(246,221,164,1); stroke-width: 1.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(236,213,160,.45)); }
-.main :global(.inner) { fill: none; stroke: rgba(238,140,195,.8); stroke-width: .9; vector-effect: non-scaling-stroke; }
-.main :global(.orbit) { fill: none; stroke: rgba(246,221,164,.6); stroke-width: .8; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
+.grid :global(line), .grid :global(circle), .grid :global(path) { fill: none; stroke: rgba(217,191,138,.38); stroke-width: .75; vector-effect: non-scaling-stroke; }
+.main :global(.edge) { fill: none; stroke: rgba(246,221,164,.85); stroke-width: 1.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(236,213,160,.45)); }
+.main :global(.inner) { fill: none; stroke: rgba(238,140,195,.65); stroke-width: .9; vector-effect: non-scaling-stroke; }
+.main :global(.orbit) { fill: none; stroke: rgba(246,221,164,.48); stroke-width: .8; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
 .main :global(.node) { fill: #10021a; stroke: rgba(246,221,164,.95); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .main :global(.core) { fill: rgba(246,221,164,.95); }
-.main :global(.thread) { fill: none; stroke: rgba(246,221,164,.7); stroke-width: .8; vector-effect: non-scaling-stroke; }
+.main :global(.thread) { fill: none; stroke: rgba(246,221,164,.55); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .main :global(text) { font-family: 'Cormorant Garamond', Georgia, serif; }
 .main :global(.vname) { fill: #ffe9b8; font-size: 30px; font-weight: 600; letter-spacing: .32em; }
 .main :global(.triad) { fill: rgba(255,222,238,1); font-size: 19px; font-style: italic; letter-spacing: .06em; }
