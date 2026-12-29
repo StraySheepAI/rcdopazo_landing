@@ -440,7 +440,7 @@
  .presentation{grid-area:presentation;align-self:start;min-width:0}
  .presentation .videoFrame{margin-top:0}
  .hero .layout > :global(.hero-field){grid-area:triad;align-self:center;justify-self:center;margin:0}
- .miniTriad{right:35%;bottom:8%;width:16%}
+ .miniTriad{right:36%;bottom:6%;width:30%}
 }
 @media(max-width:760px){
  .layout{grid-template-areas:"question visual" "identity identity" "access access" "triad triad" "video video" "thought thought" "method method"}
