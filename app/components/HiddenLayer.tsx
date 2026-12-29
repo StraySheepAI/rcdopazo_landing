@@ -25,6 +25,7 @@ type Layout = {
   vname: number; triad: number; motto: number;
   labels: { t: [string, string]; x: number; y: number; anchor: string; dy: number }[];
   mottoXY: number[];
+  mottoSplit: boolean;
 };
 
 function layout(vertical: boolean, es: boolean): Layout {
@@ -44,7 +45,9 @@ function layout(vertical: boolean, es: boolean): Layout {
         { t: names.e, x: B[0], y: B[1] + 82, anchor: "middle", dy: 30 },
         { t: names.r, x: C[0], y: C[1] + 82, anchor: "middle", dy: 30 },
       ],
-      mottoXY: [O[0], O[1] + 52],
+      // La frase va en dos líneas, dentro del triángulo y hacia la derecha,
+      // para no quedar encima de los botones de la columna izquierda.
+      mottoXY: [1002, 722], mottoSplit: true,
     };
   }
   const A = [450, 330], B = [130, 860], C = [770, 860], O = [450, 683];
@@ -57,7 +60,7 @@ function layout(vertical: boolean, es: boolean): Layout {
       { t: names.e, x: 48, y: B[1] + 100, anchor: "start", dy: 40 },
       { t: names.r, x: 852, y: B[1] + 210, anchor: "end", dy: 40 },
     ],
-    mottoXY: [450, 1240],
+    mottoXY: [450, 1240], mottoSplit: false,
   };
 }
 
@@ -104,8 +107,13 @@ function buildSvg(lang: "es" | "en", vertical: boolean) {
     svg += `<text class="vname" x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" style="font-size:${L.vname}px">${l.t[0]}</text>`;
     svg += `<text class="triad" x="${l.x}" y="${l.y + l.dy}" text-anchor="${l.anchor}" style="font-size:${L.triad}px">${l.t[1]}</text>`;
   });
-  const motto = lang === "es" ? "hacer visible la configuración invisible" : "making the invisible configuration visible";
-  svg += `<text class="motto" x="${L.mottoXY[0]}" y="${L.mottoXY[1]}" text-anchor="middle" style="font-size:${L.motto}px">${motto}</text>`;
+  const motto = lang === "es"
+    ? ["hacer visible", "la configuración invisible"]
+    : ["making the invisible", "configuration visible"];
+  const lines = L.mottoSplit ? motto : [motto.join(" ")];
+  lines.forEach((line, i) => {
+    svg += `<text class="motto" x="${L.mottoXY[0]}" y="${L.mottoXY[1] + i * L.motto * 1.6}" text-anchor="middle" style="font-size:${L.motto}px">${line}</text>`;
+  });
   return svg + `</g></svg>`;
 }
 
