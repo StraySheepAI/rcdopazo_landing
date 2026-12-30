@@ -98,12 +98,12 @@ export function ConstellationTitle({ children, className }: { children: ReactNod
 
       // 2. Tomo puntos de las letras.
       const data = octx.getImageData(0, 0, W, H).data;
-      const area = box.width * box.height;
-      const step = Math.max(2, Math.round(Math.sqrt(area / 1400)));
+      // Densidad según el tamaño de letra: con letras finas hacen falta puntos cercanos.
+      const step = Math.max(2, Math.round(parseFloat(style.fontSize) / 12));
       const targets: { x: number; y: number }[] = [];
       for (let y = 0; y < H; y += step) {
         for (let x = (y / step) % 2 ? Math.floor(step / 2) : 0; x < W; x += step) {
-          if (data[(y * W + x) * 4 + 3] > 140) targets.push({ x, y });
+          if (data[(y * W + x) * 4 + 3] > 110) targets.push({ x, y });
         }
       }
       if (!targets.length) { wrap.dataset.state = "done"; return; }
@@ -120,13 +120,13 @@ export function ConstellationTitle({ children, className }: { children: ReactNod
           sy: H / 2 + Math.sin(angle) * dist * (H / Math.max(W, H)),
           tx: t.x, ty: t.y,
           delay: ((t.x - minX) / spanX) * SPREAD + Math.random() * 180,
-          r: .7 + Math.random() * .9,
-          sparkle: Math.random() < .06,
+          r: .6 + Math.random() * .8,
+          sparkle: Math.random() < .05,
         };
       });
 
       // 3. Hilos de la constelación: cada punto con sus vecinos más cercanos en la letra.
-      const linkDist = step * 2.3;
+      const linkDist = step * 1.9;
       const cell = Math.ceil(linkDist);
       const grid = new Map<string, number[]>();
       particles.forEach((p, i) => {
@@ -142,7 +142,7 @@ export function ConstellationTitle({ children, className }: { children: ReactNod
             for (const j of grid.get(`${gx},${gy}`) || []) {
               if (j <= i || made >= 2) continue;
               const q = particles[j];
-              if (Math.hypot(p.tx - q.tx, p.ty - q.ty) < linkDist && Math.random() < .55) { links.push([i, j]); made++; }
+              if (Math.hypot(p.tx - q.tx, p.ty - q.ty) < linkDist && Math.random() < .5) { links.push([i, j]); made++; }
             }
           }
         }
@@ -172,11 +172,11 @@ export function ConstellationTitle({ children, className }: { children: ReactNod
         }
 
         // Hilos: aparecen cuando los puntos ya están casi en su lugar.
-        const linkAlpha = Math.min(1, Math.max(0, (t - 900) / 700)) * Math.max(0, 1 - Math.max(0, t - REVEAL_AT) / 700) * .42;
+        const linkAlpha = Math.min(1, Math.max(0, (t - 900) / 700)) * Math.max(0, 1 - Math.max(0, t - REVEAL_AT) / 700) * .35;
         if (linkAlpha > .01) {
           ctx.strokeStyle = color;
           ctx.globalAlpha = linkAlpha;
-          ctx.lineWidth = .55;
+          ctx.lineWidth = .5;
           ctx.beginPath();
           for (const [a, b] of links) {
             ctx.moveTo(pos[a * 2], pos[a * 2 + 1]);
@@ -200,7 +200,7 @@ export function ConstellationTitle({ children, className }: { children: ReactNod
           }
           if (a <= .01) continue;
           ctx.globalAlpha = a;
-          ctx.shadowBlur = p.sparkle && t >= REVEAL_AT ? 10 : 4;
+          ctx.shadowBlur = p.sparkle && t >= REVEAL_AT ? 10 : 3;
           ctx.beginPath();
           ctx.arc(pos[i * 2], pos[i * 2 + 1], p.sparkle && t >= REVEAL_AT ? p.r + .8 : p.r, 0, Math.PI * 2);
           ctx.fill();
