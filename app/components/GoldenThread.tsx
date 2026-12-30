@@ -47,8 +47,10 @@ export function GoldenThread() {
       // Margen izquierdo del contenido: el hilo corre por ahí sin tapar nada.
       const container = main.querySelector<HTMLElement>("#dimensiones .container") || main.querySelector<HTMLElement>(".container");
       const left = container ? container.getBoundingClientRect().left - mainBox.left : 32;
-      const x = Math.max(8, left - (width < 760 ? 10 : 22));
-      const wave = Math.min(28, Math.max(8, left - 12));
+      const gap = Math.max(14, Math.min(36, left * .45));
+      const x = Math.max(6, left - gap);
+      // La ondulación nunca llega al contenido ni se sale de la pantalla.
+      const wave = Math.max(3, Math.min(24, gap - 8, x - 2));
 
       const sections = Array.from(main.querySelectorAll<HTMLElement>(":scope > section")).filter((s) => !s.classList.contains("hero") && s.offsetHeight > 0);
       if (!sections.length) return;
