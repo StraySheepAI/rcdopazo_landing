@@ -42,8 +42,8 @@ export default function Home() {
   const contactChannels = getVisibleContactChannels();
   const [questionIndex, setQuestionIndex] = useState(0);
   const questionTouch = useRef<number | null>(null);
-  // Frase que se arma en el globito: cada vez que se pasa a otra pregunta,
-  // la nueva se forma con puntos dorados (la primera se ve quieta al entrar).
+  // Frase que se arma en el globito: al cargar la página y cada vez que se pasa
+  // a otra pregunta, la pregunta se forma con puntos dorados.
   const questionBubbleRef = useRef<HTMLDivElement>(null);
   const questionTitleRef = useRef<HTMLHeadingElement>(null);
   const questionCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -54,9 +54,11 @@ export default function Home() {
     const canvas = questionCanvasRef.current;
     const previous = questionShown.current;
     questionShown.current = questionIndex;
-    if (!bubble || !title || !canvas || previous === null || previous === questionIndex || prefersReducedMotion()) return;
+    if (!bubble || !title || !canvas) return;
+    if (prefersReducedMotion()) { delete bubble.dataset.assembling; return; }
+    if (previous === questionIndex) return;
     const current = title.children[questionIndex] as HTMLElement | undefined;
-    if (!current) return;
+    if (!current) { delete bubble.dataset.assembling; return; }
     bubble.dataset.constellation = "on";
     bubble.dataset.assembling = "1";
     const stop = playConstellation({
@@ -150,7 +152,7 @@ export default function Home() {
 
                   <p className="eyebrow"><span>{locale === "es" ? "Speaker · Mentora en Metalkimia" : "Speaker · Metalkimia mentor"}</span><span className={styles.credentialSeparator}> · </span><span className={styles.credentialRole}>{locale === "es" ? "Arquitecta de sistemas" : "Systems architect"}</span></p>
                 </div>
-                <div ref={questionBubbleRef} className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
+                <div ref={questionBubbleRef} className={styles.questionBubble} data-constellation="on" data-assembling="1" aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
                   onTouchStart={(e)=>{questionTouch.current=e.changedTouches[0].clientX;}}
                   onTouchEnd={(e)=>{const start=questionTouch.current;questionTouch.current=null;if(start===null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>42)setQuestionIndex(i=>Math.max(0,Math.min(2,i+(dx<0?1:-1))));}}>
                   <canvas ref={questionCanvasRef} className={styles.questionConstellation} aria-hidden="true" />
