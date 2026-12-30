@@ -12,6 +12,7 @@ import { ObraCard } from "./components/ObraCard";
 import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { HiddenLayer } from "./components/HiddenLayer";
+import { ConstellationTitle } from "./components/ConstellationTitle";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { getFeaturedObras } from "./lib/obras";
 import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
@@ -186,7 +187,7 @@ export default function Home() {
 
 
               <div className={styles.method}>
-                <h2>{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</h2>
+                <ConstellationTitle>{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</ConstellationTitle>
                 <p>{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas, reconocer posibilidades y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
                 <p>{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
               </div>
