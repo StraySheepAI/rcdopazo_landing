@@ -3,7 +3,7 @@
 import Image from "next/image";
 import styles from "./home-layout.module.css";
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Cosmos } from "./components/Cosmos";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -13,6 +13,7 @@ import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { HiddenLayer } from "./components/HiddenLayer";
 import { ConstellationTitle } from "./components/ConstellationTitle";
+import { playConstellation, prefersReducedMotion, QUICK } from "./components/constellation";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { getFeaturedObras } from "./lib/obras";
 import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
@@ -40,6 +41,29 @@ export default function Home() {
   const contactChannels = getVisibleContactChannels();
   const [questionIndex, setQuestionIndex] = useState(0);
   const questionTouch = useRef<number | null>(null);
+  // Frase que se arma en el globito: cada vez que se pasa a otra pregunta,
+  // la nueva se forma con puntos dorados (la primera se ve quieta al entrar).
+  const questionBubbleRef = useRef<HTMLDivElement>(null);
+  const questionTitleRef = useRef<HTMLHeadingElement>(null);
+  const questionCanvasRef = useRef<HTMLCanvasElement>(null);
+  const questionShown = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const bubble = questionBubbleRef.current;
+    const title = questionTitleRef.current;
+    const canvas = questionCanvasRef.current;
+    const previous = questionShown.current;
+    questionShown.current = questionIndex;
+    if (!bubble || !title || !canvas || previous === null || previous === questionIndex || prefersReducedMotion()) return;
+    const current = title.children[questionIndex] as HTMLElement | undefined;
+    if (!current) return;
+    bubble.dataset.constellation = "on";
+    bubble.dataset.assembling = "1";
+    const stop = playConstellation({
+      target: current, host: bubble, canvas, timing: QUICK,
+      onReveal: () => { delete bubble.dataset.assembling; },
+    });
+    return stop;
+  }, [questionIndex]);
   const questions = locale === "es" ? [
     "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?",
     "¿Qué posibilidades no estás viendo desde el lugar en el que estás mirando?",
@@ -124,10 +148,11 @@ export default function Home() {
 
                   <p className="eyebrow"><span>{locale === "es" ? "Speaker · Mentora en Metalkimia" : "Speaker · Metalkimia mentor"}</span><span className={styles.credentialSeparator}> · </span><span className={styles.credentialRole}>{locale === "es" ? "Arquitecta de sistemas" : "Systems architect"}</span></p>
                 </div>
-                <div className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
+                <div ref={questionBubbleRef} className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
                   onTouchStart={(e)=>{questionTouch.current=e.changedTouches[0].clientX;}}
                   onTouchEnd={(e)=>{const start=questionTouch.current;questionTouch.current=null;if(start===null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>42)setQuestionIndex(i=>Math.max(0,Math.min(2,i+(dx<0?1:-1))));}}>
-                  <h1 aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}{i===2&&<small className={styles.questionClosing}>{locale==="es"?"Porque una vez que ves, ya no podés desver.":"Because once you see, you can't unsee."}</small>}</span>)}</h1>
+                  <canvas ref={questionCanvasRef} className={styles.questionConstellation} aria-hidden="true" />
+                  <h1 ref={questionTitleRef} aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}{i===2&&<small className={styles.questionClosing}>{locale==="es"?"Porque una vez que ves, ya no podés desver.":"Because once you see, you can't unsee."}</small>}</span>)}</h1>
                   <div className={styles.questionNav}>
                     <button type="button" aria-label={locale==="es"?"Pregunta anterior":"Previous question"} disabled={questionIndex===0} onClick={()=>setQuestionIndex(i=>Math.max(0,i-1))}>‹</button>
                     <span aria-label={locale==="es"?`Pregunta ${questionIndex+1} de 3`:`Question ${questionIndex+1} of 3`}>{questionIndex+1} / 3</span>
