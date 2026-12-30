@@ -13,6 +13,7 @@ import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { HiddenLayer } from "./components/HiddenLayer";
 import { ConstellationTitle } from "./components/ConstellationTitle";
+import { GoldenThread } from "./components/GoldenThread";
 import { playConstellation, prefersReducedMotion, QUICK } from "./components/constellation";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { getFeaturedObras } from "./lib/obras";
@@ -113,6 +114,7 @@ export default function Home() {
       <SiteHeader />
 
       <main id="top" className="rd-personal-home" ref={mainRef}>
+        <GoldenThread />
         {/* HERO — ArchitectureField integrado como representación visual
             de "Hacer visible la configuración invisible." (id="universo"
             se mantiene porque el botón "Explorar el universo" ya apuntaba
@@ -228,7 +230,7 @@ export default function Home() {
             <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde empezar: explorar tu manera de observar o vivir una experiencia a través del juego." : "Choose where to begin: explore how you observe or live an experience through play."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
-              <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
+              <article className={`node-card reveal rd-system-portal rd-portal-ego ${styles.portalLight}`} onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
@@ -239,7 +241,7 @@ export default function Home() {
                   <p>{locale === "es" ? "En el Primer Destello, tomás una frase con la que te definís y separás lo que pasó de la forma en que aprendiste a nombrarte." : "In the First Flash, you take a phrase you use to define yourself and separate what happened from the way you learned to name yourself."}</p>
                 </details>
               </article>
-              <article className="node-card reveal rd-system-portal rd-portal-mpa" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
+              <article className={`node-card reveal rd-system-portal rd-portal-mpa ${styles.portalLight}`} onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-simbolo-dorado.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Personas" : "People"}</span>
                 <h3>Magia para Atrevidos</h3>
