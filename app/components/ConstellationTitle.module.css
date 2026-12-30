@@ -1,0 +1,12 @@
+/* Frase que se arma: contenedor, lienzo de puntos y aparición del texto real. */
+.wrap { position: relative; }
+.canvas { position: absolute; pointer-events: none; z-index: 2; }
+.wrap h2 { position: relative; z-index: 1; transition: opacity .9s ease, text-shadow 1.6s ease, filter .9s ease; }
+.wrap[data-state="waiting"] h2,
+.wrap[data-state="playing"] h2 { opacity: 0; filter: blur(4px); }
+.wrap[data-state="revealed"] h2 { opacity: 1; filter: blur(0); text-shadow: 0 0 22px rgba(var(--rd-gold-rgb, 233,196,106), .55); }
+.wrap[data-state="done"] h2 { opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wrap h2 { transition: none; opacity: 1 !important; filter: none !important; }
+  .canvas { display: none; }
+}

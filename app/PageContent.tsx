@@ -3,7 +3,7 @@
 import Image from "next/image";
 import styles from "./home-layout.module.css";
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Cosmos } from "./components/Cosmos";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
@@ -12,6 +12,9 @@ import { ObraCard } from "./components/ObraCard";
 import { ContactForm } from "./components/ContactForm";
 import { CosmicMotion } from "./components/CosmicMotion";
 import { HiddenLayer } from "./components/HiddenLayer";
+import { ConstellationTitle } from "./components/ConstellationTitle";
+import { GoldenThread } from "./components/GoldenThread";
+import { playConstellation, prefersReducedMotion, QUICK } from "./components/constellation";
 import { useLanguage } from "./lib/i18n/LanguageContext";
 import { getFeaturedObras } from "./lib/obras";
 import { getVisibleContactChannels, metalkimiaWhatsAppUrl } from "./lib/contact";
@@ -39,6 +42,31 @@ export default function Home() {
   const contactChannels = getVisibleContactChannels();
   const [questionIndex, setQuestionIndex] = useState(0);
   const questionTouch = useRef<number | null>(null);
+  // Frase que se arma en el globito: al cargar la página y cada vez que se pasa
+  // a otra pregunta, la pregunta se forma con puntos dorados.
+  const questionBubbleRef = useRef<HTMLDivElement>(null);
+  const questionTitleRef = useRef<HTMLHeadingElement>(null);
+  const questionCanvasRef = useRef<HTMLCanvasElement>(null);
+  const questionShown = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const bubble = questionBubbleRef.current;
+    const title = questionTitleRef.current;
+    const canvas = questionCanvasRef.current;
+    const previous = questionShown.current;
+    questionShown.current = questionIndex;
+    if (!bubble || !title || !canvas) return;
+    if (prefersReducedMotion()) { delete bubble.dataset.assembling; return; }
+    if (previous === questionIndex) return;
+    const current = title.children[questionIndex] as HTMLElement | undefined;
+    if (!current) { delete bubble.dataset.assembling; return; }
+    bubble.dataset.constellation = "on";
+    bubble.dataset.assembling = "1";
+    const stop = playConstellation({
+      target: current, host: bubble, canvas, timing: QUICK,
+      onReveal: () => { delete bubble.dataset.assembling; },
+    });
+    return stop;
+  }, [questionIndex]);
   const questions = locale === "es" ? [
     "¿Y si quien está decidiendo tu futuro es justamente la forma que ya no querés seguir sosteniendo?",
     "¿Qué posibilidades no estás viendo desde el lugar en el que estás mirando?",
@@ -88,6 +116,7 @@ export default function Home() {
       <SiteHeader />
 
       <main id="top" className="rd-personal-home" ref={mainRef}>
+        <GoldenThread />
         {/* HERO — ArchitectureField integrado como representación visual
             de "Hacer visible la configuración invisible." (id="universo"
             se mantiene porque el botón "Explorar el universo" ya apuntaba
@@ -123,10 +152,11 @@ export default function Home() {
 
                   <p className="eyebrow"><span>{locale === "es" ? "Speaker · Mentora en Metalkimia" : "Speaker · Metalkimia mentor"}</span><span className={styles.credentialSeparator}> · </span><span className={styles.credentialRole}>{locale === "es" ? "Arquitecta de sistemas" : "Systems architect"}</span></p>
                 </div>
-                <div className={styles.questionBubble} aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
+                <div ref={questionBubbleRef} className={styles.questionBubble} data-constellation="on" data-assembling="1" aria-label={locale==="es"?"Tres preguntas para vos":"Three questions for you"}
                   onTouchStart={(e)=>{questionTouch.current=e.changedTouches[0].clientX;}}
                   onTouchEnd={(e)=>{const start=questionTouch.current;questionTouch.current=null;if(start===null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>42)setQuestionIndex(i=>Math.max(0,Math.min(2,i+(dx<0?1:-1))));}}>
-                  <h1 aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}{i===2&&<small className={styles.questionClosing}>{locale==="es"?"Porque una vez que ves, ya no podés desver.":"Because once you see, you can't unsee."}</small>}</span>)}</h1>
+                  <canvas ref={questionCanvasRef} className={styles.questionConstellation} aria-hidden="true" />
+                  <h1 ref={questionTitleRef} aria-live="polite">{questions.map((question,i)=><span key={i} aria-hidden={i!==questionIndex} className={i===questionIndex?styles.questionCurrent:styles.questionHidden}>{question}{i===2&&<small className={styles.questionClosing}>{locale==="es"?"Porque una vez que ves, ya no podés desver.":"Because once you see, you can't unsee."}</small>}</span>)}</h1>
                   <div className={styles.questionNav}>
                     <button type="button" aria-label={locale==="es"?"Pregunta anterior":"Previous question"} disabled={questionIndex===0} onClick={()=>setQuestionIndex(i=>Math.max(0,i-1))}>‹</button>
                     <span aria-label={locale==="es"?`Pregunta ${questionIndex+1} de 3`:`Question ${questionIndex+1} of 3`}>{questionIndex+1} / 3</span>
@@ -186,7 +216,7 @@ export default function Home() {
 
 
               <div className={styles.method}>
-                <h2>{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</h2>
+                <ConstellationTitle>{locale === "es" ? "De lo invisible, a la decisión." : "From the invisible to a decision."}</ConstellationTitle>
                 <p>{locale === "es" ? "Transformá tu manera de observar, decidir y crear. No sos una forma fija: podés explorar otras perspectivas, reconocer posibilidades y elegir tu próximo paso." : "Transform how you observe, decide, and create. You are not a fixed form: you can explore new perspectives and choose your next step."}</p>
                 <p>{locale === "es" ? "MetalKIMIA: una práctica de observación, discernimiento, desidentificación y reconfiguración. Explorá cómo mirás una situación antes de decidir qué hacer." : "MetalKIMIA: a practice of observation, discernment, disidentification, and reconfiguration. Explore how you see a situation before deciding what to do."}</p>
               </div>
@@ -202,7 +232,7 @@ export default function Home() {
             <p className="rd-system-guide">{locale === "es" ? "Elegí por dónde empezar: explorar tu manera de observar o vivir una experiencia a través del juego." : "Choose where to begin: explore how you observe or live an experience through play."}</p>
             <div className="gradient-rule" />
             <div className="nodes-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
-              <article className="node-card reveal rd-system-portal rd-portal-ego" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
+              <article className={`node-card reveal rd-system-portal rd-portal-ego ${styles.portalLight}`} onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa/ego-sum" aria-label="EgoSUM"><Image src="/egosum-simbolo-oro.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Filosofía y formación" : "Philosophy and education"}</span>
                 <h3>EgoSUM</h3>
@@ -213,7 +243,7 @@ export default function Home() {
                   <p>{locale === "es" ? "En el Primer Destello, tomás una frase con la que te definís y separás lo que pasó de la forma en que aprendiste a nombrarte." : "In the First Flash, you take a phrase you use to define yourself and separate what happened from the way you learned to name yourself."}</p>
                 </details>
               </article>
-              <article className="node-card reveal rd-system-portal rd-portal-mpa" onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
+              <article className={`node-card reveal rd-system-portal rd-portal-mpa ${styles.portalLight}`} onPointerMove={directPortalLight} onPointerLeave={releasePortalLight}>
                 <Link className="rd-system-emblem" href="/mpa" aria-label="Magia para Atrevidos"><Image src="/mpa-simbolo-dorado.webp" alt="" width={90} height={90} unoptimized /></Link>
                 <span>{locale === "es" ? "Personas" : "People"}</span>
                 <h3>Magia para Atrevidos</h3>
