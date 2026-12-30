@@ -44,6 +44,7 @@ export function playConstellation(opts: {
   host: HTMLElement;
   canvas: HTMLCanvasElement;
   timing?: ConstellationTiming;
+  color?: string;
   onReveal?: () => void;
   onDone?: () => void;
 }): () => void {
@@ -63,7 +64,7 @@ export function playConstellation(opts: {
     const box = target.getBoundingClientRect();
     const hostBox = host.getBoundingClientRect();
     if (!box.width || !box.height) return fail();
-    const color = goldFor(target);
+    const color = opts.color || goldFor(target);
 
     // El lienzo cubre el texto y un margen alrededor, de donde salen los puntos.
     const PAD = Math.round(Math.min(160, Math.max(70, box.width * .16)));
